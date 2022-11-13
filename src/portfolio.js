@@ -1,0 +1,78 @@
+import aboutpic from './components/Access/avatar.png'
+
+const header = {
+  // all the properties are optional - can be left empty or deleted
+  homepage: 'https://lonebots.netlify.app/',
+  title: 'JS.',
+}
+
+const about = {
+  photo: aboutpic,
+  // all the properties are optional - can be left empty or deleted
+  fname: 'Jishnu',
+  lname: 'Suresh',
+  role: 'Developer  |  Robots  |  Travel',
+  nickname: 'lonebots',
+  description:
+    "Keep it simple and stupid. That's how I work. Engineer. Developer. aspiring robotisit.",
+  resume:
+    'https://drive.google.com/file/d/1lEBxeU-4kCLa831U2HqDEo23vfs2lZ3N/view?usp=sharing',
+  social: {
+    linkedin: 'https://www.linkedin.com/in/lonebots/',
+    github: 'https://github.com/lonebots',
+    instagram: 'https://instagram.com/lonebots',
+    twitter: 'https://twitter.com/lonebots',
+  },
+}
+
+const projects = [
+  // projects can be added an removed
+  // if there are no projects, Projects section won't show up
+  {
+    name: 'Blood Bank App',
+    description:
+      'A simple web application that can be used for the efficient management of a blood bank. The project was developed as a part of the Application Software Developement Lab during my BTech degree. The project incorporate a minimalistic UI which very much user friendly.',
+    stack: ['Node', 'React Js', 'Express', 'MySQL'],
+    sourceCode: 'https://github.com/lonebots/Blood-Bank',
+    livePreview: '_',
+  },
+  {
+    name: 'Image Classifier',
+    description:
+      'Simple Image Classifier app build as a part of TinkerHub Practical AI BootCamp. The classifer efficiently makes classification among pictures supplied to it as a TRUCK of SHIP. The classification model is build using Tensorflow.',
+    stack: ['Tensorflow', 'Python', 'Numpy'],
+    sourceCode: 'https://github.com/lonebots/binary_image_classifier',
+    livePreview: '_',
+  },
+  {
+    name: 'Social Media Server',
+    description:
+      'A REST based API sever implementation done as a part of self-learning. The project helped me explore the MERN stack as a prominent Back-End developemnet technolgy. The learning curve was pretty much steap.',
+    stack: ['Typescript', 'Node', 'Zod', 'Express', 'MongoDB'],
+    sourceCode: 'https://github.com/lonebots/socialmedia-api-server',
+    livePreview: '_',
+  },
+]
+
+const skills = [
+  // skills can be added or removed
+  // if there are no skills, Skills section won't show up
+  'JavaScript',
+  'TypeScript',
+  'MySQL',
+  'Redux',
+  'Git',
+  'MERN',
+  'ROS',
+  'Tensorflow',
+  'Pytorch',
+]
+
+const contact = {
+  // email is optional - if left empty Contact section won't show up
+  email: 'jishnusurajila@gmail.com',
+  blog: 'https://medium.com/@jishnusuresh',
+  know_more: 'https://github.com/lonebots?tab=repositories',
+}
+
+export { header, about, projects, skills, contact }

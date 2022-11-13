@@ -1,0 +1,23 @@
+.projects__grid {
+  max-width: 1100px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(18em, 1fr));
+  grid-gap: 2em;
+}
+
+.projects__more {
+  width: 20%;
+  padding-top: 6em;
+  margin-left: 40%;
+  align-self: center;
+}
+
+@media (max-width: 600px) {
+  .projects__more {
+    width: 50%;
+    padding-top: 6em;
+    margin-left: 30%;
+    align-items: center;
+  }
+}
