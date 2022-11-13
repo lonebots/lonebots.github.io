@@ -2,7 +2,7 @@ import aboutpic from './components/Access/avatar.png'
 
 const header = {
   // all the properties are optional - can be left empty or deleted
-  homepage: 'https://lonebots.netlify.app/',
+  homepage: 'https://lonebots.github.io',
   title: 'JS.',
 }
 
