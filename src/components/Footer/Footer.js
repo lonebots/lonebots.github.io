@@ -8,7 +8,7 @@ function Footer() {
       <a href='https://github.com/lonebots' className='link footer__link'>
         Made with ❤️
         <br />
-        copyright © {year}
+        {/* copyright © {year} */}
       </a>
     </footer>
   )
