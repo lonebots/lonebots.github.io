@@ -16,7 +16,7 @@ const about = {
   description:
     "Keep it simple and stupid. That's how I work. Engineer. Developer. aspiring robotisit.",
   resume:
-    'https://drive.google.com/file/d/1lEBxeU-4kCLa831U2HqDEo23vfs2lZ3N/view?usp=sharing',
+    'https://drive.google.com/file/d/1IVyCFS_vdhOSoUCd_K7ULAwq3EhinDl4/view?usp=sharing',
   social: {
     linkedin: 'https://www.linkedin.com/in/lonebots/',
     github: 'https://github.com/lonebots',
