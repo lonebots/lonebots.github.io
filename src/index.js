@@ -1,4 +1,4 @@
-import { HashRouter } from 'react-router-dom'
+import { BrowserRouter } from 'react-router-dom'
 import { render } from 'react-dom'
 import App from './App'
 import { ThemeProvider } from './contexts/theme'
@@ -7,9 +7,9 @@ import './index.css'
 
 render(
   <ThemeProvider>
-    <HashRouter>
+    <BrowserRouter>
       <App />
-    </HashRouter>
+    </BrowserRouter>
   </ThemeProvider>,
   document.getElementById('root')
 )
