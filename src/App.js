@@ -17,7 +17,7 @@ function App() {
         <Header />
         <Routes>
           <Route exact path='/' element={<About />} />
-          <Route exact path='/works' element={<Projects />} />
+          <Route path='/works' element={<Projects />} />
         </Routes>
         <Footer />
       </main>
