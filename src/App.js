@@ -1,5 +1,5 @@
 import { useContext } from 'react'
-import { Routes, Route } from 'react-router-dom'
+import { BrowserRouter, Routes, Route } from 'react-router-dom'
 import { ThemeContext } from './contexts/theme'
 import Header from './components/Header/Header'
 import About from './components/About/About'
@@ -13,14 +13,16 @@ function App() {
 
   return (
     <div id='top' className={`${themeName} app`}>
-      <main>
-        <Header />
-        <Routes>
-          <Route exact path='/' element={<About />} />
-          <Route path='/works' element={<Projects />} />
-        </Routes>
-        <Footer />
-      </main>
+      <BrowserRouter>
+        <main>
+          <Header />
+          <Routes>
+            <Route exact path='/' element={<About />} />
+            <Route path='/works' element={<Projects />} />
+          </Routes>
+          <Footer />
+        </main>
+      </BrowserRouter>
     </div>
   )
 }
