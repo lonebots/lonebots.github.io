@@ -1,6 +1,8 @@
 .about {
+  display: flex;
   flex-direction: column;
-  margin-top: 3em;
+  align-items: stretch;
+  min-height: 85vh;
 }
 
 .about__name {
@@ -12,11 +14,15 @@
 }
 
 .about__desc {
-  font-size: 1rem;
-  max-width: 600px;
+  text-align: justify;
+  line-height: 24px;
+  font-size: 0.95em;
+  font-family: var(--font-family-secondary);
+  font-weight: 300;
+  margin-top: 1em;
+  letter-spacing: -0.1px;
 }
 
-.about__desc,
 .about__contact {
   margin-top: 2.4em;
 }
@@ -41,21 +47,36 @@
   -o-border-radius: 50%;
 }
 
-.about h1 {
-  padding-top: 1.5em;
-  font-size: 40px;
+.name {
+  font-family: var(--font-family-primary);
+  font-weight: 800;
+  font-size: 24px;
 }
 
-.name {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
+.about__footer {
+  height: auto;
+  margin-bottom: 0px;
+  margin-top: 4em;
+}
+
+.bold__link {
+  font-weight: 400;
+}
+
+.bold {
+  font-weight: 400;
+}
+
+.bold__link :hover {
+  color: whitesmoke;
+  font-weight: 700;
 }
 
 @media (max-width: 600px) {
   .app .about {
     align-items: center;
     margin-top: 2em;
+    height: fit-content;
   }
 
   .about__desc {
@@ -63,5 +84,13 @@
     margin: 10px 5px 10px 5px;
     justify-content: center;
     text-align: justify;
+    font-size: 14px;
+  }
+
+  .about__footer {
+    margin-bottom: 0px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
   }
 }
