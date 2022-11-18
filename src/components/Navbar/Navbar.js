@@ -21,24 +21,16 @@ function Navbar() {
       >
         {projects.length ? (
           <li className='nav__list-item'>
-            <a
-              href='#projects'
-              onClick={toggleNavList}
-              className='link link--nav'
-            >
-              Projects
+            <a href='/' onClick={toggleNavList} className='link link--nav'>
+              Home
             </a>
           </li>
         ) : null}
 
         {skills.length ? (
           <li className='nav__list-item'>
-            <a
-              href='#skills'
-              onClick={toggleNavList}
-              className='link link--nav'
-            >
-              Skills
+            <a href='/works' onClick={toggleNavList} className='link link--nav'>
+              Works
             </a>
           </li>
         ) : null}
@@ -46,27 +38,27 @@ function Navbar() {
         {contact.email ? (
           <li className='nav__list-item'>
             <a
-              href='#contact'
-              onClick={toggleNavList}
-              className='link link--nav'
-            >
-              Contact
-            </a>
-          </li>
-        ) : null}
-
-        {contact.blog ? (
-          <li className='nav__list-item'>
-            <a
-              target='__blank'
               href={contact.blog}
               onClick={toggleNavList}
               className='link link--nav'
             >
-              blog
+              Thoughts
             </a>
           </li>
         ) : null}
+
+        {/* {contact.blog ? (
+          <li className='nav__list-item'>
+            <a
+              target='__blank'
+              href='/photos'
+              onClick={toggleNavList}
+              className='link link--nav'
+            >
+              photos
+            </a>
+          </li>
+        ) : null} */}
       </ul>
 
       <button
