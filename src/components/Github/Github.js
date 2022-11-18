@@ -6,19 +6,19 @@ import './Github.css'
 function Github() {
   return (
     <Grid
-      className='section'
+      className='github'
       style={{ justifyContent: 'center', paddingBottom: '10px' }}
     >
-      {/* <h2 className='section__title'>
+      <h3 className='github__title'>
         Days I <strong className='title__code'>Code</strong>
-      </h2> */}
+      </h3>
       <div className='github__contribution'>
         <GitHubCalendar
           username='lonebots'
-          blockSize={10}
-          blockMargin={3}
+          blockSize={9}
+          blockMargin={2}
           color='#515390'
-          fontSize={16}
+          fontSize={10}
         />
       </div>
     </Grid>
