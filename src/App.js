@@ -1,5 +1,5 @@
 import { useContext } from 'react'
-import { HashRouter, Routes, Route } from 'react-router-dom'
+import { BrowserRouter, Routes, Route } from 'react-router-dom'
 import { ThemeContext } from './contexts/theme'
 import Header from './components/Header/Header'
 import About from './components/About/About'
@@ -13,7 +13,7 @@ function App() {
 
   return (
     <div id='top' className={`${themeName} app`}>
-      <HashRouter>
+      <BrowserRouter>
         <main>
           <Header />
           <Routes>
@@ -22,7 +22,7 @@ function App() {
           </Routes>
           <Footer />
         </main>
-      </HashRouter>
+      </BrowserRouter>
     </div>
   )
 }
