@@ -1,25 +1,42 @@
 .project {
+  font-family: var(--font-family-primary);
   padding: 2em;
+  width: 800px;
+  height: fit-content;
   margin: 0 auto;
-  text-align: center;
+  text-align: left;
   box-shadow: var(--shadow);
   transition: transform 0.2s linear;
+  display: flex;
 }
 
 .project:hover {
+  font-family: var(--font-family-secondary);
   transform: translateY(-7px);
 }
 
+.project__head {
+  display: flex;
+  flex-direction: column;
+  max-width: 680px;
+}
+
 .project__description {
-  margin-top: 1em;
+  font-weight: 300;
+  font-size: 13px;
+  margin-top: 0.6em;
   text-align: justify;
+  margin-right: 1.5em;
+}
+
+.project__link {
+  margin: auto;
 }
 
 .project__stack {
   display: flex;
   flex-wrap: wrap;
-  justify-content: center;
-  margin: 1.2em 0;
+  justify-content: left;
 }
 
 .project__stack-item {
@@ -31,4 +48,18 @@
 
 .project .link--icon {
   margin-left: 0.5em;
+}
+
+@media (max-width: 800px) {
+  .project {
+    padding: 2em;
+    width: fit-content;
+    height: fit-content;
+    margin: 0 auto;
+    text-align: left;
+    box-shadow: var(--shadow);
+    transition: transform 0.2s linear;
+    display: flex;
+    flex-direction: column;
+  }
 }
