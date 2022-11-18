@@ -1,23 +1,25 @@
+.projects {
+  min-height: 85vh;
+}
 .projects__grid {
-  max-width: 1100px;
+  max-width: 850px;
+  width: fit-content;
+
   margin: 0 auto;
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(18em, 1fr));
-  grid-gap: 2em;
+
+  flex: auto;
 }
 
 .projects__more {
   width: 20%;
-  padding-top: 6em;
-  margin-left: 40%;
-  align-self: center;
+  margin: auto;
+  align-self: cpadding-topenter;
 }
 
 @media (max-width: 600px) {
   .projects__more {
     width: 50%;
-    padding-top: 6em;
-    margin-left: 30%;
+    padding-top: 2em auto;
     align-items: center;
   }
 }

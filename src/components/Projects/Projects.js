@@ -1,4 +1,5 @@
 import uniqid from 'uniqid'
+import GitHub from '../Github/Github'
 import { projects, contact } from '../../portfolio'
 
 import ProjectContainer from '../ProjectContainer/ProjectContainer'
@@ -8,15 +9,15 @@ function Projects() {
   if (!projects.length) return null
 
   return (
-    <section id='projects' className='section projects'>
-      <h2 className='section__title'>Projects</h2>
+    <div className='projects'>
+      <h2 className='section__title'>Projects 🎯</h2>
 
       <div className='projects__grid'>
         {projects.map((project) => (
           <ProjectContainer key={uniqid()} project={project} />
         ))}
       </div>
-
+      <GitHub />
       <div className='projects__more'>
         <a href={contact.know_more} target='__blank'>
           <span type='button' className='btn btn--outline'>
@@ -24,7 +25,7 @@ function Projects() {
           </span>
         </a>
       </div>
-    </section>
+    </div>
   )
 }
 
