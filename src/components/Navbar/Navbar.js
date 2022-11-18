@@ -21,7 +21,7 @@ function Navbar() {
       >
         {projects.length ? (
           <li className='nav__list-item'>
-            <a href='/' onClick={toggleNavList} className='link link--nav'>
+            <a href='/portfolio' onClick={toggleNavList} className='link link--nav'>
               Home
             </a>
           </li>
@@ -29,7 +29,7 @@ function Navbar() {
 
         {skills.length ? (
           <li className='nav__list-item'>
-            <a href='/works' onClick={toggleNavList} className='link link--nav'>
+            <a href='/portfolio/works' onClick={toggleNavList} className='link link--nav'>
               Works
             </a>
           </li>

@@ -2,7 +2,7 @@ import aboutpic from './components/Access/avatar_color.png'
 
 const header = {
   // all the properties are optional - can be left empty or deleted
-  homepage: 'https://lonebots.github.io',
+  homepage: 'https://lonebots.github.io/portfolio',
   title: 'JS.',
 }
 
