@@ -5,10 +5,10 @@ function Footer() {
   const year = date.getFullYear()
   return (
     <footer className='footer'>
-      <a href='https://github.com/lonebots' className='link footer__link'>
-        Made with ❤️
+      <a href='https://github.com/lonebots' className='footer__link'>
+        {/* Made with ❤️ */}
         <br />
-        {/* copyright © {year} */}
+        {year} © Jishnu Suresh
       </a>
     </footer>
   )
