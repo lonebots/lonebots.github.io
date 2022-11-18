@@ -1,6 +1,6 @@
 .skills__list {
-  max-width: 6000px;
-  width: 95%;
+  max-width: 800px;
+  width: 60%;
   margin: 0 auto;
   display: flex;
   flex-wrap: wrap;
@@ -8,5 +8,6 @@
 }
 
 .skills__list-item {
-  margin: 0.5em;
+  font-family: var(--font-family-secondary);
+  margin: 0.2em;
 }
