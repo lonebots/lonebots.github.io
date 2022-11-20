@@ -17,7 +17,7 @@ function Projects() {
           <ProjectContainer key={uniqid()} project={project} />
         ))}
       </div>
-      <GitHub />
+
       <div className='projects__more'>
         <a href={contact.know_more} target='__blank'>
           <span type='button' className='btn btn--outline'>
@@ -25,6 +25,7 @@ function Projects() {
           </span>
         </a>
       </div>
+      <GitHub />
     </div>
   )
 }
