@@ -34,7 +34,23 @@ const projects = [
       'A simple web application that can be used for the efficient management of a blood bank. The project was developed as a part of the Application Software Developement Lab during my BTech degree. The project incorporate a minimalistic UI which very much user friendly.',
     stack: ['Node', 'React Js', 'Express', 'MySQL'],
     sourceCode: 'https://github.com/lonebots/Blood-Bank',
-    livePreview: '_',
+    livePreview: 'https://lonebots.github.io/blood-bank-app/',
+  },
+  {
+    name: 'IoT - Water Meter Reader',
+    description:
+      'An IoT based automatic water consumption monitoring system for analog water meters. This was done for my BTech final year project with a my team. The device is really usefull in taking water meter readings to monitor consumption and save water.',
+    stack: [
+      'RaspberryPi',
+      'Python',
+      'ML',
+      'React',
+      'MySQL',
+      'NodeJs',
+      'AmazonEC2',
+    ],
+    sourceCode: 'https://github.com/lonebots/water-meter-project',
+    livePreview: 'https://watermeterapp.netlify.app/',
   },
   {
     name: 'Image Classifier',
