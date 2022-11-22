@@ -72,6 +72,12 @@
   font-weight: 700;
 }
 
+.link__a {
+  text-decoration: underline;
+  line-height: 1em;
+  margin-bottom: 1em;
+}
+
 @media (max-width: 600px) {
   .app .about {
     align-items: center;

@@ -28,7 +28,7 @@ function About() {
         {/*  {description && description} */}That&apos;s how I work. I am an{' '}
         <span className='bold__link'>Engineer</span> from{' '}
         <a
-          className='bold__link'
+          className='bold__link link__a'
           href='https://www.google.com/maps/place/Payyanur,+Kerala/@12.1043604,75.1353701,12z/data=!3m1!4b1!4m5!3m4!1s0x3ba46db4bee336ef:0x51175a88285b831!8m2!3d12.0972416!4d75.1933906'
           alt='location'
           target='__blank'
@@ -37,7 +37,7 @@ function About() {
         </a>
         . I have compelted my B.Tech in Computer Science from{' '}
         <a
-          className='bold__link'
+          className='bold__link link__a'
           href='https://gectcr.ac.in/'
           alt='gecthrissur'
           target='__blank'
