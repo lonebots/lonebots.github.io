@@ -1,7 +1,9 @@
 .footer {
   padding: 0.5em;
-  margin-bottom: 0px;
-  
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  align-items: center;
 }
 
 .footer__link {
@@ -11,8 +13,23 @@
   font-size: 0.8rem;
 }
 
+.social {
+  display: flex;
+  width: 20%;
+  justify-content: space-evenly;
+  align-items: center;
+}
+
+.social_link:hover{
+  color: var(--clr-primary);
+}
+
 @media (max-width: 600px) {
   .footer {
-    padding: 2em;
+    padding: 1em;
+  }
+
+  .social {
+    width: 30%;
   }
 }
