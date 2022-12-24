@@ -9,9 +9,9 @@ function Github() {
       className='github'
       style={{ justifyContent: 'center', paddingBottom: '10px' }}
     >
-      <h3 className='github__title'>
+      {/* <h3 className='github__title'>
         Days I <strong className='title__code'>Code</strong>
-      </h3>
+      </h3> */}
       <div className='github__contribution'>
         <GitHubCalendar
           username='lonebots'
