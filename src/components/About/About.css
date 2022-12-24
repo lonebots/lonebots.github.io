@@ -73,7 +73,7 @@
 }
 
 .link__a {
-  border-bottom: 2px solid currentColor;
+  border-bottom: 1px solid currentColor;
   line-height: 1em;
   margin-bottom: 1em;
 }
