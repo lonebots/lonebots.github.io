@@ -1,8 +1,13 @@
+@import url("https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap");
+
+
 .app {
-  /* --font-family-primary: 'Fira Code', sans-serif; */
-  --font-family-primary: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI',
-    Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
-  --font-family-secondary: 'Epilogue', sans-serif;
+  --font-family-primary: "Poppins", sans-serif;
+  /* --font-family-primary: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI',
+    Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif; */
+  /* --font-family-secondary: 'Epilogue', sans-serif; */
+  --font-family-secondary : "Poppins", sans-serif;
+  font-family: var(--font-family-primary);
   line-height: 1.5;
   color: var(--clr-fg);
   background-color: var(--clr-bg);
@@ -46,6 +51,7 @@ main {
   text-align: left;
   margin-bottom: 0.5em;
   text-transform: capitalize;
+  font-family: var(--font-family-primary);
 }
 
 .center {
