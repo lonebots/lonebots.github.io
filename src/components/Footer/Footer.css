@@ -13,11 +13,11 @@
   font-size: 0.8rem;
 }
 
-.social {
+.social{
   display: flex;
   width: 18%;
   justify-content: space-between;
-  align-items: center;
+  
 }
 
 .social_link:hover{
@@ -29,7 +29,9 @@
     padding: 1em;
   }
 
-  .social {
+  .social{
     width: 30%;
+    font-size: 5px;
   }
+
 }
