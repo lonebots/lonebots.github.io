@@ -35,7 +35,7 @@ function About() {
         >
           Payyanur, Kerala🌴
         </a>
-        . I have compeleted my B.Tech in Computer Science from{' '}
+        . I have completed my B.Tech in Computer Science from{' '}
         <a
           className='bold__link link__a'
           href='https://gectcr.ac.in/'
