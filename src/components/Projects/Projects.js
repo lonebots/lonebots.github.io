@@ -10,7 +10,7 @@ function Projects() {
 
   return (
     <div className='projects'>
-      <h2 className='section__title'>Projects 🎯</h2>
+      <h2 className='section__title' > Projects 🎯 </h2 >
 
       <div className='projects__grid'>
         {projects.map((project) => (
@@ -18,9 +18,9 @@ function Projects() {
         ))}
       </div>
 
-      <div className='projects__more'>
+      <div className='project__more'>
         <a href={contact.know_more} target='__blank'>
-          <span type='button' className='btn btn--outline'>
+          <span type='button' className='btn btn--outline explore'>
             explore more projects?
           </span>
         </a>
