@@ -35,7 +35,7 @@ function About() {
         >
           Payyanur, Kerala🌴
         </a>
-        . I have compelted my B.Tech in Computer Science from{' '}
+        . I have compeleted my B.Tech in Computer Science from{' '}
         <a
           className='bold__link link__a'
           href='https://gectcr.ac.in/'
@@ -62,7 +62,7 @@ function About() {
       {/* skills section */}
       <Skills />
 
-      <div className='about__footer'>
+      {/* <div className='about__footer'>
         <div className='about__contact center'>
           {resume && (
             <a href={resume} target='__blank'>
@@ -72,7 +72,7 @@ function About() {
             </a>
           )}
         </div>
-        <div className='about__contact center'>
+         <div className='about__contact center'>
           {social && (
             <>
               {social.github && (
@@ -118,8 +118,8 @@ function About() {
               )}
             </>
           )}
-        </div>
-      </div>
+        </div> 
+      </div> */}
     </div>
   )
 }
