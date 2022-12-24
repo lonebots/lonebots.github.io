@@ -38,6 +38,7 @@ function Navbar() {
         {contact.email ? (
           <li className='nav__list-item'>
             <a
+              target='__blank'
               href={contact.blog}
               onClick={toggleNavList}
               className='link link--nav'
