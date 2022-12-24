@@ -59,8 +59,8 @@ function About() {
         <span className='bold__link'>robotics 🤖</span>.My skill set includes :
       </p>
 
-      {/* skills section */}
-      <Skills />
+      {/* skills section 
+      <Skills /> */}
 
       {/* <div className='about__footer'>
         <div className='about__contact center'>

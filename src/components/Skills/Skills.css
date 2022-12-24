@@ -1,9 +1,9 @@
 .skills{
-  margin-top: 2em;
+  margin-top: 3em;
 }
 
 .skills__list {
-  max-width: 800px;
+  max-width: 100%;
   width: 60%;
   margin: 0 auto;
   display: flex;
@@ -14,4 +14,16 @@
 .skills__list-item {
   font-family: var(--font-family-secondary);
   margin: 0.2em;
+}
+
+@media(max-width:600px){
+  .skills__list {
+  max-width: 80%;
+  width: 60%;
+  margin: 0 auto;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
 }
