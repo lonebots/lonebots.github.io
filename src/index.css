@@ -21,6 +21,7 @@ h3,
 h4 {
   line-height: 1.2;
   color: var(--clr-fg-alt);
+  height: fit-content;
 }
 
 h1 {
