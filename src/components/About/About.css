@@ -82,7 +82,7 @@
   .app .about {
     align-items: center;
     margin-top: 2em;
-    height: fit-content;
+    min-height: 82vh;
   }
 
   .about__desc {
