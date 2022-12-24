@@ -4,7 +4,7 @@ import WbSunnyRoundedIcon from '@material-ui/icons/WbSunnyRounded'
 import MenuIcon from '@material-ui/icons/Menu'
 import CloseIcon from '@material-ui/icons/Close'
 import { ThemeContext } from '../../contexts/theme'
-import { projects, skills, contact } from '../../portfolio'
+import { projects, skills, contact, about } from '../../portfolio'
 import './Navbar.css'
 
 function Navbar() {
@@ -47,18 +47,18 @@ function Navbar() {
           </li>
         ) : null}
 
-        {/* {contact.blog ? (
+        {about.resume ? (
           <li className='nav__list-item'>
             <a
               target='__blank'
-              href='/photos'
+              href={about.resume}
               onClick={toggleNavList}
               className='link link--nav'
             >
-              photos
+              Resume
             </a>
           </li>
-        ) : null} */}
+        ) : null}
       </ul>
 
       <button
