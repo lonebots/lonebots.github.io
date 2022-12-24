@@ -3,7 +3,7 @@
   padding: 2em;
   width: 800px;
   height: fit-content;
-  margin: 1em auto;
+  margin: 0.2em auto;
   text-align: left;
   box-shadow: var(--shadow);
   transition: transform 0.2s linear;
