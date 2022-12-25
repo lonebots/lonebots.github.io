@@ -2,7 +2,7 @@
   display: flex;
   flex-direction: column;
   align-items: stretch;
-  min-height: 85vh;
+  min-height: 84vh;
 }
 
 .about__name {
@@ -16,7 +16,7 @@
 .about__desc {
   text-align: justify;
   line-height: 24px;
-  font-size: 15px;
+  font-size: 13px;
   font-family: var(--font-family-secondary);
   font-weight: 300;
   margin-top: 1em;
