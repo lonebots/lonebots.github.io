@@ -56,7 +56,7 @@ function About() {
         <span className='bold__link'>Iron Man (I love you 3000🥺) </span> fan. I
         am also interested in <span className='bold__link'>photography</span>{' '}
         and have a great passion for{' '}
-        <span className='bold__link'>robotics 🤖</span>.My skill set includes :
+        <span className='bold__link'>robotics 🤖</span>.
       </p>
 
       {/* skills section 
