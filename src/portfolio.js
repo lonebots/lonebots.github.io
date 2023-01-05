@@ -87,7 +87,7 @@ const skills = [
 const contact = {
   // email is optional - if left empty Contact section won't show up
   email: 'jishnusurajila@gmail.com',
-  blog: 'https://medium.com/@jishnusuresh',
+  blog: 'https://lonebots.hashnode.dev/',
   know_more: 'https://github.com/lonebots?tab=repositories',
 }
 
