@@ -43,7 +43,7 @@ function Navbar() {
               onClick={toggleNavList}
               className='link link--nav'
             >
-              Thoughts
+              Blog
             </a>
           </li>
         ) : null}
