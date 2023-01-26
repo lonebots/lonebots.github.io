@@ -1,3 +1,4 @@
+import { useEffect } from 'react'
 import uniqid from 'uniqid'
 import GitHub from '../Github/Github'
 import { projects, contact } from '../../portfolio'
@@ -6,6 +7,13 @@ import ProjectContainer from '../ProjectContainer/ProjectContainer'
 import './Projects.css'
 
 function Projects() {
+  const title = 'Works'
+
+  useEffect(() => {
+    document.title = title
+  }, [title])
+
+
   if (!projects.length) return null
 
   return (

@@ -1,3 +1,4 @@
+import { useEffect } from 'react'
 import GitHubIcon from '@material-ui/icons/GitHub'
 import LinkedInIcon from '@material-ui/icons/LinkedIn'
 import TwitterIcon from '@material-ui/icons/Twitter'
@@ -9,6 +10,11 @@ import Skills from '../Skills/Skills'
 
 function About() {
   const { fname, resume, social } = about
+  const title = 'Home'
+
+  useEffect(() => {
+    document.title = title
+  },[title])
 
   return (
     <div className='about left'>
