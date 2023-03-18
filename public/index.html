@@ -83,9 +83,15 @@
 
   <script>
     function setLoadTheme() {
-      const darkMediaQuery = window.matchMedia('(prefers-color-scheme: dark)');
-      const theme = darkMediaQuery.matches ? 'dark' : 'light';
-      document.getElementById('loader').className = `divLoader ${theme}`;
+      if (localStorage.themeName) {
+        document.getElementById('loader').className = `divLoader ${localStorage.themeName}`;
+      }
+      else {
+        const darkMediaQuery = window.matchMedia('(prefers-color-scheme: dark)');
+        const theme = darkMediaQuery.matches ? 'dark' : 'light';
+        document.getElementById('loader').className = `divLoader ${theme}`;
+      }
+
     }
     setLoadTheme();
   </script>
