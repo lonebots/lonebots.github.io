@@ -1,7 +1,6 @@
 .footer {
-  padding:2em 0.5em;
+  padding: 2em 0.5em;
   display: flex;
-  margin-bottom: 0px;
   flex-direction: row;
   justify-content: space-between;
   align-items: center;

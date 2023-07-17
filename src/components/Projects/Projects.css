@@ -1,5 +1,7 @@
 .projects {
-  min-height: 86vh;
+  display: flex;
+  flex-grow: 1;
+  flex-direction: column;
 }
 .projects__grid {
   max-width: 850px;

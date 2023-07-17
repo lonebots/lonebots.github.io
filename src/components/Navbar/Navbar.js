@@ -48,7 +48,7 @@ function Navbar() {
           </li>
         ) : null}
 
-        {about.resume ? (
+        {/* {about.resume ? (
           <li className='nav__list-item'>
             <a
               target='__blank'
@@ -59,7 +59,7 @@ function Navbar() {
               Resume
             </a>
           </li>
-        ) : null}
+        ) : null} */}
       </ul>
 
       <button

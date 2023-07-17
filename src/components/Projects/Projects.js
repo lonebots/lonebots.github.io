@@ -22,7 +22,10 @@ function Projects() {
 
       <div className='projects__grid'>
         {projects.map((project) => (
+          <div>
           <ProjectContainer key={uniqid()} project={project} />
+          <hr/>
+            </div>
         ))}
       </div>
 

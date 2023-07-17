@@ -1,14 +1,16 @@
 .header {
-  height: 6em;
+  height: 8em;
   max-width: 800px;
   justify-content: space-between;
+  align-items: center;
 }
 
 .header__logo {
   width: 48px;
   height: auto;
-  margin-top: 1em;
+  margin-top: 0.8em;
   justify-items: center;
+  align-items: center;
   border-radius: 50%;
   -webkit-border-radius: 50%;
   -moz-border-radius: 50%;

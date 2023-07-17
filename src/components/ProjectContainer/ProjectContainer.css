@@ -1,7 +1,7 @@
 .project {
   font-family: var(--font-family-primary);
   padding: 2em;
-  width: 800px;
+  width: 100%;
   height: fit-content;
   margin: 0.2em auto;
   text-align: left;
@@ -10,10 +10,10 @@
   display: flex;
 }
 
-.project:hover {
+/* .project:hover {
   font-family: var(--font-family-secondary);
   transform: translateY(-7px);
-}
+} */
 
 .project__head {
   display: flex;
@@ -63,7 +63,4 @@
     display: flex;
     flex-direction: column;
   }
-
-
-
 }

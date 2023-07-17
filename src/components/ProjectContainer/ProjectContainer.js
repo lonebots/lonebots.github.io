@@ -28,7 +28,7 @@ function ProjectContainer({ project }) {
             target='__blank'
             href={project.sourceCode}
             aria-label='source code'
-            className='link link--icon'
+            className='social_link link--icon'
           >
             <GitHubIcon />
           </a>
@@ -39,7 +39,7 @@ function ProjectContainer({ project }) {
             target='__blank'
             href={project.livePreview}
             aria-label='live preview'
-            className='link link--icon'
+            className='social_link link--icon'
           >
             <LaunchIcon />
           </a>
