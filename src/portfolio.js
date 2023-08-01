@@ -29,6 +29,14 @@ const projects = [
   // projects can be added an removed
   // if there are no projects, Projects section won't show up
   {
+    name: 'Noteit',
+    description:
+      'A simple note-taking application built using the MERN stack (MongoDB, Express.js, React.js, and Node.js). This application allows users to create, read, update, and delete notes, providing a convenient way to organize and manage their thoughts, tasks, and important information. With a clean and intuitive user interface, users can easily add new notes, edit existing ones, and delete notes they no longer need. Get started and boost your productivity today!',
+    stack: ['MongoDB', 'Express', 'React Js', 'Node'],
+    sourceCode: 'https://github.com/lonebots/noteit',
+    livePreview: 'https://noteit-taupe.vercel.app/',
+  },
+  {
     name: 'Blood Bank App',
     description:
       'A simple web application that can be used for the efficient management of a blood bank. The project was developed as a part of the Application Software Developement Lab during my BTech degree. The project incorporate a minimalistic UI which very much user friendly.',
