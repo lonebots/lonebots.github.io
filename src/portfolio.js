@@ -31,7 +31,7 @@ const projects = [
   {
     name: 'Noteit',
     description:
-      'A simple note-taking application built using the MERN stack (MongoDB, Express.js, React.js, and Node.js). This application allows users to create, read, update, and delete notes, providing a convenient way to organize and manage their thoughts, tasks, and important information. With a clean and intuitive user interface, users can easily add new notes, edit existing ones, and delete notes they no longer need. Get started and boost your productivity today!',
+      'A simple note-taking application that allows users to create, read, update, and delete notes, providing a convenient way to organize and manage their thoughts, tasks, and important information along with a clean and intuitive user interface. Get started and boost your productivity today!',
     stack: ['MongoDB', 'Express', 'React Js', 'Node'],
     sourceCode: 'https://github.com/lonebots/noteit',
     livePreview: 'https://noteit-taupe.vercel.app/',
