@@ -2,7 +2,7 @@
   display: flex;
   flex-direction: column;
   align-items: stretch;
-  min-height: 83vh;
+  flex-grow: 1;
 }
 
 .about__name {
@@ -18,9 +18,9 @@
   line-height: 22px;
   font-size: 13px;
   font-family: var(--font-family-secondary);
-  font-weight:350;
+  font-weight: 350;
   margin-top: 1em;
-/* letter-spacing: -0.1px; */
+  /* letter-spacing: -0.1px; */
 }
 
 .about__contact {

@@ -36,6 +36,7 @@
 main {
   max-width: 800px;
   width: 95%;
+  min-height: 100vh;
   margin: 0 auto;
   align-self: center;
   display: flex;
