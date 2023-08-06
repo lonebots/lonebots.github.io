@@ -11,7 +11,7 @@
   line-height: 1.5;
   color: var(--clr-fg);
   background-color: var(--clr-bg);
-  min-height: 100vh;
+  height: 100vh;
 }
 
 .light {
@@ -36,6 +36,7 @@
 main {
   max-width: 800px;
   width: 95%;
+  height: 100%;
   margin: 0 auto;
   align-self: center;
   display: flex;
