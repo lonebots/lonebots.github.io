@@ -1,4 +1,4 @@
-import aboutpic from './components/Access/avatar_color.png'
+import aboutpic from './components/Access/lonebots_logo.png'
 
 const header = {
   // all the properties are optional - can be left empty or deleted
