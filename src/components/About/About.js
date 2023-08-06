@@ -20,8 +20,8 @@ function About() {
     <div className='about left'>
       {fname && (
         <div className='name'>
-          Hey👋, I&apos;m&nbsp;
-          {fname}
+          Hey, I&apos;m&nbsp;
+          {fname}⚡
         </div>
       )}
       <p className='about__desc'>

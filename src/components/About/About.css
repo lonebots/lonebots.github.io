@@ -3,6 +3,7 @@
   flex-direction: column;
   align-items: stretch;
   flex-grow: 1;
+  padding-top: 1em;
 }
 
 .about__name {
