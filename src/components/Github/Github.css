@@ -1,10 +1,9 @@
 .github {
   display: flex;
   flex-direction: column;
-
 }
 
-.github__title{
+.github__title {
   margin-top: 1em;
 }
 .github__contribution {

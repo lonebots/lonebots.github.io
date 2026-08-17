@@ -1,19 +1,25 @@
-import './Footer.css'
-import Social from './Social'
+import { about } from '../../portfolio';
+
+import './Footer.css';
 
 function Footer() {
-  const date = new Date()
-  const year = date.getFullYear()
+  const year = new Date().getFullYear();
+
   return (
-    <footer className='footer'>
-      <a href='https://github.com/lonebots' className='footer__link'>
-        {/* Made with ❤️ 
-        <br /> */}
-        {year} © Jishnu Suresh
-      </a>
-      <Social />
+    <footer className="site-footer">
+      <div className="site-footer__inner">
+        <span>© {year} Jishnu Suresh</span>
+
+        <div className="site-footer__links">
+          <a href={about.social.github} target="_blank" rel="noreferrer">
+            github
+          </a>
+
+          <a href={`mailto:${'jishnusurajila@gmail.com'}`}>email</a>
+        </div>
+      </div>
     </footer>
-  )
+  );
 }
 
-export default Footer
+export default Footer;

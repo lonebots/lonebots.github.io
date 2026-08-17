@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://jishnusuresh.me/sitemap.xml

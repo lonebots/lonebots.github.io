@@ -3,97 +3,113 @@
 
   <head>
     <meta charset="utf-8" />
-    <link rel="icon" href="%PUBLIC_URL%/logo.png" />
+
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="description" content="portfolio" />
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;700&display=swap" rel="stylesheet">
-    <title>jishnu | portfolio</title>
 
-    <!-- Google / Search Engine Tags -->
-    <meta itemprop="name" content="jishnu | home">
-    <meta itemprop="description" content="portfolio">
-    <meta itemprop="image" content="">
+    <title>Jishnu Suresh | Portfolio</title>
 
-    <!-- Facebook Meta Tags -->
-    <meta property="og:url" content="https://jishnusuresh.me">
-    <meta property="og:type" content="website">
-    <meta property="og:title" content="jishnu | home">
-    <meta property="og:description" content="portfolio">
-    <meta property="og:image" content="">
+    <meta name="description" content="Jishnu Suresh - Developer, Robotics Enthusiast, Traveler" />
+    <meta name="robots" content="index, follow" />
+    <meta name="language" content="English" />
+    <meta name="theme-color" content="#515390" />
 
-    <!-- Twitter Meta Tags -->
-    <meta name="twitter:card" content="https://jishnusuresh.me">
-    <meta name="twitter:title" content="jishnu | home">
-    <meta name="twitter:description" content="portfolio">
-    <meta name="twitter:image" content="">
+    <link rel="icon" href="%PUBLIC_URL%/logo.png" />
+    <link rel="canonical" href="https://jishnusuresh.me" />
+    <link rel="alternate" type="application/rss+xml" href="https://jishnusuresh.me/feed.xml" />
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap"
+      rel="stylesheet" />
+    <!-- Fonts -->
+
+    <meta property="og:url" content="https://jishnusuresh.me" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Jishnu Suresh | Portfolio" />
+    <meta property="og:description" content="Jishnu Suresh - Developer, Robotics Enthusiast, Traveler" />
+    <meta property="og:site_name" content="Jishnu Suresh" />
+
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Jishnu Suresh | Portfolio" />
+    <meta name="twitter:description" content="Jishnu Suresh - Developer, Robotics Enthusiast, Traveler" />
+
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Person",
+        "name": "Jishnu Suresh",
+        "url": "https://jishnusuresh.me",
+        "description": "Developer, Robotics Enthusiast, Traveler",
+        "sameAs": [
+          "https://github.com/lonebots",
+          "https://linkedin.com/in/lonebots",
+          "https://instagram.com/lonebots",
+          "https://twitter.com/lonebots"
+        ]
+      }
+    </script>
+
+    <!-- Set the document background before React loads -->
+    <script>
+      (() => {
+        const savedTheme = localStorage.getItem('themeName');
+
+        const theme =
+          savedTheme === 'dark' || savedTheme === 'light'
+            ? savedTheme
+            : window.matchMedia('(prefers-color-scheme: dark)').matches
+              ? 'dark'
+              : 'light';
+
+        document.documentElement.dataset.theme = theme;
+      })();
+    </script>
 
     <style>
-      .svgLoader {
-        animation: spin 4s linear infinite;
-        margin: auto;
+      html,
+      body,
+      #root {
+        width: 100%;
+        min-width: 100%;
+        min-height: 100%;
+        margin: 0;
+        padding: 0;
       }
 
-      .divLoader {
-        width: 100vw;
-        height: 100vh;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        z-index: 9999;
+      html {
+        background-color: #fcfcfc;
       }
 
-      .dark {
+      html[data-theme='dark'] {
         background-color: #0d1117;
       }
 
-      .light {
-        background-color: white;
+      html[data-theme='light'] {
+        background-color: #fcfcfc;
       }
 
-      @keyframes spin {
-        0% {
-          transform: rotate(0deg);
-        }
+      body {
+        min-height: 100vh;
+        min-height: 100dvh;
+        background-color: inherit;
+        overflow-x: hidden;
+      }
 
-        100% {
-          transform: rotate(360deg);
-        }
+      #root {
+        min-height: 100vh;
+        min-height: 100dvh;
       }
     </style>
-
   </head>
 
   <body>
-    <noscript>You need to enable JavaScript to run this app.</noscript>
-    <div id="root">
-      <!--loading screen-->
-      <div id="loader" class="divLoader">
-        <svg class="svgLoader" viewBox="0 0 100 100" width="10em" height="10em">
-          <path ng-attr-d="{{config.pathCmd}}" ng-attr-fill="{{config.color}}" stroke="none"
-            d="M10 50A40 40 0 0 0 90 50A40 42 0 0 1 10 50" fill="#515390" transform="rotate(179.719 50 51)">
-            <animateTransform attributeName="transform" type="rotate" calcMode="linear" values="0 50 51;360 50 51"
-              keyTimes="0;1" dur="1s" begin="0s" repeatCount="indefinite"></animateTransform>
-          </path>
-        </svg>
-      </div>
-    </div>
+    <noscript>
+      You need to enable JavaScript to run this app.
+    </noscript>
+
+    <div id="root"></div>
   </body>
-
-  <script>
-    function setLoadTheme() {
-      if (localStorage.themeName) {
-        document.getElementById('loader').className = `divLoader ${localStorage.themeName}`;
-      }
-      else {
-        const darkMediaQuery = window.matchMedia('(prefers-color-scheme: dark)');
-        const theme = darkMediaQuery.matches ? 'dark' : 'light';
-        document.getElementById('loader').className = `divLoader ${theme}`;
-      }
-
-    }
-    setLoadTheme();
-  </script>
 
 </html>

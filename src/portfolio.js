@@ -1,102 +1,190 @@
-import aboutpic from './components/Access/lonebots_logo.png'
+import aboutpic from './components/Access/lonebots_logo.png';
 
 const header = {
-  // all the properties are optional - can be left empty or deleted
-  homepage: 'https://jishnusuresh.me/',
-  title: 'JS.',
-}
+  homepage: '/',
+  title: 'Jishnu Suresh',
+};
 
 const about = {
   photo: aboutpic,
-  // all the properties are optional - can be left empty or deleted
   fname: 'Jishnu',
   lname: 'Suresh',
-  role: 'Developer  |  Robots  |  Travel',
+  role: 'Software engineer / robotics',
   nickname: 'lonebots',
+
   description:
-    "Keep it simple and stupid. That's how I work. Engineer. Developer. aspiring robotisit.",
-  resume:
-    'https://drive.google.com/file/d/1PYr2yktnL-_eUOMtfksfIdVTT4xjB_8Z/view?usp=drive_link',
+    'Software engineer interested in robotics, systems, and understanding how things work.',
+
+  intro:
+    'I spent the last three years building software at Buy Me a Coffee. I am now moving closer to the physical side of computing — studying robotics, control, computer vision, and the systems that make machines move.',
+
+  resume: 'https://drive.google.com/file/d/1PYr2yktnL-_eUOMtfksfIdVTT4xjB_8Z/view?usp=drive_link',
+
   social: {
     linkedin: 'https://www.linkedin.com/in/lonebots/',
     github: 'https://github.com/lonebots',
     instagram: 'https://instagram.com/lonebots',
     twitter: 'https://twitter.com/lonebots',
   },
-}
+};
 
-const projects = [
-  // projects can be added an removed
-  // if there are no projects, Projects section won't show up
+const works = [
   {
+    slug: 'noteit',
     name: 'Noteit',
+    year: 2024,
+    type: 'Web application',
+
     description:
-      'A simple note-taking application that allows users to create, read, update, and delete notes, providing a convenient way to organize and manage their thoughts, tasks, and important information along with a clean and intuitive user interface. Get started and boost your productivity today!',
-    stack: ['MongoDB', 'Express', 'React Js', 'Node'],
+      'A simple note-taking application built while exploring the MERN stack and full-stack application development.',
+
+    stack: ['MongoDB', 'Express', 'React', 'Node'],
+
     sourceCode: 'https://github.com/lonebots/noteit',
     livePreview: 'https://noteit-taupe.vercel.app/',
+
+    content: {
+      overview:
+        'Noteit is a lightweight note-taking application for creating, editing and organising notes.',
+
+      problem:
+        'The project started as an exercise in building a complete application rather than isolated frontend or backend features.',
+
+      approach:
+        'The application uses React on the frontend and a Node/Express API backed by MongoDB.',
+
+      lessons:
+        'The project was primarily useful for understanding how the different pieces of a full-stack application fit together.',
+    },
   },
+
   {
-    name: 'Blood Bank App',
+    slug: 'water-meter-reader',
+    name: 'IoT Water Meter Reader',
+    year: 2022,
+    type: 'B.Tech final year project',
+
     description:
-      'A simple web application that can be used for the efficient management of a blood bank. The project was developed as a part of the Application Software Developement Lab during my BTech degree. The project incorporate a minimalistic UI which very much user friendly.',
-    stack: ['Node', 'React Js', 'Express', 'MySQL'],
-    sourceCode: 'https://github.com/lonebots/Blood-Bank',
-    livePreview: 'https://lonebots.github.io/blood-bank-app/',
-  },
-  {
-    name: 'IoT - Water Meter Reader',
-    description:
-      'An IoT based automatic water consumption monitoring system for analog water meters. This was done for my BTech final year project with a my team. The device is really usefull in taking water meter readings to monitor consumption and save water.',
-    stack: [
-      'RaspberryPi',
-      'Python',
-      'ML',
-      'React',
-      'MySQL',
-      'NodeJs',
-      'AmazonEC2',
-    ],
+      'An IoT system for automatically reading analogue water meters and monitoring consumption.',
+
+    stack: ['Raspberry Pi', 'Python', 'Machine Learning', 'React', 'MySQL', 'Node.js'],
+
     sourceCode: 'https://github.com/lonebots/water-meter-project',
     livePreview: 'https://watermeterapp.netlify.app/',
+
+    content: {
+      overview:
+        'A system for converting analogue water meter readings into digital consumption data.',
+
+      problem: 'Manual meter readings are repetitive and make continuous monitoring difficult.',
+
+      approach:
+        'The project combined a Raspberry Pi, image processing and machine learning with a web application for monitoring the resulting data.',
+
+      lessons:
+        'This was one of my first projects where software interacted directly with a physical system.',
+    },
   },
+
   {
-    name: 'Image Classifier',
+    slug: 'blood-bank',
+    name: 'Blood Bank App',
+    year: 2022,
+    type: 'Academic project',
+
     description:
-      'Simple Image Classifier app build as a part of TinkerHub Practical AI BootCamp. The classifer efficiently makes classification among pictures supplied to it as a TRUCK of SHIP. The classification model is build using Tensorflow.',
-    stack: ['Tensorflow', 'Python', 'Numpy'],
+      'A web application for managing blood bank records, developed as part of my B.Tech coursework.',
+
+    stack: ['React', 'Node', 'Express', 'MySQL'],
+
+    sourceCode: 'https://github.com/lonebots/Blood-Bank',
+    livePreview: 'https://lonebots.github.io/blood-bank-app/',
+
+    content: {
+      overview: 'A basic information management system for maintaining blood bank records.',
+
+      problem:
+        'The project explored how a database-backed application could simplify common administrative operations.',
+
+      approach:
+        'The frontend was built with React while Node and Express handled the backend API and MySQL stored application data.',
+
+      lessons:
+        'The project introduced me to building applications around persistent data rather than purely client-side interfaces.',
+    },
+  },
+
+  {
+    slug: 'image-classifier',
+    name: 'Binary Image Classifier',
+    year: 2021,
+    type: 'Machine learning',
+
+    description:
+      'A small image classification experiment that distinguishes between trucks and ships.',
+
+    stack: ['Python', 'TensorFlow', 'NumPy'],
+
     sourceCode: 'https://github.com/lonebots/binary_image_classifier',
-    livePreview: '_',
+
+    content: {
+      overview:
+        'A simple binary image classification model developed while learning practical machine learning.',
+
+      problem:
+        'The goal was to understand the basic workflow of preparing image data, training a model and evaluating its predictions.',
+
+      approach:
+        'The model was implemented using TensorFlow and trained to distinguish between two image categories.',
+
+      lessons:
+        'The project gave me a practical introduction to the machine learning workflow beyond theoretical concepts.',
+    },
   },
+
   {
-    name: 'Social Media Server',
+    slug: 'social-media-api',
+    name: 'Social Media API',
+    year: 2021,
+    type: 'Backend',
+
     description:
-      'A REST based API sever implementation done as a part of self-learning. The project helped me explore the MERN stack as a prominent Back-End developemnet technolgy. The learning curve was pretty much steap.',
-    stack: ['Typescript', 'Node', 'Zod', 'Express', 'MongoDB'],
+      'A REST API developed while exploring backend architecture and the TypeScript ecosystem.',
+
+    stack: ['TypeScript', 'Node', 'Express', 'MongoDB', 'Zod'],
+
     sourceCode: 'https://github.com/lonebots/socialmedia-api-server',
-    livePreview: '_',
+
+    content: {
+      overview: 'A REST-based backend for a social media application.',
+
+      problem:
+        'The project was an exercise in understanding how a backend service should structure data validation, routing and persistence.',
+
+      approach: 'The API uses TypeScript, Express, MongoDB and Zod for request validation.',
+
+      lessons:
+        'The project helped me understand backend systems beyond the CRUD abstractions provided by larger frameworks.',
+    },
   },
-]
+];
 
 const skills = [
-  // skills can be added or removed
-  // if there are no skills, Skills section won't show up
   'JavaScript',
   'TypeScript',
-  'MySQL',
-  'Redux',
-  'Git',
-  'MERN',
-  'ROS',
-  'Tensorflow',
-  'Pytorch',
-]
+  'Python',
+  'C++',
+  'React',
+  'Node.js',
+  'ROS 2',
+  'TensorFlow',
+  'PyTorch',
+];
 
 const contact = {
-  // email is optional - if left empty Contact section won't show up
   email: 'jishnusurajila@gmail.com',
   blog: 'https://lonebots.hashnode.dev/',
   know_more: 'https://github.com/lonebots?tab=repositories',
-}
+};
 
-export { header, about, projects, skills, contact }
+export { header, about, works, skills, contact };

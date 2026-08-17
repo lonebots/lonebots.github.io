@@ -1,42 +1,35 @@
-import { createContext, useEffect, useState } from 'react'
-import PropTypes from 'prop-types'
+import { createContext, useEffect, useMemo, useState } from 'react';
+import PropTypes from 'prop-types';
 
-const ThemeContext = createContext()
+const ThemeContext = createContext();
 
 function ThemeProvider({ children }) {
-  const [themeName, setThemeName] = useState('light')
+  const [themeName, setThemeName] = useState(() => {
+    const savedTheme = localStorage.getItem('themeName');
+
+    if (savedTheme === 'dark' || savedTheme === 'light') {
+      return savedTheme;
+    }
+
+    return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+  });
 
   useEffect(() => {
-    if (localStorage.themeName) {
-      setThemeName(localStorage.themeName)
-    }
-    else {
-      const darkMediaQuery = window.matchMedia('(prefers-color-scheme: dark)')
-      setThemeName(darkMediaQuery.matches ? 'dark' : 'light')
-      darkMediaQuery.addEventListener('change', (e) => {
-        setThemeName(e.matches ? 'dark' : 'light')
-      })
-    }
-
-
-  }, [])
+    document.documentElement.setAttribute('data-theme', themeName);
+    localStorage.setItem('themeName', themeName);
+  }, [themeName]);
 
   const toggleTheme = () => {
-    const name = themeName === 'dark' ? 'light' : 'dark'
-    localStorage.setItem('themeName', name)
-    setThemeName(name)
-  }
+    setThemeName((current) => (current === 'dark' ? 'light' : 'dark'));
+  };
 
-  return (
-    // eslint-disable-next-line react/jsx-no-constructed-context-values
-    <ThemeContext.Provider value={[{ themeName, toggleTheme }]}>
-      {children}
-    </ThemeContext.Provider>
-  )
+  const value = useMemo(() => [{ themeName, toggleTheme }], [themeName]);
+
+  return <ThemeContext.Provider value={value}>{children}</ThemeContext.Provider>;
 }
 
 ThemeProvider.propTypes = {
   children: PropTypes.node.isRequired,
-}
+};
 
-export { ThemeProvider, ThemeContext }
+export { ThemeProvider, ThemeContext };

@@ -1,0 +1,36 @@
+name: CI
+
+on:
+  push:
+    branches: [main, design-rewamp-2.0]
+  pull_request:
+    branches: [main, design-rewamp-2.0]
+
+jobs:
+  lint-and-build:
+    runs-on: ubuntu-latest
+
+    strategy:
+      matrix:
+        node-version: [18.x]
+
+    steps:
+      - uses: actions/checkout@v3
+
+      - name: Use Node.js ${{ matrix.node-version }}
+        uses: actions/setup-node@v3
+        with:
+          node-version: ${{ matrix.node-version }}
+          cache: 'npm'
+
+      - name: Install dependencies
+        run: npm install
+
+      - name: Run ESLint
+        run: npm run lint
+
+      - name: Build project
+        run: npm run build
+
+      - name: Check build succeeds
+        run: test -d build && echo "Build successful"

@@ -1,0 +1,53 @@
+.page-loader {
+  min-height: 60vh;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.dot-loader {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.dot-loader span {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+
+  background: #515390;
+
+  animation: dot-bounce 0.8s ease-in-out infinite;
+}
+
+.dark .dot-loader span {
+  background: #8b8fc7;
+}
+
+.dot-loader span:nth-child(2) {
+  animation-delay: 0.12s;
+}
+
+.dot-loader span:nth-child(3) {
+  animation-delay: 0.24s;
+}
+
+@keyframes dot-bounce {
+  0%,
+  60%,
+  100% {
+    transform: translateY(0);
+  }
+
+  30% {
+    transform: translateY(-10px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dot-loader span {
+    animation: none;
+  }
+}

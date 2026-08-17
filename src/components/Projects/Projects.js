@@ -1,41 +1,42 @@
-import { useEffect } from 'react'
-import uniqid from 'uniqid'
-import GitHub from '../Github/Github'
-import { projects, contact } from '../../portfolio'
+import { useEffect } from 'react';
+import { Link } from 'react-router-dom';
 
-import ProjectContainer from '../ProjectContainer/ProjectContainer'
-import './Projects.css'
+import { projects } from '../../portfolio';
+
+import './Projects.css';
 
 function Projects() {
-  const title = 'Works'
-
   useEffect(() => {
-    document.title = title
-  }, [title])
-
-
-  if (!projects.length) return null
+    document.title = 'Works | Jishnu Suresh';
+  }, []);
 
   return (
-    <div className='projects'>
-      <h2 className='section__title' > Projects 🎯 </h2 >
+    <section className="projects">
+      <header className="projects__header">
+        <p>Selected work</p>
 
-      <div className='projects__grid'>
-        {projects.map((project) => (
-          <ProjectContainer key={uniqid()} project={project} />
+        <h1>Things I&apos;ve built.</h1>
+      </header>
+
+      <div className="projects__list">
+        {projects.map((project, index) => (
+          <Link key={project.slug} to={`/works/${project.slug}`} className="projects__item">
+            <span className="projects__number">{String(index + 1).padStart(2, '0')}</span>
+
+            <span className="projects__content">
+              <span className="projects__name">{project.name}</span>
+
+              <span className="projects__description">{project.description}</span>
+            </span>
+
+            <span className="projects__year">{project.year}</span>
+
+            <span className="projects__arrow">→</span>
+          </Link>
         ))}
       </div>
-
-      <div className='project__more'>
-        <a href={contact.know_more} target='__blank'>
-          <span type='button' className='btn btn--outline explore'>
-            explore more projects?
-          </span>
-        </a>
-      </div>
-      <GitHub />
-    </div>
-  )
+    </section>
+  );
 }
 
-export default Projects
+export default Projects;

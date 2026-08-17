@@ -1,39 +1,53 @@
-.nav__list {
-  margin-right: 1.5em;
+.nav {
   display: flex;
-}
-.nav__list-item {
-  margin-left: 1.5em;
+  align-items: baseline;
+  gap: 20px;
 }
 
-.app .nav__hamburger {
-  display: none;
+.nav__links {
+  display: flex;
+  gap: 18px;
+}
+
+.nav__link,
+.nav__theme {
+  color: var(--clr-fg-muted);
+
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 12px;
+
+  transition: color 150ms ease;
+}
+
+.nav__link:hover,
+.nav__theme:hover {
+  color: var(--clr-fg-alt);
+}
+
+.nav__link--active {
+  color: var(--clr-primary);
 }
 
 .nav__theme {
-  margin-top: 0.4em;
+  border-left: 1px solid var(--clr-border);
+  padding-left: 20px;
 }
 
 @media (max-width: 600px) {
-  .nav__list {
-    display: none;
-    flex-direction: column;
-    justify-content: center;
-    align-items: center;
-    position: fixed;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    z-index: 2;
+  .nav {
+    gap: 12px;
   }
 
-  .nav__list-item {
-    margin: 0.5em 0;
+  .nav__links {
+    gap: 12px;
   }
 
-  .app .nav__hamburger {
-    display: flex;
-    z-index: 2;
-    margin-left: 0.8em;
+  .nav__theme {
+    padding-left: 12px;
+  }
+
+  .nav__link,
+  .nav__theme {
+    font-size: 11px;
   }
 }
