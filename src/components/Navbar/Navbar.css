@@ -1,39 +1,131 @@
+.nav {
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+}
+
 .nav__list {
-  margin-right: 1.5em;
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+}
+
+.nav__list-item {
   display: flex;
 }
-.nav__list-item {
-  margin-left: 1.5em;
+
+/* Navigation links */
+
+.link--nav {
+  position: relative;
+
+  color: var(--clr-fg-muted);
+
+  font-family: inherit;
+  font-size: 0.95rem;
+  font-weight: 400;
+
+  text-decoration: none;
+
+  padding-bottom: 2px;
+
+  transition: color 150ms ease;
 }
 
-.app .nav__hamburger {
-  display: none;
+.link--nav::after {
+  content: '';
+
+  position: absolute;
+  left: 0;
+  bottom: 0;
+
+  width: 100%;
+  height: 1px;
+
+  background-color: currentColor;
+
+  transform: scaleX(0);
+  transform-origin: right;
+
+  transition: transform 180ms ease;
 }
+
+.link--nav:hover,
+.link--nav:focus-visible {
+  color: var(--clr-fg);
+}
+
+.link--nav:hover::after,
+.link--nav:focus-visible::after {
+  transform: scaleX(1);
+  transform-origin: left;
+}
+
+/* Theme toggle */
 
 .nav__theme {
-  margin-top: 0.4em;
+  display: flex;
+
+  width: 22px;
+  height: 22px;
+
+  padding: 0;
+
+  color: var(--clr-fg-muted);
+
+  transition: color 150ms ease, transform 180ms ease;
 }
 
+.nav__theme svg {
+  width: 19px;
+  height: 19px;
+}
+
+.nav__theme:hover {
+  color: var(--clr-fg);
+}
+
+.nav__theme:active {
+  transform: rotate(15deg);
+}
+
+/* Hamburger: hidden on desktop */
+
+.nav__hamburger {
+  display: none;
+
+  width: 22px;
+  height: 22px;
+
+  padding: 0;
+
+  color: var(--clr-fg-muted);
+}
+
+.nav__hamburger svg {
+  width: 20px;
+  height: 20px;
+}
+
+/* Mobile */
+
 @media (max-width: 600px) {
+  .nav {
+    gap: 1rem;
+  }
+
   .nav__list {
-    display: none;
-    flex-direction: column;
-    justify-content: center;
-    align-items: center;
-    position: fixed;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    z-index: 2;
+    gap: 1rem;
   }
 
-  .nav__list-item {
-    margin: 0.5em 0;
+  .link--nav {
+    font-size: 0.9rem;
   }
 
-  .app .nav__hamburger {
+  /* Show hamburger only on mobile */
+  .nav__hamburger {
     display: flex;
-    z-index: 2;
-    margin-left: 0.8em;
+    align-items: center;
+    justify-content: center;
   }
 }

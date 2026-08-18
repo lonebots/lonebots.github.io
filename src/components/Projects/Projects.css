@@ -1,19 +1,38 @@
 .projects {
-  min-height: 86vh;
-}
-.projects__grid {
-  max-width: 850px;
-  width: fit-content;
-  margin: 1.5em auto;
-  flex: auto;
+  width: 100%;
 }
 
-.project__more {
+.projects__intro {
+  margin-bottom: 2.5rem;
+}
+
+.projects__intro h1 {
+  margin-bottom: 0.75rem;
+  color: var(--clr-fg-alt);
+}
+
+.projects__intro p {
+  max-width: 62ch;
+  color: var(--clr-fg);
+}
+
+.projects__list {
   display: flex;
-  width: fit-content;
-  align-self: center;
-  margin: auto;
+  flex-direction: column;
+  gap: 2rem;
+}
+
+.projects__list h2,
+.projects__list h3 {
+  color: var(--clr-fg-alt);
 }
 
 @media (max-width: 600px) {
+  .projects__intro {
+    margin-bottom: 2rem;
+  }
+
+  .projects__list {
+    gap: 1.5rem;
+  }
 }

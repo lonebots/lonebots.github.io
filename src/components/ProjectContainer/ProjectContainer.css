@@ -1,69 +1,45 @@
 .project {
-  font-family: var(--font-family-primary);
-  padding: 2em;
-  width: 800px;
-  height: fit-content;
-  margin: 0.2em auto;
-  text-align: left;
-  box-shadow: var(--shadow);
-  transition: transform 0.2s linear;
-  display: flex;
+  max-width: 600px;
 }
 
-.project:hover {
-  font-family: var(--font-family-secondary);
-  transform: translateY(-7px);
+.project__name {
+  margin-bottom: 0.35rem;
+  font-size: 1.05rem;
+  font-weight: 500;
 }
 
-.project__head {
-  display: flex;
-  flex-direction: column;
-  max-width: 680px;
+.project__name a {
+  color: var(--clr-primary);
+}
+
+.project__name a:hover {
+  text-decoration: underline;
 }
 
 .project__description {
-  font-weight: 300;
-  font-size: 13px;
-  margin-top: 0.6em;
-  text-align: justify;
-  margin-right: 1.5em;
+  margin-bottom: 0.5rem;
 }
 
-.project__link {
-  margin: auto;
+.project__meta {
+  color: var(--clr-fg-muted);
+
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  line-height: 1.6;
+}
+
+.project__links {
   display: flex;
-  flex-direction: row;
-}
+  gap: 1rem;
+  margin-top: 0.5rem;
 
-.project__stack {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: left;
-}
-
-.project__stack-item {
-  margin: 0.5em;
-  font-weight: 500;
   font-size: 0.8rem;
-  color: var(--clr-fg-alt);
 }
 
-.project .link--icon {
-  margin-left: 0.5em;
+.project__links a {
+  color: var(--clr-primary);
 }
 
-@media (max-width: 800px) {
-  .project {
-    padding: 1.5em 1.2em;
-    width: 90%;
-    height: fit-content;
-    text-align: left;
-    box-shadow: var(--shadow);
-    transition: transform 0.2s linear;
-    display: flex;
-    flex-direction: column;
-  }
-
-
-
+.project__links a:hover {
+  text-decoration: underline;
 }

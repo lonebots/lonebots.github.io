@@ -1,26 +1,20 @@
-import { header, about } from '../../portfolio'
-import Navbar from '../Navbar/Navbar'
-import './Header.css'
+import { Link } from 'react-router-dom';
+import { header } from '../../portfolio';
+import Navbar from '../Navbar/Navbar';
+
+import './Header.css';
 
 function Header() {
-  const { homepage, title } = header
-  const { photo } = about
-
   return (
-    <header className='header center'>
-      <h3>
-        {homepage ? (
-          <a href={homepage}>
-            {/* {title} */}
-            <img src={photo} alt='dp' className='header__logo' />
-          </a>
-        ) : (
-          { title }
-        )}
-      </h3>
+    <header className="header">
+      <Link className="header__name" to="/">
+        {' '}
+        {header.title}
+      </Link>
+
       <Navbar />
     </header>
-  )
+  );
 }
 
-export default Header
+export default Header;

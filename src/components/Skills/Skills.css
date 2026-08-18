@@ -1,29 +1,23 @@
-.skills{
-  margin-top: 3em;
+.skills {
+  margin-top: 48px;
 }
 
 .skills__list {
-  max-width: 100%;
-  width: 60%;
-  margin: 0 auto;
   display: flex;
   flex-wrap: wrap;
-  justify-content: center;
+  gap: 8px;
 }
 
 .skills__list-item {
-  font-family: var(--font-family-secondary);
-  margin: 0.2em;
-}
+  padding: 6px 10px;
 
-@media(max-width:600px){
-  .skills__list {
-  max-width: 80%;
-  width: 60%;
-  margin: 0 auto;
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-}
+  color: var(--clr-fg-muted);
 
+  background: var(--clr-bg-alt);
+
+  border: 1px solid color-mix(in srgb, var(--clr-fg) 8%, transparent);
+
+  border-radius: 5px;
+
+  font-size: 12px;
 }

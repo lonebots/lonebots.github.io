@@ -1,52 +1,35 @@
-import uniqid from 'uniqid'
-import GitHubIcon from '@material-ui/icons/GitHub'
-import LaunchIcon from '@material-ui/icons/Launch'
-import './ProjectContainer.css'
+import { Link } from 'react-router-dom';
+
+import './ProjectContainer.css';
 
 function ProjectContainer({ project }) {
   return (
-    <div className='project'>
-      <div className='project__head'>
-        <h4>{project.name}</h4>
+    <article className="project">
+      <h2 className="project__name">
+        <Link to={`/works/${project.slug}`}>{project.name}</Link>
+      </h2>
 
-        <p className='project__description'>
-          &emsp;&emsp;{project.description}
-        </p>
-        {project.stack && (
-          <ul className='project__stack'>
-            {project.stack.map((item) => (
-              <li key={uniqid()} className='project__stack-item'>
-                {item}
-              </li>
-            ))}
-          </ul>
-        )}
-      </div>
-      <div className='project__link'>
+      <p className="project__description">{project.description}</p>
+
+      <div className="project__meta">{project.stack.join(' · ')}</div>
+
+      <div className="project__links">
+        <Link to={`/works/${project.slug}`}>details →</Link>
+
         {project.sourceCode && (
-          <a
-            target='__blank'
-            href={project.sourceCode}
-            aria-label='source code'
-            className='link link--icon'
-          >
-            <GitHubIcon />
+          <a href={project.sourceCode} target="_blank" rel="noreferrer">
+            source ↗
           </a>
         )}
 
         {project.livePreview && (
-          <a
-            target='__blank'
-            href={project.livePreview}
-            aria-label='live preview'
-            className='link link--icon'
-          >
-            <LaunchIcon />
+          <a href={project.livePreview} target="_blank" rel="noreferrer">
+            live ↗
           </a>
         )}
       </div>
-    </div>
-  )
+    </article>
+  );
 }
 
-export default ProjectContainer
+export default ProjectContainer;

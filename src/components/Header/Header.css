@@ -1,35 +1,31 @@
 .header {
-  height: 6em;
-  max-width: 800px;
+  width: min(92%, 600px);
+  height: 64px;
+
+  margin: 0 auto;
+
+  display: flex;
+  align-items: center;
   justify-content: space-between;
 }
 
 .header__logo {
-  width: 48px;
-  height: auto;
-  margin-top: 1em;
-  justify-items: center;
+  width: 34px;
+  height: 34px;
+
+  display: block;
+
   border-radius: 50%;
-  -webkit-border-radius: 50%;
-  -moz-border-radius: 50%;
-  -ms-border-radius: 50%;
-  -o-border-radius: 50%;
 }
 
 @media (max-width: 600px) {
   .header {
-    height: 4em;
-    margin: 1em;
-    justify-content: space-between;
+    width: 90%;
+    height: 56px;
   }
 
   .header__logo {
-    width: 40px;
-    height: auto;
-    border-radius: 50%;
-    -webkit-border-radius: 50%;
-    -moz-border-radius: 50%;
-    -ms-border-radius: 50%;
-    -o-border-radius: 50%;
+    width: 30px;
+    height: 30px;
   }
 }

@@ -2,98 +2,152 @@
 <html lang="en">
 
   <head>
+    <!-- Google Tag Manager -->
+    <script>
+      (function (w, d, s, l, i) {
+        w[l] = w[l] || [];
+        w[l].push({
+          'gtm.start': new Date().getTime(),
+          event: 'gtm.js',
+        });
+
+        var f = d.getElementsByTagName(s)[0];
+        var j = d.createElement(s);
+        var dl = l != 'dataLayer' ? '&l=' + l : '';
+
+        j.async = true;
+        j.src = 'https://www.googletagmanager.com/gtm.js?id=' + i + dl;
+
+        f.parentNode.insertBefore(j, f);
+      })(window, document, 'script', 'dataLayer', 'GTM-PBVNJX4F');
+    </script>
+    <!-- End Google Tag Manager -->
+
     <meta charset="utf-8" />
-    <link rel="icon" href="%PUBLIC_URL%/logo.png" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="description" content="portfolio" />
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;700&display=swap" rel="stylesheet">
-    <title>jishnu | portfolio</title>
 
-    <!-- Google / Search Engine Tags -->
-    <meta itemprop="name" content="jishnu | home">
-    <meta itemprop="description" content="portfolio">
-    <meta itemprop="image" content="">
+    <title>Jishnu Suresh | Portfolio</title>
 
-    <!-- Facebook Meta Tags -->
-    <meta property="og:url" content="https://jishnusuresh.me">
-    <meta property="og:type" content="website">
-    <meta property="og:title" content="jishnu | home">
-    <meta property="og:description" content="portfolio">
-    <meta property="og:image" content="">
+    <meta name="description"
+      content="Jishnu Suresh — Software engineer interested in robotics, systems, and things that move." />
 
-    <!-- Twitter Meta Tags -->
-    <meta name="twitter:card" content="https://jishnusuresh.me">
-    <meta name="twitter:title" content="jishnu | home">
-    <meta name="twitter:description" content="portfolio">
-    <meta name="twitter:image" content="">
+    <meta name="robots" content="index, follow" />
+    <meta name="language" content="English" />
+    <meta name="author" content="Jishnu Suresh" />
+    <meta name="theme-color" content="#171717" />
 
+    <link rel="icon" href="%PUBLIC_URL%/logo.png" />
+
+    <!-- Canonical URL -->
+    <link rel="canonical" href="%REACT_APP_SITE_URL%" />
+
+    <!-- RSS -->
+    <link rel="alternate" type="application/rss+xml" title="Jishnu Suresh — Writing"
+      href="%REACT_APP_SITE_URL%/feed.xml" />
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+
+    <link
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap"
+      rel="stylesheet" />
+    <!-- End Fonts -->
+
+    <!-- Open Graph -->
+    <meta property="og:url" content="%REACT_APP_SITE_URL%" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Jishnu Suresh | Portfolio" />
+    <meta property="og:description"
+      content="Software engineer interested in robotics, systems, and things that move." />
+    <meta property="og:site_name" content="Jishnu Suresh" />
+
+    <!-- Twitter -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Jishnu Suresh | Portfolio" />
+    <meta name="twitter:description"
+      content="Software engineer interested in robotics, systems, and things that move." />
+
+    <!-- Structured Data -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Person",
+        "name": "Jishnu Suresh",
+        "url": "%REACT_APP_SITE_URL%",
+        "description": "Software engineer interested in robotics, systems, and things that move.",
+        "sameAs": [
+          "https://github.com/lonebots",
+          "https://linkedin.com/in/lonebots",
+          "https://instagram.com/lonebots",
+          "https://twitter.com/lonebots"
+        ]
+      }
+    </script>
+
+    <!-- Set theme before React loads -->
+    <script>
+      (() => {
+        const savedTheme = localStorage.getItem('themeName');
+
+        const theme =
+          savedTheme === 'dark' || savedTheme === 'light'
+            ? savedTheme
+            : window.matchMedia('(prefers-color-scheme: dark)').matches
+              ? 'dark'
+              : 'light';
+
+        document.documentElement.dataset.theme = theme;
+      })();
+    </script>
+
+    <!-- Prevent background flash before React/CSS loads -->
     <style>
-      .svgLoader {
-        animation: spin 4s linear infinite;
-        margin: auto;
+      html,
+      body,
+      #root {
+        width: 100%;
+        min-width: 100%;
+        min-height: 100%;
+        margin: 0;
+        padding: 0;
       }
 
-      .divLoader {
-        width: 100vw;
-        height: 100vh;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        z-index: 9999;
+      html {
+        background: #f8f8f6;
       }
 
-      .dark {
-        background-color: #0d1117;
+      html[data-theme='light'] {
+        background: #f8f8f6;
       }
 
-      .light {
-        background-color: white;
+      html[data-theme='dark'] {
+        background: #171717;
       }
 
-      @keyframes spin {
-        0% {
-          transform: rotate(0deg);
-        }
+      body {
+        min-height: 100vh;
+        min-height: 100dvh;
+        background: inherit;
+        overflow-x: hidden;
+      }
 
-        100% {
-          transform: rotate(360deg);
-        }
+      #root {
+        min-height: 100vh;
+        min-height: 100dvh;
       }
     </style>
-
   </head>
 
   <body>
-    <noscript>You need to enable JavaScript to run this app.</noscript>
-    <div id="root">
-      <!--loading screen-->
-      <div id="loader" class="divLoader">
-        <svg class="svgLoader" viewBox="0 0 100 100" width="10em" height="10em">
-          <path ng-attr-d="{{config.pathCmd}}" ng-attr-fill="{{config.color}}" stroke="none"
-            d="M10 50A40 40 0 0 0 90 50A40 42 0 0 1 10 50" fill="#515390" transform="rotate(179.719 50 51)">
-            <animateTransform attributeName="transform" type="rotate" calcMode="linear" values="0 50 51;360 50 51"
-              keyTimes="0;1" dur="1s" begin="0s" repeatCount="indefinite"></animateTransform>
-          </path>
-        </svg>
-      </div>
-    </div>
+    <!-- Google Tag Manager (noscript) -->
+    <noscript>
+      <iframe src="https://www.googletagmanager.com/ns.html?id=GTM-PBVNJX4F" height="0" width="0"
+        style="display: none; visibility: hidden"></iframe>
+    </noscript>
+    <!-- End Google Tag Manager (noscript) -->
+
+    <div id="root"></div>
   </body>
-
-  <script>
-    function setLoadTheme() {
-      if (localStorage.themeName) {
-        document.getElementById('loader').className = `divLoader ${localStorage.themeName}`;
-      }
-      else {
-        const darkMediaQuery = window.matchMedia('(prefers-color-scheme: dark)');
-        const theme = darkMediaQuery.matches ? 'dark' : 'light';
-        document.getElementById('loader').className = `divLoader ${theme}`;
-      }
-
-    }
-    setLoadTheme();
-  </script>
 
 </html>

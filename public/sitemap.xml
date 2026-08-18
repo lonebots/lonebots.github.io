@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url>
+    <loc>http://localhost:3000/</loc>
+  </url>
+
+  <url>
+    <loc>http://localhost:3000/works</loc>
+  </url>
+
+  <url>
+    <loc>http://localhost:3000/blog</loc>
+  </url>
+
+  <url>
+    <loc>http://localhost:3000/works/social-media-server</loc>
+  </url>
+
+  <url>
+    <loc>http://localhost:3000/works/noteit</loc>
+  </url>
+
+  <url>
+    <loc>http://localhost:3000/works/water-meter-reader</loc>
+  </url>
+
+  <url>
+    <loc>http://localhost:3000/works/blood-bank</loc>
+  </url>
+
+  <url>
+    <loc>http://localhost:3000/works/image-classifier</loc>
+  </url>
+</urlset>
