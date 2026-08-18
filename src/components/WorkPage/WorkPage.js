@@ -1,13 +1,13 @@
 import { useEffect } from 'react';
 import { Link, useParams } from 'react-router-dom';
-import { works } from '../../portfolio';
+import { projects } from '../../portfolio';
 
 import './WorkPage.css';
 
 function WorkPage() {
   const { slug } = useParams();
 
-  const work = works.find((item) => item.slug === slug);
+  const work = projects.find((item) => item.slug === slug);
 
   useEffect(() => {
     if (work) {
@@ -22,7 +22,7 @@ function WorkPage() {
 
         <h1 className="work-page__title">Work not found.</h1>
 
-        <Link to="/works" className="text-link">
+        <Link to="/projects" className="text-link">
           ← back to work
         </Link>
       </article>
@@ -32,7 +32,7 @@ function WorkPage() {
   return (
     <article className="page work-page">
       <header className="work-page__header">
-        <Link to="/works" className="work-page__back">
+        <Link to="/projects" className="work-page__back">
           ← work
         </Link>
 

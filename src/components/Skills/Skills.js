@@ -8,8 +8,8 @@ function Skills() {
     <section className="skills" id="skills">
       {/* <h2 className='section__title'>Skills</h2> */}
       <ul className="skills__list">
-        {skills.map((skill, idx) => (
-          <li key={idx} className="skills__list-item btn btn--plain">
+        {skills.map((skill) => (
+          <li key={skill} className="skills__list-item btn btn--plain">
             {skill}
           </li>
         ))}
