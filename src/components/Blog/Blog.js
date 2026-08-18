@@ -1,39 +1,85 @@
-import { useEffect, useState } from 'react';
+import { useEffect } from 'react';
+import { Link, useSearchParams } from 'react-router-dom';
+import { getPosts, getTags, getPostsByTag } from '../../utils/blog';
 import './Blog.css';
 
 function Blog() {
-  const [posts] = useState([]);
-  const title = 'Blog';
+  const [searchParams, setSearchParams] = useSearchParams();
+  const selectedTag = searchParams.get('tag');
+
+  const allPosts = getPosts();
+  const tags = getTags();
+
+  const posts = selectedTag ? getPostsByTag(selectedTag) : allPosts;
 
   useEffect(() => {
-    document.title = title;
-    // TODO: Load blog posts dynamically from markdown files
-    // For now, this is a placeholder for the blog listing
-  }, [title]);
+    document.title = selectedTag ? `Blog - ${selectedTag}` : 'Blog';
+  }, [selectedTag]);
+
+  const handleTagClick = (tag) => {
+    setSearchParams({ tag });
+  };
+
+  const clearTag = () => {
+    setSearchParams({});
+  };
+
+  const getEmptyMessage = () => {
+    if (allPosts.length === 0) {
+      return 'More writing is on the way.';
+    }
+
+    if (selectedTag && posts.length === 0) {
+      return `Nothing here yet for #${selectedTag}.`;
+    }
+
+    return 'More writing is on the way.';
+  };
 
   return (
     <section className="blog">
-      <h2 className="section__title">Blog 📝</h2>
+      <header className="page-intro">
+        <h1>Blog</h1>
+      </header>
+
+      {allPosts.length > 0 && (
+        <div className="blog__filters">
+          <button
+            type="button"
+            className={`blog__filter ${!selectedTag ? 'blog__filter--active' : ''}`}
+            onClick={clearTag}
+          >
+            All
+          </button>
+
+          {tags.map((tag) => (
+            <button
+              type="button"
+              key={tag}
+              className={`blog__filter ${selectedTag === tag ? 'blog__filter--active' : ''}`}
+              onClick={() => handleTagClick(tag)}
+            >
+              #{tag}
+            </button>
+          ))}
+        </div>
+      )}
+
       <div className="blog__posts">
         {posts.length === 0 ? (
-          <p className="blog__empty">No posts yet. Check back soon!</p>
+          <div className="blog__empty">
+            <p>{getEmptyMessage()}</p>
+          </div>
         ) : (
           posts.map((post) => (
-            <article key={post.slug} className="blog__post-card card">
-              <h3>{post.title}</h3>
+            <article key={post.slug} className="blog__post">
+              <Link to={`/blog/${post.slug}`} className="blog__post-link">
+                <h2>{post.title}</h2>
+              </Link>
+
               <p className="blog__meta">{new Date(post.date).toLocaleDateString()}</p>
-              <p>{post.excerpt}</p>
-              <div className="blog__tags">
-                {post.tags &&
-                  post.tags.map((tag) => (
-                    <span key={tag} className="blog__tag">
-                      #{tag}
-                    </span>
-                  ))}
-              </div>
-              <a href={`/blog/${post.slug}`} className="link">
-                Read more →
-              </a>
+
+              <p className="blog__excerpt">{post.excerpt}</p>
             </article>
           ))
         )}

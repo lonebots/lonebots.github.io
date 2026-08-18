@@ -1,61 +1,108 @@
 import { useEffect } from 'react';
-import { about } from '../../portfolio';
+import { Link } from 'react-router-dom';
+import { projects } from '../../portfolio';
+import { calculateReadTime, getPosts } from '../../utils/blog';
 
 import './About.css';
 
 function About() {
   useEffect(() => {
-    document.title = 'About — Jishnu Suresh';
+    document.title = 'Jishnu Suresh';
   }, []);
 
+  const recentProjects = projects.slice(0, 3);
+  const recentPosts = getPosts().slice(0, 3);
+
   return (
-    <article className="page about-page">
-      <p className="page__label">About</p>
-
-      <h1 className="page__title">Jishnu Suresh</h1>
-
-      <div className="about-page__content">
-        <p>{about.description}</p>
-
-        <p>
-          I am from Kerala and studied Computer Science at Government Engineering College, Thrissur.
+    <article className="about">
+      <section className="intro">
+        <p className="intro__lead">
+          Software engineer interested in robots, systems, and things that move.
         </p>
 
-        <p>
-          I spent three years working as a software engineer at{' '}
+        <p className="intro__text">
+          I spent the last three years building software at{' '}
           <a
+            className="link__a"
             href="https://www.buymeacoffee.com/"
             target="_blank"
             rel="noreferrer"
-            className="text-link"
           >
             Buy Me a Coffee
           </a>
-          , working primarily on web software and the systems around it.
+          . Now I&apos;m exploring robotics and the boundary between software and the physical
+          world.
         </p>
+      </section>
+
+      {recentPosts.length > 0 && (
+        <section className="home-section">
+          <h2>Writings</h2>
+
+          <p>Notes on software, robotics, learning, and things I&apos;m trying to understand.</p>
+
+          <div className="home-writing">
+            {recentPosts.map((post) => (
+              <Link to={`/blog/${post.slug}`} className="home-writing__item" key={post.slug}>
+                <span className="home-writing__title">{post.title}</span>
+
+                <span className="home-writing__meta">
+                  {new Date(post.date).toLocaleDateString('en-US', {
+                    month: 'short',
+                    day: '2-digit',
+                    year: 'numeric',
+                  })}
+                  <span>·</span>
+                  {calculateReadTime(post.content)} min read
+                </span>
+              </Link>
+            ))}
+          </div>
+
+          <p style={{ marginTop: '1rem' }}>
+            <Link to="/blog" className="link">
+              View all writings →
+            </Link>
+          </p>
+        </section>
+      )}
+
+      {recentProjects.length > 0 && (
+        <section className="home-section">
+          <h2>Works</h2>
+
+          <div className="home-work">
+            {recentProjects.map((project) => (
+              <div className="home-work__item" key={project.name}>
+                <Link
+                  to={`/works/${project.slug || project.name.toLowerCase().replace(/\s+/g, '-')}`}
+                  className="home-work__title"
+                >
+                  {project.name}
+                </Link>
+                <span className="home-work__description"> — {project.description}</span>
+              </div>
+            ))}
+          </div>
+
+          <p style={{ marginTop: '1rem' }}>
+            <Link to="/works" className="link">
+              See all works →
+            </Link>
+          </p>
+        </section>
+      )}
+
+      {/* <section className="home-section home-about">
+        <h2>About</h2>
 
         <p>
-          I am now deliberately broadening the scope of what I know. Robotics has become the centre
-          of that process, particularly control systems, computer vision, simulation, embedded
-          systems and the mathematics underneath them.
+          Based in Kerala, India. B.Tech in Computer Science from Government Engineering College,
+          Thrissur.
         </p>
 
-        <p>Outside technology, I spend time with photography, music, drawing and travelling.</p>
-      </div>
-
-      <div className="about-page__links">
-        <a href={about.social.github} target="_blank" rel="noreferrer" className="text-link">
-          github
-        </a>
-
-        <a href={about.social.linkedin} target="_blank" rel="noreferrer" className="text-link">
-          linkedin
-        </a>
-
-        <a href={about.resume} target="_blank" rel="noreferrer" className="text-link">
-          resume
-        </a>
-      </div>
+        <p>Outside software, I spend time with photography, music, art, and robotics.</p>
+      </section> */}
     </article>
   );
 }

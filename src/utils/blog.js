@@ -1,90 +1,38 @@
+import { posts } from '../generated/blog';
+
 /**
- * Blog utility for parsing markdown frontmatter and content
+ * Get all blog posts sorted by date, newest first.
+ *
+ * @returns {Array} Blog posts
  */
+export const getPosts = () => [...posts].sort((a, b) => new Date(b.date) - new Date(a.date));
 
 /**
- * Parse YAML frontmatter from markdown
- * @param {string} content - Markdown content with frontmatter
- * @returns {Object} {frontmatter, markdown}
+ * Get a blog post by its slug.
+ *
+ * @param {string} slug - Blog post slug
+ * @returns {Object|undefined} Blog post
  */
-export const parseFrontmatter = (content) => {
-  const frontmatterRegex = /^---\n([\s\S]*?)\n---\n([\s\S]*)$/;
-  const match = content.match(frontmatterRegex);
-
-  if (!match) {
-    return { frontmatter: {}, markdown: content };
-  }
-
-  const frontmatterStr = match[1];
-  const markdown = match[2];
-
-  // Simple YAML parser (not full-featured)
-  const frontmatter = {};
-  const lines = frontmatterStr.split('\n');
-
-  lines.forEach((line) => {
-    const colonIndex = line.indexOf(':');
-    if (colonIndex > -1) {
-      const key = line.substring(0, colonIndex).trim();
-      let value = line.substring(colonIndex + 1).trim();
-
-      // Parse arrays
-      if (value.startsWith('[') && value.endsWith(']')) {
-        value = value
-          .slice(1, -1)
-          .split(',')
-          .map((v) => v.trim());
-      }
-
-      frontmatter[key] = value;
-    }
-  });
-
-  return { frontmatter, markdown };
-};
+export const getPostBySlug = (slug) => posts.find((post) => post.slug === slug);
 
 /**
- * Convert markdown to HTML (simple implementation)
- * @param {string} markdown - Markdown content
- * @returns {string} HTML
+ * Get all unique tags used across blog posts.
+ *
+ * @returns {Array} Sorted list of tags
  */
-export const markdownToHtml = (markdown) => {
-  let html = markdown;
-
-  // Headings
-  html = html.replace(/^### (.*?)$/gm, '<h3>$1</h3>');
-  html = html.replace(/^## (.*?)$/gm, '<h2>$1</h2>');
-  html = html.replace(/^# (.*?)$/gm, '<h1>$1</h1>');
-
-  // Bold and italic
-  html = html.replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>');
-  html = html.replace(/\*(.*?)\*/g, '<em>$1</em>');
-
-  // Code blocks
-  html = html.replace(
-    /```([a-z]*)\n([\s\S]*?)```/g,
-    '<pre><code class="language-$1">$2</code></pre>'
-  );
-
-  // Inline code
-  html = html.replace(/`([^`]+)`/g, '<code>$1</code>');
-
-  // Links
-  html = html.replace(/\[(.*?)\]\((.*?)\)/g, '<a href="$2">$1</a>');
-
-  // Lists
-  html = html.replace(/^- (.*?)$/gm, '<li>$1</li>');
-  html = html.replace(/(<li>.*?<\/li>)/s, '<ul>$1</ul>');
-
-  // Paragraphs
-  html = html.split('\n\n').map((p) => (p.match(/<[^>]+>/) ? p : `<p>${p}</p>`));
-  html = html.join('\n');
-
-  return html;
-};
+export const getTags = () => [...new Set(posts.flatMap((post) => post.tags || []))].sort();
 
 /**
- * Generate slug from title
+ * Get all posts containing a specific tag.
+ *
+ * @param {string} tag - Tag to filter by
+ * @returns {Array} Matching blog posts
+ */
+export const getPostsByTag = (tag) => getPosts().filter((post) => post.tags?.includes(tag));
+
+/**
+ * Generate a URL-safe slug from a title.
+ *
  * @param {string} title - Blog post title
  * @returns {string} URL-safe slug
  */
@@ -92,4 +40,19 @@ export const generateSlug = (title) =>
   title
     .toLowerCase()
     .replace(/[^\w\s-]/g, '')
-    .replace(/\s+/g, '-');
+    .replace(/\s+/g, '-')
+    .replace(/-+/g, '-')
+    .trim();
+
+/**
+ * Calculate approximate read time for the post
+ *
+ * @param {*} text
+ * @returns
+ */
+export function calculateReadTime(text) {
+  const words = text.trim().split(/\s+/).filter(Boolean).length;
+  const wordsPerMinute = 200;
+
+  return Math.max(1, Math.ceil(words / wordsPerMinute));
+}

@@ -1,37 +1,31 @@
-.site-header {
-  width: 100%;
-  padding: 28px 0;
-}
+.header {
+  width: min(92%, 600px);
+  height: 64px;
 
-.site-header__inner {
-  width: min(100% - 40px, 720px);
   margin: 0 auto;
 
   display: flex;
-  align-items: baseline;
+  align-items: center;
   justify-content: space-between;
-  gap: 24px;
 }
 
-.site-header__name {
-  color: var(--clr-fg-alt);
+.header__logo {
+  width: 34px;
+  height: 34px;
 
-  font-family: 'IBM Plex Mono', monospace;
-  font-size: 13px;
-  font-weight: 500;
-  letter-spacing: 0.02em;
-}
+  display: block;
 
-.site-header__name:hover {
-  color: var(--clr-primary);
+  border-radius: 50%;
 }
 
 @media (max-width: 600px) {
-  .site-header {
-    padding: 20px 0;
+  .header {
+    width: 90%;
+    height: 56px;
   }
 
-  .site-header__inner {
-    width: min(100% - 32px, 720px);
+  .header__logo {
+    width: 30px;
+    height: 30px;
   }
 }

@@ -2,46 +2,80 @@
 <html lang="en">
 
   <head>
-    <meta charset="utf-8" />
+    <!-- Google Tag Manager -->
+    <script>
+      (function (w, d, s, l, i) {
+        w[l] = w[l] || [];
+        w[l].push({
+          'gtm.start': new Date().getTime(),
+          event: 'gtm.js',
+        });
 
+        var f = d.getElementsByTagName(s)[0];
+        var j = d.createElement(s);
+        var dl = l != 'dataLayer' ? '&l=' + l : '';
+
+        j.async = true;
+        j.src = 'https://www.googletagmanager.com/gtm.js?id=' + i + dl;
+
+        f.parentNode.insertBefore(j, f);
+      })(window, document, 'script', 'dataLayer', 'GTM-PBVNJX4F');
+    </script>
+    <!-- End Google Tag Manager -->
+
+    <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
 
     <title>Jishnu Suresh | Portfolio</title>
 
-    <meta name="description" content="Jishnu Suresh - Developer, Robotics Enthusiast, Traveler" />
+    <meta name="description"
+      content="Jishnu Suresh — Software engineer interested in robotics, systems, and things that move." />
+
     <meta name="robots" content="index, follow" />
     <meta name="language" content="English" />
-    <meta name="theme-color" content="#515390" />
+    <meta name="author" content="Jishnu Suresh" />
+    <meta name="theme-color" content="#171717" />
 
     <link rel="icon" href="%PUBLIC_URL%/logo.png" />
-    <link rel="canonical" href="https://jishnusuresh.me" />
-    <link rel="alternate" type="application/rss+xml" href="https://jishnusuresh.me/feed.xml" />
+
+    <!-- Canonical URL -->
+    <link rel="canonical" href="%REACT_APP_SITE_URL%" />
+
+    <!-- RSS -->
+    <link rel="alternate" type="application/rss+xml" title="Jishnu Suresh — Writing"
+      href="%REACT_APP_SITE_URL%/feed.xml" />
 
     <!-- Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+
     <link
       href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap"
       rel="stylesheet" />
-    <!-- Fonts -->
+    <!-- End Fonts -->
 
-    <meta property="og:url" content="https://jishnusuresh.me" />
+    <!-- Open Graph -->
+    <meta property="og:url" content="%REACT_APP_SITE_URL%" />
     <meta property="og:type" content="website" />
     <meta property="og:title" content="Jishnu Suresh | Portfolio" />
-    <meta property="og:description" content="Jishnu Suresh - Developer, Robotics Enthusiast, Traveler" />
+    <meta property="og:description"
+      content="Software engineer interested in robotics, systems, and things that move." />
     <meta property="og:site_name" content="Jishnu Suresh" />
 
+    <!-- Twitter -->
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="Jishnu Suresh | Portfolio" />
-    <meta name="twitter:description" content="Jishnu Suresh - Developer, Robotics Enthusiast, Traveler" />
+    <meta name="twitter:description"
+      content="Software engineer interested in robotics, systems, and things that move." />
 
+    <!-- Structured Data -->
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
         "@type": "Person",
         "name": "Jishnu Suresh",
-        "url": "https://jishnusuresh.me",
-        "description": "Developer, Robotics Enthusiast, Traveler",
+        "url": "%REACT_APP_SITE_URL%",
+        "description": "Software engineer interested in robotics, systems, and things that move.",
         "sameAs": [
           "https://github.com/lonebots",
           "https://linkedin.com/in/lonebots",
@@ -51,7 +85,7 @@
       }
     </script>
 
-    <!-- Set the document background before React loads -->
+    <!-- Set theme before React loads -->
     <script>
       (() => {
         const savedTheme = localStorage.getItem('themeName');
@@ -67,6 +101,7 @@
       })();
     </script>
 
+    <!-- Prevent background flash before React/CSS loads -->
     <style>
       html,
       body,
@@ -79,21 +114,21 @@
       }
 
       html {
-        background-color: #fcfcfc;
-      }
-
-      html[data-theme='dark'] {
-        background-color: #0d1117;
+        background: #f8f8f6;
       }
 
       html[data-theme='light'] {
-        background-color: #fcfcfc;
+        background: #f8f8f6;
+      }
+
+      html[data-theme='dark'] {
+        background: #171717;
       }
 
       body {
         min-height: 100vh;
         min-height: 100dvh;
-        background-color: inherit;
+        background: inherit;
         overflow-x: hidden;
       }
 
@@ -105,9 +140,12 @@
   </head>
 
   <body>
+    <!-- Google Tag Manager (noscript) -->
     <noscript>
-      You need to enable JavaScript to run this app.
+      <iframe src="https://www.googletagmanager.com/ns.html?id=GTM-PBVNJX4F" height="0" width="0"
+        style="display: none; visibility: hidden"></iframe>
     </noscript>
+    <!-- End Google Tag Manager (noscript) -->
 
     <div id="root"></div>
   </body>

@@ -1,26 +1,166 @@
-.about-page__content {
-  max-width: 650px;
+.about {
+  width: 100%;
 }
 
-.about-page__content p {
-  margin-bottom: 24px;
+/* Intro */
+
+.intro {
+  margin-bottom: 4rem;
+}
+
+.intro__lead {
+  max-width: 62ch;
+
+  font-size: 1.2rem;
+  line-height: 1.65;
+  font-weight: 400;
+
+  color: var(--clr-fg-alt);
+
+  margin-bottom: 1rem;
+}
+
+.intro__text {
+  max-width: 62ch;
+
+  font-size: 1.05rem;
+  line-height: 1.7;
 
   color: var(--clr-fg);
-
-  font-family: var(--font-serif);
-  font-size: 18px;
-  line-height: 1.75;
 }
 
-.about-page__links {
+/* Home sections */
+
+.home-section {
+  margin-bottom: 3rem;
+}
+
+.home-section h2 {
+  margin-bottom: 0.8rem;
+
+  font-size: 1.25rem;
+  font-weight: 700;
+}
+
+.home-section > p {
+  max-width: 62ch;
+  margin-bottom: 0.8rem;
+
+  color: var(--clr-fg-muted);
+}
+
+/* Recent work */
+
+.home-work {
   display: flex;
-  gap: 24px;
+  flex-direction: column;
+  gap: 0.5rem;
+}
 
-  margin-top: 48px;
-  padding-top: 24px;
+.home-work__item {
+  line-height: 1.6;
+}
 
-  border-top: 1px solid var(--clr-border);
+.home-work__title {
+  color: var(--clr-fg-alt);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
 
-  font-family: var(--font-mono);
-  font-size: 12px;
+.home-work__title:hover {
+  color: var(--clr-primary-hover);
+}
+
+.home-work__description {
+  color: var(--clr-fg);
+}
+
+.home-work__stack {
+  display: block;
+  margin-top: 0.15rem;
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 0.72rem;
+  color: var(--clr-fg-muted);
+}
+
+/* Writing */
+
+.home-writing {
+  display: flex;
+  flex-direction: column;
+  margin-bottom: 0.8rem;
+}
+
+.home-writing__item {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 1rem;
+  align-items: baseline;
+  padding: 0.3rem 0;
+  color: var(--clr-fg-alt);
+}
+
+.home-writing__item:hover {
+  color: var(--clr-primary-hover);
+}
+
+.home-writing__title {
+  overflow: hidden;
+  color: var(--clr-fg-alt);
+  font-weight: 500;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.home-writing__meta {
+  display: flex;
+  gap: 0.5rem;
+  color: var(--clr-fg-muted);
+  font-size: 0.8rem;
+  white-space: nowrap;
+}
+
+/* About */
+
+.home-about p {
+  max-width: 62ch;
+  margin-bottom: 0.8rem;
+}
+
+/* Contact */
+
+.home-contact a {
+  color: var(--clr-primary);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+/* Mobile */
+
+@media (max-width: 600px) {
+  .intro {
+    padding-top: 2.5rem;
+    margin-bottom: 3rem;
+  }
+
+  .intro__lead {
+    font-size: 1.1rem;
+  }
+
+  .intro__text {
+    font-size: 1rem;
+  }
+
+  .home-section {
+    margin-bottom: 2.5rem;
+  }
+
+  .home-writing__item {
+    grid-template-columns: 1fr;
+    gap: 0.1rem;
+  }
+
+  .home-writing__meta {
+    font-size: 0.75rem;
+  }
 }

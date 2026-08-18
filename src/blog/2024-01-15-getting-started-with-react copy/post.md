@@ -3,8 +3,9 @@ title: Getting Started with React
 slug: getting-started-with-react
 date: 2024-01-15
 updated: 2024-01-15
+draft: true
 excerpt: A beginner's guide to understanding React fundamentals and building your first component.
-tags: [react, javascript, web-development]
+tags: [web-development]
 ---
 
 # Getting Started with React

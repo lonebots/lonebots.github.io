@@ -6,17 +6,13 @@ function Footer() {
   const year = new Date().getFullYear();
 
   return (
-    <footer className="site-footer">
-      <div className="site-footer__inner">
-        <span>© {year} Jishnu Suresh</span>
+    <footer className="footer">
+      <span>© {year} Jishnu Suresh</span>
 
-        <div className="site-footer__links">
-          <a href={about.social.github} target="_blank" rel="noreferrer">
-            github
-          </a>
-
-          <a href={`mailto:${'jishnusurajila@gmail.com'}`}>email</a>
-        </div>
+      <div className="footer__links">
+        <a href={about.social.github}>GitHub</a>
+        <a href={about.social.linkedin}>LinkedIn</a>
+        {/* <a href={`mailto:${'jishnusurajila@gmail.com'}`}>Email</a> */}
       </div>
     </footer>
   );

@@ -1,53 +1,131 @@
 .nav {
   display: flex;
-  align-items: baseline;
-  gap: 20px;
+  align-items: center;
+  gap: 1.25rem;
 }
 
-.nav__links {
+.nav__list {
   display: flex;
-  gap: 18px;
+  align-items: center;
+  gap: 1.25rem;
 }
 
-.nav__link,
-.nav__theme {
+.nav__list-item {
+  display: flex;
+}
+
+/* Navigation links */
+
+.link--nav {
+  position: relative;
+
   color: var(--clr-fg-muted);
 
-  font-family: 'IBM Plex Mono', monospace;
-  font-size: 12px;
+  font-family: inherit;
+  font-size: 0.95rem;
+  font-weight: 400;
+
+  text-decoration: none;
+
+  padding-bottom: 2px;
 
   transition: color 150ms ease;
 }
 
-.nav__link:hover,
-.nav__theme:hover {
-  color: var(--clr-fg-alt);
+.link--nav::after {
+  content: '';
+
+  position: absolute;
+  left: 0;
+  bottom: 0;
+
+  width: 100%;
+  height: 1px;
+
+  background-color: currentColor;
+
+  transform: scaleX(0);
+  transform-origin: right;
+
+  transition: transform 180ms ease;
 }
 
-.nav__link--active {
-  color: var(--clr-primary);
+.link--nav:hover,
+.link--nav:focus-visible {
+  color: var(--clr-fg);
 }
+
+.link--nav:hover::after,
+.link--nav:focus-visible::after {
+  transform: scaleX(1);
+  transform-origin: left;
+}
+
+/* Theme toggle */
 
 .nav__theme {
-  border-left: 1px solid var(--clr-border);
-  padding-left: 20px;
+  display: flex;
+
+  width: 22px;
+  height: 22px;
+
+  padding: 0;
+
+  color: var(--clr-fg-muted);
+
+  transition: color 150ms ease, transform 180ms ease;
 }
+
+.nav__theme svg {
+  width: 19px;
+  height: 19px;
+}
+
+.nav__theme:hover {
+  color: var(--clr-fg);
+}
+
+.nav__theme:active {
+  transform: rotate(15deg);
+}
+
+/* Hamburger: hidden on desktop */
+
+.nav__hamburger {
+  display: none;
+
+  width: 22px;
+  height: 22px;
+
+  padding: 0;
+
+  color: var(--clr-fg-muted);
+}
+
+.nav__hamburger svg {
+  width: 20px;
+  height: 20px;
+}
+
+/* Mobile */
 
 @media (max-width: 600px) {
   .nav {
-    gap: 12px;
+    gap: 1rem;
   }
 
-  .nav__links {
-    gap: 12px;
+  .nav__list {
+    gap: 1rem;
   }
 
-  .nav__theme {
-    padding-left: 12px;
+  .link--nav {
+    font-size: 0.9rem;
   }
 
-  .nav__link,
-  .nav__theme {
-    font-size: 11px;
+  /* Show hamburger only on mobile */
+  .nav__hamburger {
+    display: flex;
+    align-items: center;
+    justify-content: center;
   }
 }

@@ -6,14 +6,13 @@ import './Header.css';
 
 function Header() {
   return (
-    <header className="site-header">
-      <div className="site-header__inner">
-        <Link to="/" className="site-header__name">
-          {header.title}
-        </Link>
+    <header className="header">
+      <Link className="header__name" to="/">
+        {' '}
+        {header.title}
+      </Link>
 
-        <Navbar />
-      </div>
+      <Navbar />
     </header>
   );
 }

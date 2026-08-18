@@ -17,10 +17,10 @@ function WorkPage() {
 
   if (!work) {
     return (
-      <article className="page">
-        <p className="page__label">404</p>
+      <article className="work-page">
+        <p className="work-page__label">404</p>
 
-        <h1 className="page__title">Work not found.</h1>
+        <h1 className="work-page__title">Work not found.</h1>
 
         <Link to="/works" className="text-link">
           ← back to work
@@ -36,13 +36,13 @@ function WorkPage() {
           ← work
         </Link>
 
-        <p className="page__label">
+        <p className="work-page__label">
           {work.year} · {work.type}
         </p>
 
-        <h1 className="page__title">{work.name}</h1>
+        <h1 className="work-page__title">{work.name}</h1>
 
-        <p className="page__description">{work.description}</p>
+        <p className="work-page__description">{work.description}</p>
 
         <div className="work-page__stack">
           {work.stack.map((item) => (
