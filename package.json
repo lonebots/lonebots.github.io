@@ -2,7 +2,7 @@
   "name": "jishnu",
   "version": "0.1.0",
   "private": true,
-  "homepage": "http://localhost:3000",
+  "homepage": "https://lonebots.github.io",
   "dependencies": {
     "@material-ui/core": "^4.12.4",
     "@material-ui/icons": "^4.11.3",
@@ -21,7 +21,7 @@
   "devDependencies": {
     "@testing-library/jest-dom": "^5.16.5",
     "@testing-library/react": "^13.4.0",
-    "@testing-library/user-event": "^14.4.3",
+    "@testing-library/user-event": "^14.4.0",
     "dotenv": "^17.4.2",
     "eslint": "^8.27.0",
     "eslint-config-airbnb": "19.0.4",
@@ -41,10 +41,10 @@
     "configure": "node scripts/configure-site.js && npm run generate-blog && npm run sitemap",
     "generate-blog": "node scripts/generate-blog.js",
     "sitemap": "node scripts/generate-sitemap.js",
-    "analyze": "source-map-explorer 'build/static/js/*.js'",
-    "eject": "react-scripts --openssl-legacy-provider eject",
     "lint": "eslint .",
     "format": "prettier --write \"**/*.+(js|jsx|json|css|md)\"",
+    "analyze": "source-map-explorer \"build/static/js/*.js\"",
+    "eject": "react-scripts --openssl-legacy-provider eject",
     "predeploy": "npm run build",
     "deploy": "gh-pages -d build"
   },
