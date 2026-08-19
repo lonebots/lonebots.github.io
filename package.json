@@ -36,11 +36,9 @@
     "source-map-explorer": "^2.5.3"
   },
   "scripts": {
-    "dev": "npm run generate-blog && react-scripts start",
-    "build": "npm run configure && react-scripts build",
-    "configure": "node scripts/configure-site.js && npm run generate-blog && npm run sitemap",
-    "generate-blog": "node scripts/generate-blog.js",
-    "sitemap": "node scripts/generate-sitemap.js",
+    "start": "react-scripts start",
+    "build": "react-scripts build",
+    "eject": "react-scripts --openssl-legacy-provider eject",
     "lint": "eslint .",
     "format": "prettier --write \"**/*.+(js|jsx|json|css|md)\"",
     "analyze": "source-map-explorer \"build/static/js/*.js\"",
