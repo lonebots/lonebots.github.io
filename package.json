@@ -2,7 +2,7 @@
   "name": "jishnu",
   "version": "0.1.0",
   "private": true,
-  "homepage": "https://lonebots.github.io",
+  "homepage": "http://localhost:3000",
   "dependencies": {
     "@material-ui/core": "^4.12.4",
     "@material-ui/icons": "^4.11.3",
@@ -36,7 +36,7 @@
     "source-map-explorer": "^2.5.3"
   },
   "scripts": {
-    "start": "npm run generate-blog && react-scripts start",
+    "dev": "npm run generate-blog && react-scripts start",
     "build": "npm run configure && react-scripts build",
     "configure": "node scripts/configure-site.js && npm run generate-blog && npm run sitemap",
     "generate-blog": "node scripts/generate-blog.js",
