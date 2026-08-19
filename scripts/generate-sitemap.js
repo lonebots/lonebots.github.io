@@ -3,7 +3,7 @@ const path = require('path');
 require('dotenv').config();
 
 const SITE_URL =
-  process.env.REACT_APP_SITE_URL?.replace(/\/$/, '') ?? 'https://lonebots.vercel.app';
+  process.env.REACT_APP_SITE_URL?.replace(/\/$/, '') ?? 'https://lonebots.github.io';
 
 if (!SITE_URL) {
   throw new Error('REACT_APP_SITE_URL is not defined in .env');

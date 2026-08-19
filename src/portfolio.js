@@ -1,4 +1,4 @@
-import aboutpic from './components/Access/lonebots_logo.png';
+import aboutpic from './components/Access/logo.png';
 
 const header = {
   homepage: '/',
