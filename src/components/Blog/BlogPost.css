@@ -150,7 +150,7 @@
   background: var(--clr-bg-alt);
   border: 1px solid var(--clr-border);
   border-radius: 2px;
-  font-family: 'SFMono-Regular', Consolas, 'Liberation Mono', monospace;
+  font-family: inherit;
   font-size: 0.85em;
 }
 
@@ -173,7 +173,7 @@
   color: var(--clr-fg);
   background: transparent;
   border: 0;
-  font-family: 'SFMono-Regular', Consolas, 'Liberation Mono', monospace;
+  font-family: inherit;
   font-size: 0.8rem;
   white-space: pre;
 }

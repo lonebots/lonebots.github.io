@@ -1,17 +1,18 @@
-import { useContext, useEffect } from 'react';
+import { lazy, Suspense, useContext, useEffect } from 'react';
 import { Routes, Route } from 'react-router-dom';
 import { ThemeContext } from './contexts/theme';
 
 import Header from './components/Header/Header';
-import About from './components/About/About';
-import Projects from './components/Projects/Projects';
-import Blog from './components/Blog/Blog';
-import Work from './components/Work/Work';
 import Footer from './components/Footer/Footer';
 import ErrorBoundary from './components/ErrorBoundary/ErrorBoundary';
 
 import './App.css';
-import BlogPost from './components/Blog/BlogPost';
+
+const About = lazy(() => import('./components/About/About'));
+const Projects = lazy(() => import('./components/Projects/Projects'));
+const Blog = lazy(() => import('./components/Blog/Blog'));
+const Work = lazy(() => import('./components/Work/Work'));
+const BlogPost = lazy(() => import('./components/Blog/BlogPost'));
 
 function App() {
   const [{ themeName }] = useContext(ThemeContext);
@@ -26,13 +27,15 @@ function App() {
 
       <main>
         <ErrorBoundary>
-          <Routes>
-            <Route path="/" element={<About />} />
-            <Route path="/works" element={<Projects />} />
-            <Route path="/works/:slug" element={<Work />} />
-            <Route path="/blog" element={<Blog />} />
-            <Route path="/blog/:slug" element={<BlogPost />} />
-          </Routes>
+          <Suspense fallback={null}>
+            <Routes>
+              <Route path="/" element={<About />} />
+              <Route path="/works" element={<Projects />} />
+              <Route path="/works/:slug" element={<Work />} />
+              <Route path="/blog" element={<Blog />} />
+              <Route path="/blog/:slug" element={<BlogPost />} />
+            </Routes>
+          </Suspense>
         </ErrorBoundary>
       </main>
 

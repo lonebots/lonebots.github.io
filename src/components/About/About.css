@@ -78,7 +78,7 @@
 .home-work__stack {
   display: block;
   margin-top: 0.15rem;
-  font-family: 'IBM Plex Mono', monospace;
+  font-family: inherit;
   font-size: 0.72rem;
   color: var(--clr-fg-muted);
 }
