@@ -1,0 +1,39 @@
+name: continuous integration
+
+on:
+  pull_request:
+    branches:
+      - main
+
+permissions:
+  contents: read
+
+env:
+  REACT_APP_SITE_URL: ${{ vars.REACT_APP_SITE_URL }}
+
+jobs:
+  build:
+    name: lint and build
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: checkout
+        uses: actions/checkout@v4
+
+      - name: setup node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+
+      - name: install dependencies
+        run: npm ci
+
+      - name: run eslint
+        run: npm run lint
+
+      - name: build project
+        run: npm run build
+
+      - name: verify build
+        run: test -f build/index.html

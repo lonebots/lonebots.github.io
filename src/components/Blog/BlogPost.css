@@ -251,12 +251,12 @@
   margin-bottom: 0;
 }
 
-.blog__tags{
+.blog__tags {
   display: flex;
   gap: 1rem;
 }
 
-.blog__tag{
+.blog__tag {
   font-size: 1.1rem;
 }
 
