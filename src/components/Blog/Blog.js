@@ -42,6 +42,8 @@ function Blog() {
         <h1>Blog</h1>
       </header>
 
+      {/* <p>Notes on software, robotics, learning, and things I&apos;m trying to understand.</p> */}
+
       {allPosts.length > 0 && (
         <div className="blog__filters">
           <button
@@ -49,7 +51,7 @@ function Blog() {
             className={`blog__filter ${!selectedTag ? 'blog__filter--active' : ''}`}
             onClick={clearTag}
           >
-            All
+            all
           </button>
 
           {tags.map((tag) => (

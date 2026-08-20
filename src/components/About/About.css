@@ -10,22 +10,17 @@
 
 .intro__lead {
   max-width: 62ch;
-
-  font-size: 1.2rem;
-  line-height: 1.65;
+  font-size: calc(1.2rem + 0.2vw);
+  line-height: 1.6;
   font-weight: 400;
-
   color: var(--clr-fg-alt);
-
   margin-bottom: 1rem;
 }
 
 .intro__text {
   max-width: 62ch;
-
-  font-size: 1.05rem;
+  font-size: calc(1.05rem + 0.18vw);
   line-height: 1.7;
-
   color: var(--clr-fg);
 }
 
@@ -37,16 +32,17 @@
 
 .home-section h2 {
   margin-bottom: 0.8rem;
-
-  font-size: 1.25rem;
-  font-weight: 700;
+  font-size: calc(1.2rem + 0.2vw);
+  line-height: 1.35;
+  font-weight: 600;
 }
 
 .home-section > p {
   max-width: 62ch;
   margin-bottom: 0.8rem;
-
   color: var(--clr-fg-muted);
+  font-size: calc(1.05rem + 0.15vw);
+  line-height: 1.65;
 }
 
 /* Recent work */
@@ -59,6 +55,7 @@
 
 .home-work__item {
   line-height: 1.6;
+  font-size: calc(1.05rem + 0.15vw);
 }
 
 .home-work__title {
@@ -79,7 +76,8 @@
   display: block;
   margin-top: 0.15rem;
   font-family: inherit;
-  font-size: 0.72rem;
+  font-size: calc(0.85rem + 0.12vw);
+  line-height: 1.5;
   color: var(--clr-fg-muted);
 }
 
@@ -98,6 +96,8 @@
   align-items: baseline;
   padding: 0.3rem 0;
   color: var(--clr-fg-alt);
+  font-size: calc(1.05rem + 0.15vw);
+  line-height: 1.5;
 }
 
 .home-writing__item:hover {
@@ -110,13 +110,16 @@
   font-weight: 500;
   text-overflow: ellipsis;
   white-space: nowrap;
+  text-decoration: underline;
+  text-underline-offset: 3px;
 }
 
 .home-writing__meta {
   display: flex;
   gap: 0.5rem;
   color: var(--clr-fg-muted);
-  font-size: 0.8rem;
+  font-size: calc(0.9rem + 0.12vw);
+  line-height: 1.5;
   white-space: nowrap;
 }
 
@@ -125,6 +128,8 @@
 .home-about p {
   max-width: 62ch;
   margin-bottom: 0.8rem;
+  font-size: calc(1.05rem + 0.15vw);
+  line-height: 1.7;
 }
 
 /* Contact */
@@ -133,34 +138,57 @@
   color: var(--clr-primary);
   text-decoration: underline;
   text-underline-offset: 3px;
+  font-size: calc(1.05rem + 0.15vw);
 }
 
 /* Mobile */
 
 @media (max-width: 600px) {
   .intro {
-    padding-top: 2.5rem;
     margin-bottom: 3rem;
   }
 
   .intro__lead {
-    font-size: 1.1rem;
+    font-size: 1.2rem;
+    line-height: 1.6;
   }
 
   .intro__text {
-    font-size: 1rem;
+    font-size: 1.05rem;
+    line-height: 1.7;
   }
 
   .home-section {
     margin-bottom: 2.5rem;
   }
 
+  .home-section h2 {
+    font-size: 1.2rem;
+  }
+
+  .home-section > p {
+    font-size: 1.05rem;
+  }
+
+  .home-work__item {
+    font-size: 1.05rem;
+  }
+
   .home-writing__item {
     grid-template-columns: 1fr;
     gap: 0.1rem;
+    font-size: 1.05rem;
   }
 
   .home-writing__meta {
-    font-size: 0.75rem;
+    font-size: 0.9rem;
+  }
+
+  .home-about p {
+    font-size: 1.05rem;
+  }
+
+  .home-contact a {
+    font-size: 1.05rem;
   }
 }

@@ -4,11 +4,12 @@
 
 .work-page__back {
   display: inline-block;
+
   margin-bottom: 1rem;
 
   color: var(--clr-fg-muted);
   font-family: var(--font-mono);
-  font-size: 1rem;
+  font-size: calc(1.2rem + 0.25vw);
 }
 
 .work-page__back:hover {
@@ -30,20 +31,19 @@
 
 .work-page__meta {
   color: var(--clr-fg-muted);
-
   font-family: var(--font-mono);
-  font-size: 0.72rem;
+  font-size: calc(0.86rem + 0.18vw);
 }
 
 .work-page__section {
-  margin-bottom: 3rem;
   max-width: 650px;
+  margin-bottom: 3rem;
 }
 
 .work-page__section h2 {
   margin-bottom: 1rem;
 
-  font-size: 1rem;
+  font-size: calc(1.2rem + 0.25vw);
   font-weight: 600;
 }
 

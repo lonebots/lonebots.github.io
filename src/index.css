@@ -56,6 +56,7 @@ html[data-theme='dark'] {
 }
 
 body {
+  text-transform: lowercase;
   width: 100%;
   min-height: 100vh;
   min-height: 100dvh;
@@ -65,8 +66,8 @@ body {
 
   font-family: Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
 
-  font-size: 15px;
-  line-height: 1.55;
+  font-size: calc(1.2rem + 0.25vw);
+  line-height: 1.6;
 
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
@@ -88,19 +89,19 @@ h4 {
 }
 
 h1 {
-  font-size: 2rem;
+  font-size: calc(2.4rem + 0.5vw);
 }
 
 h2 {
-  font-size: 1.25rem;
+  font-size: calc(1.5rem + 0.3vw);
 }
 
 h3 {
-  font-size: 1rem;
+  font-size: calc(1.2rem + 0.25vw);
 }
 
 h4 {
-  font-size: 0.95rem;
+  font-size: calc(1.14rem + 0.24vw);
 }
 
 p {
@@ -127,18 +128,4 @@ button {
 ::selection {
   background: var(--clr-primary);
   color: var(--clr-bg);
-}
-
-@media (max-width: 600px) {
-  body {
-    font-size: 14px;
-  }
-
-  h1 {
-    font-size: 1.7rem;
-  }
-
-  h2 {
-    font-size: 1.15rem;
-  }
 }
