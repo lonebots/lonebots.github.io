@@ -15,10 +15,7 @@ function Projects() {
       <header className="projects__intro">
         <h1>Works</h1>
 
-        <p>
-          Things I&apos;ve built while learning, experimenting, and trying to understand how things
-          work.
-        </p>
+        <p>a collection of experiments, projects, and rabbit holes i’ve explored along the way.</p>
       </header>
 
       <div className="projects__list">

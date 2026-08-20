@@ -2,7 +2,7 @@ import aboutpic from './components/Access/logo.png';
 
 const header = {
   homepage: '/',
-  title: 'Jishnu Suresh',
+  title: 'jishnu suresh',
 };
 
 const about = {
@@ -30,17 +30,9 @@ const about = {
 
 const projects = [
   {
-    slug: 'social-media-server',
-    name: 'Social Media Server',
-    description:
-      'A REST API built while exploring backend architecture, validation, and TypeScript.',
-    stack: ['TypeScript', 'Node', 'Zod', 'Express', 'MongoDB'],
-    sourceCode: 'https://github.com/lonebots/socialmedia-api-server',
-  },
-
-  {
     slug: 'noteit',
     name: 'Noteit',
+    descriptionSmall: 'A simple note-taking application',
     description: 'A simple note-taking application for creating, managing, and organizing notes.',
     stack: ['MongoDB', 'Express', 'React', 'Node'],
     sourceCode: 'https://github.com/lonebots/noteit',
@@ -50,6 +42,7 @@ const projects = [
   {
     slug: 'water-meter-reader',
     name: 'IoT Water Meter Reader',
+    descriptionSmall: 'An IoT system for automatically water meter reading and monitoring',
     description:
       'An IoT system for automatically reading analog water meters and monitoring water consumption.',
     stack: ['Raspberry Pi', 'Python', 'ML', 'React', 'MySQL', 'Node.js'],
@@ -60,6 +53,7 @@ const projects = [
   {
     slug: 'blood-bank',
     name: 'Blood Bank',
+    descriptionSmall: 'A web application for managing blood-bank operations',
     description: 'A web application for managing blood-bank operations and donor information.',
     stack: ['Node', 'React', 'Express', 'MySQL'],
     sourceCode: 'https://github.com/lonebots/Blood-Bank',
@@ -67,8 +61,19 @@ const projects = [
   },
 
   {
+    slug: 'social-media-server',
+    name: 'Social Media Server',
+    descriptionSmall: 'A dummy social media application server',
+    description:
+      'A REST API built while exploring backend architecture, validation, and TypeScript.',
+    stack: ['TypeScript', 'Node', 'Zod', 'Express', 'MongoDB'],
+    sourceCode: 'https://github.com/lonebots/socialmedia-api-server',
+  },
+
+  {
     slug: 'image-classifier',
     name: 'Image Classifier',
+    descriptionSmall: '',
     description:
       'A small TensorFlow classifier built to distinguish between images of ships and trucks.',
     stack: ['TensorFlow', 'Python', 'NumPy'],

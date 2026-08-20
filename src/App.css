@@ -16,7 +16,6 @@
 
 main {
   width: min(92%, 600px);
-
   flex: 1;
 
   margin: 0 auto;
@@ -36,8 +35,7 @@ main {
   margin-bottom: 1.25rem;
 
   color: var(--clr-fg-alt);
-
-  font-size: 1.25rem;
+  font-size: calc(1.5rem + 0.3vw);
   font-weight: 500;
 }
 
@@ -52,7 +50,6 @@ main {
 
 .link {
   color: var(--clr-primary);
-
   text-decoration: underline;
   text-decoration-thickness: 1px;
   text-underline-offset: 3px;
@@ -69,7 +66,6 @@ main {
   align-items: center;
 
   color: var(--clr-fg-muted);
-
   text-decoration: none;
 
   transition: color 120ms ease;
@@ -85,8 +81,7 @@ main {
   position: relative;
 
   color: var(--clr-fg-muted);
-
-  font-size: 0.875rem;
+  font-size: calc(1.05rem + 0.22vw);
   font-weight: 400;
 
   text-decoration: none;
@@ -103,10 +98,8 @@ main {
 .btn {
   font: inherit;
   color: inherit;
-
   background: transparent;
   border: 0;
-
   cursor: pointer;
 }
 
@@ -122,10 +115,8 @@ main {
 
 .card {
   background: transparent;
-
   border: 1px solid var(--clr-border);
   border-radius: 0;
-
   box-shadow: none;
 }
 

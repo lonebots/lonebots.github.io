@@ -8,6 +8,9 @@
 
 .page-intro h1 {
   margin: 0;
+  font-size: calc(1.65rem + 0.2vw);
+  line-height: 1.2;
+  font-weight: 500;
 }
 
 .blog__filters {
@@ -20,7 +23,8 @@
 .blog__filter {
   padding: 0;
   color: var(--clr-fg-muted);
-  font-size: 0.8rem;
+  font-size: calc(1rem + 0.12vw);
+  line-height: 1.5;
 }
 
 .blog__filter:hover,
@@ -44,6 +48,9 @@
 
 .blog__post-link h2 {
   margin: 0 0 0.4rem;
+  font-size: calc(1.2rem + 0.18vw);
+  line-height: 1.35;
+  font-weight: 500;
 }
 
 .blog__post-link:hover {
@@ -53,11 +60,15 @@
 .blog__meta {
   margin-bottom: 0.5rem;
   color: var(--clr-fg-muted);
-  font-size: 0.8rem;
+  font-size: calc(0.9rem + 0.12vw);
+  line-height: 1.5;
 }
 
 .blog__excerpt {
   margin: 0;
+  font-size: calc(1.05rem + 0.15vw);
+  line-height: 1.65;
+  color: var(--clr-fg);
 }
 
 .blog__empty {
@@ -67,6 +78,8 @@
 
 .blog__empty p {
   margin: 0;
+  font-size: calc(1.05rem + 0.15vw);
+  line-height: 1.65;
 }
 
 @media (max-width: 600px) {
@@ -74,11 +87,36 @@
     margin-bottom: 2rem;
   }
 
+  .page-intro h1 {
+    font-size: 1.65rem;
+  }
+
   .blog__filters {
     margin-bottom: 2rem;
   }
 
+  .blog__filter {
+    font-size: 0.9rem;
+  }
+
   .blog__posts {
     gap: 1.5rem;
+  }
+
+  .blog__post-link h2 {
+    font-size: 1.2rem;
+  }
+
+  .blog__meta {
+    font-size: 0.9rem;
+  }
+
+  .blog__excerpt {
+    font-size: 1.05rem;
+    line-height: 1.65;
+  }
+
+  .blog__empty p {
+    font-size: 1.05rem;
   }
 }

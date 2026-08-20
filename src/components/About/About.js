@@ -16,7 +16,7 @@ function About() {
   return (
     <article className="about">
       <section className="intro">
-        <p className="intro__lead">
+        <p className="intro__text">
           Software engineer interested in robots, systems, and things that move.
         </p>
 
@@ -39,8 +39,6 @@ function About() {
         <section className="home-section">
           <h2>Writings</h2>
 
-          <p>Notes on software, robotics, learning, and things I&apos;m trying to understand.</p>
-
           <div className="home-writing">
             {recentPosts.map((post) => (
               <Link to={`/blog/${post.slug}`} className="home-writing__item" key={post.slug}>
@@ -61,7 +59,7 @@ function About() {
 
           <p style={{ marginTop: '1rem' }}>
             <Link to="/blog" className="link">
-              View all writings →
+              View all
             </Link>
           </p>
         </section>
@@ -80,14 +78,14 @@ function About() {
                 >
                   {project.name}
                 </Link>
-                <span className="home-work__description"> — {project.description}</span>
+                <span className="home-work__description"> — {project.descriptionSmall}</span>
               </div>
             ))}
           </div>
 
           <p style={{ marginTop: '1rem' }}>
             <Link to="/works" className="link">
-              See all works →
+              View all
             </Link>
           </p>
         </section>

@@ -1,13 +1,17 @@
 .footer {
   width: min(92%, 600px);
+
   margin: 0 auto;
   padding: 1.5rem 0;
+
   display: flex;
   align-items: center;
   justify-content: space-between;
+
   border-top: 1px solid var(--clr-border);
+
   color: var(--clr-fg-muted);
-  font-size: 0.8rem;
+  font-size: calc(0.96rem + 0.2vw);
 }
 
 .footer__links {
@@ -18,6 +22,7 @@
 
 .footer__links a {
   color: var(--clr-fg-muted);
+
   transition: color 120ms ease;
 }
 

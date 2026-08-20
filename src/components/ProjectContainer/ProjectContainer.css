@@ -1,45 +1,77 @@
 .project {
+
   max-width: 600px;
+
 }
 
 .project__name {
+
   margin-bottom: 0.35rem;
-  font-size: 1.05rem;
+
+  font-size: calc(1.14rem + 0.2vw);
+
+  line-height: 1.35;
+
   font-weight: 500;
+
 }
 
 .project__name a {
+
   color: var(--clr-primary);
+
 }
 
 .project__name a:hover {
+
   text-decoration: underline;
+
 }
 
 .project__description {
+
   margin-bottom: 0.5rem;
+
+  font-size: calc(1.08rem + 0.18vw);
+
+  line-height: 1.65;
+
 }
 
 .project__meta {
+
   color: var(--clr-fg-muted);
 
   font-family: var(--font-mono);
-  font-size: 0.72rem;
+
+  font-size: calc(0.86rem + 0.14vw);
+
   line-height: 1.6;
+
 }
 
 .project__links {
+
   display: flex;
+
   gap: 1rem;
+
   margin-top: 0.5rem;
 
-  font-size: 0.8rem;
+  font-size: calc(0.92rem + 0.14vw);
+
+  line-height: 1.5;
+
 }
 
 .project__links a {
+
   color: var(--clr-primary);
+
 }
 
 .project__links a:hover {
+
   text-decoration: underline;
+
 }
