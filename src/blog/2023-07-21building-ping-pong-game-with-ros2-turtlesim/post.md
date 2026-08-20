@@ -14,7 +14,7 @@ I decided to build a simple ping-pong game using the Turtlesim simulator and wan
 
 [Turtlesim](https://docs.ros.org/en/rolling/p/turtlesim/) is a simulator designed to help beginners learn the basic concepts of ROS, including nodes, topics, services, publishers, and subscribers.
 
-![Turtlesim ping-pong game](https://miro.medium.com/v2/resize\:fit:700/1*OjhVJaACVm-_lz1cmk45tg.gif)
+![Turtlesim ping-pong game](https://miro.medium.com/v2/resize:fit:700/1*OjhVJaACVm-_lz1cmk45tg.gif)
 
 ## Ping-Pong
 
@@ -26,20 +26,20 @@ In our simulation, the players and the ball are represented by turtles inside Tu
 
 A basic understanding of ROS 2 concepts is useful before starting:
 
-* Nodes
-* Messages
-* Topics
-* Publishers
-* Subscribers
-* Services
+- Nodes
+- Messages
+- Topics
+- Publishers
+- Subscribers
+- Services
 
 ## How It Works
 
 The project consists of three main nodes:
 
-* A ball node
-* A left player node
-* A right player node
+- A ball node
+- A left player node
+- A right player node
 
 ### 1. Initialization
 
@@ -51,7 +51,7 @@ We first remove this turtle using the `/kill` service and then spawn three new t
 
 The three nodes communicate through ROS 2 topics.
 
-![Turtlesim ping-pong node interaction](https://miro.medium.com/v2/resize\:fit:700/0*Jd7SiR68xC9Sb28f)
+![Turtlesim ping-pong node interaction](https://miro.medium.com/v2/resize:fit:700/0*Jd7SiR68xC9Sb28f)
 
 ### 3. Ball Node
 
@@ -59,10 +59,10 @@ The ball logic is implemented in `ball_node.py`.
 
 The node is responsible for:
 
-* Tracking the ball's position
-* Detecting collisions with the walls
-* Changing the ball's direction
-* Detecting interactions with the player bats
+- Tracking the ball's position
+- Detecting collisions with the walls
+- Changing the ball's direction
+- Detecting interactions with the player bats
 
 ### 4. Pong Nodes
 
@@ -141,8 +141,8 @@ The ROS 2 entry points for the nodes need to be configured in the package config
 
 The relevant files are:
 
-* `package.xml`
-* `setup.py`
+- `package.xml`
+- `setup.py`
 
 The entry points should expose the Python nodes so that they can be launched using ROS 2 commands.
 

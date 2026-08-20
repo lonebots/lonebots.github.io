@@ -109,10 +109,10 @@ For this example, we will use the precompiled `ping_pong` application.
 
 The configuration command supports options such as:
 
-* `--transport` or `-t`: Transport type such as `udp`, `serial`, or a hardware-specific transport.
-* `--dev` or `-d`: Agent device descriptor for serial-like transports.
-* `--ip` or `-i`: Agent IP address for network-based transports.
-* `--port` or `-p`: Agent port for network-based transports.
+- `--transport` or `-t`: Transport type such as `udp`, `serial`, or a hardware-specific transport.
+- `--dev` or `-d`: Agent device descriptor for serial-like transports.
+- `--ip` or `-i`: Agent IP address for network-based transports.
+- `--port` or `-p`: Agent port for network-based transports.
 
 For our setup, we will use the `ping_pong` application with serial transport.
 
@@ -283,7 +283,7 @@ We set up a micro-ROS workspace, built and flashed the `ping_pong` application o
 
 The important pieces are:
 
-* **ROS 2** — The main robotics framework running on the host system.
-* **micro-ROS** — The ROS 2 client framework running on the microcontroller.
-* **micro-ROS Agent** — The bridge connecting the microcontroller to the ROS 2 system.
-* **ESP32** — The resource-constrained microcontroller running the application.
+- **ROS 2** — The main robotics framework running on the host system.
+- **micro-ROS** — The ROS 2 client framework running on the microcontroller.
+- **micro-ROS Agent** — The bridge connecting the microcontroller to the ROS 2 system.
+- **ESP32** — The resource-constrained microcontroller running the application.
