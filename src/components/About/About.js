@@ -28,7 +28,8 @@ function About() {
           >
             Buy Me a Coffee
           </a>
-          . Now I&apos;m exploring robotics and the boundary between software and the physical world.
+          . Now I&apos;m exploring robotics and the boundary between software and the physical
+          world.
         </p>
       </section>
 

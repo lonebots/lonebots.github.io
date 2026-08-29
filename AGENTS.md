@@ -8,10 +8,10 @@ Personal portfolio site for Jishnu Suresh (`lonebots`). React SPA deployed to Gi
 | ---------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
 | Framework  | React 18 (Create React App via `react-scripts` 5)                                                                                                                              |
 | Routing    | React Router v6 (`BrowserRouter`, 5 routes)                                                                                                                                    |
-| UI         | Material UI v4 icons, Tailwind CSS v3 (utility classes) + theme CSS variables                                                                                                |
+| UI         | Material UI v4 icons, Tailwind CSS v3 (utility classes) + theme CSS variables                                                                                                  |
 | Content    | Static config in `src/portfolio.js` + markdown blog posts                                                                                                                      |
 | Blog       | Markdown in `src/blog/*/post.md` (frontmatter via `gray-matter`), rendered at runtime with `react-markdown` + `remark-gfm`, static assets copied by `scripts/generate-blog.js` |
-| Other deps | `react-github-calendar` (lazy-loaded, currently unused), `prop-types`, Tailwind v3 + `@tailwindcss/typography` (dev deps)                                                        |
+| Other deps | `react-github-calendar` (lazy-loaded, currently unused), `prop-types`, Tailwind v3 + `@tailwindcss/typography` (dev deps)                                                      |
 | SEO        | JSON-LD schemas (`src/utils/schemas.js`, `src/hooks/useSchema.js`), `robots.txt`, `sitemap.xml`, `feed.xml`, Open Graph/Twitter meta in `public/index.html`                    |
 | Env vars   | `REACT_APP_SITE_URL` — used for canonical/OG/RSS URLs and JSON-LD; `scripts/configure-site.js` injects it into `package.json` `homepage` and `public/robots.txt` at build time |
 | Deploy     | GitHub Actions (`deploy.yml`) → GitHub Pages. Legacy `gh-pages` script still available (`npm run deploy`)                                                                      |
