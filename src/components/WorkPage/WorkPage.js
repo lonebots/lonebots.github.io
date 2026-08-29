@@ -2,8 +2,6 @@ import { useEffect } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { projects } from '../../portfolio';
 
-import './WorkPage.css';
-
 function WorkPage() {
   const { slug } = useParams();
 

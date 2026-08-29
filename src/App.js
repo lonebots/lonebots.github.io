@@ -6,8 +6,6 @@ import Header from './components/Header/Header';
 import Footer from './components/Footer/Footer';
 import ErrorBoundary from './components/ErrorBoundary/ErrorBoundary';
 
-import './App.css';
-
 const About = lazy(() => import('./components/About/About'));
 const Projects = lazy(() => import('./components/Projects/Projects'));
 const Blog = lazy(() => import('./components/Blog/Blog'));
@@ -22,10 +20,10 @@ function App() {
   }, [themeName]);
 
   return (
-    <div id="top" className="app">
+    <div id="top" className="flex w-full min-h-screen flex-col bg-bg text-fg">
       <Header />
 
-      <main>
+      <main className="mx-auto flex w-[min(92%,600px)] flex-1 flex-col py-10 pb-16">
         <ErrorBoundary>
           <Suspense fallback={null}>
             <Routes>

@@ -1,131 +1,115 @@
-* {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    width: 100%;
+    min-height: 100%;
+    scroll-behavior: smooth;
+    overscroll-behavior-y: none;
+    background: var(--clr-bg);
+    color: var(--clr-fg);
+  }
+
+  html[data-theme='light'] {
+    --clr-bg: #f7f6f2;
+    --clr-bg-alt: #efeee9;
+    --clr-fg: #2b2c29;
+    --clr-fg-alt: #171815;
+    --clr-fg-muted: #5f605c;
+    --clr-primary: #405b47;
+    --clr-primary-hover: #304936;
+    --clr-border: #c9c9c1;
+    --clr-success: #405b47;
+    --clr-error: #804743;
+    --clr-warning: #66572f;
+    color-scheme: light;
+  }
+
+  html[data-theme='dark'] {
+    --clr-bg: #202126;
+    --clr-bg-alt: #27282e;
+    --clr-fg: #d9d8d2;
+    --clr-fg-alt: #f1f0e9;
+    --clr-fg-muted: #b0b0aa;
+    --clr-primary: #91aa96;
+    --clr-primary-hover: #a8bdaa;
+    --clr-border: #4a4b51;
+    --clr-success: #91aa96;
+    --clr-error: #d18b85;
+    --clr-warning: #c1ab76;
+    color-scheme: dark;
+  }
+
+  body {
+    text-transform: lowercase;
+    width: 100%;
+    min-height: 100vh;
+    background: var(--clr-bg);
+    color: var(--clr-fg);
+    font-family: Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    font-size: calc(1.2rem + 0.25vw);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  #root {
+    width: 100%;
+    min-height: 100vh;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    color: var(--clr-fg-alt);
+    line-height: 1.25;
+    font-weight: 500;
+  }
+
+  p {
+    margin: 0;
+  }
+
+  ul {
+    list-style: none;
+  }
+
+  a {
+    color: inherit;
+    text-decoration: none;
+  }
+
+  button {
+    font: inherit;
+    color: inherit;
+    background: transparent;
+    border: 0;
+    cursor: pointer;
+  }
+
+  ::selection {
+    background: var(--clr-primary);
+    color: var(--clr-bg);
+  }
 }
 
-html {
-  width: 100%;
-  min-height: 100%;
-
-  scroll-behavior: smooth;
-  overscroll-behavior-y: none;
-
-  background: var(--clr-bg);
+/* Prose theme for markdown blog content (matches vars --clr-*) */
+.prose {
   color: var(--clr-fg);
-}
-
-html[data-theme='light'] {
-  --clr-bg: #f7f6f2;
-  --clr-bg-alt: #efeee9;
-
-  --clr-fg: #2b2c29;
-  --clr-fg-alt: #171815;
-  --clr-fg-muted: #5f605c;
-
-  --clr-primary: #405b47;
-  --clr-primary-hover: #304936;
-
-  --clr-border: #c9c9c1;
-
-  --clr-success: #405b47;
-  --clr-error: #804743;
-  --clr-warning: #66572f;
-
-  color-scheme: light;
-}
-
-html[data-theme='dark'] {
-  --clr-bg: #202126;
-  --clr-bg-alt: #27282e;
-
-  --clr-fg: #d9d8d2;
-  --clr-fg-alt: #f1f0e9;
-  --clr-fg-muted: #b0b0aa;
-
-  --clr-primary: #91aa96;
-  --clr-primary-hover: #a8bdaa;
-
-  --clr-border: #4a4b51;
-
-  --clr-success: #91aa96;
-  --clr-error: #d18b85;
-  --clr-warning: #c1ab76;
-
-  color-scheme: dark;
-}
-
-body {
-  text-transform: lowercase;
-  width: 100%;
-  min-height: 100vh;
-  min-height: 100dvh;
-
-  background: var(--clr-bg);
-  color: var(--clr-fg);
-
-  font-family: Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-
-  font-size: calc(1.2rem + 0.25vw);
-  line-height: 1.6;
-
-  -webkit-font-smoothing: antialiased;
-  text-rendering: optimizeLegibility;
-}
-
-#root {
-  width: 100%;
-  min-height: 100vh;
-  min-height: 100dvh;
-}
-
-h1,
-h2,
-h3,
-h4 {
-  color: var(--clr-fg-alt);
-  line-height: 1.25;
-  font-weight: 500;
-}
-
-h1 {
-  font-size: calc(2.4rem + 0.5vw);
-}
-
-h2 {
-  font-size: calc(1.5rem + 0.3vw);
-}
-
-h3 {
-  font-size: calc(1.2rem + 0.25vw);
-}
-
-h4 {
-  font-size: calc(1.14rem + 0.24vw);
-}
-
-p {
-  margin: 0;
-}
-
-ul {
-  list-style: none;
-}
-
-a {
-  color: inherit;
-  text-decoration: none;
-}
-
-button {
-  font: inherit;
-  color: inherit;
-  background: transparent;
-  border: 0;
-  cursor: pointer;
-}
-
-::selection {
-  background: var(--clr-primary);
-  color: var(--clr-bg);
+  --tw-prose-body: var(--clr-fg);
+  --tw-prose-headings: var(--clr-fg-alt);
+  --tw-prose-links: var(--clr-primary);
+  --tw-prose-bold: var(--clr-fg-alt);
+  --tw-prose-code: var(--clr-fg-alt);
+  --tw-prose-pre-bg: var(--clr-bg-alt);
+  --tw-prose-pre-code: var(--clr-fg);
+  --tw-prose-counters: var(--clr-fg-muted);
+  --tw-prose-bullets: var(--clr-fg-muted);
+  --tw-prose-quotes: var(--clr-fg-muted);
+  --tw-prose-quote-borders: var(--clr-border);
+  --tw-prose-th-borders: var(--clr-border);
+  --tw-prose-td-borders: var(--clr-border);
 }
