@@ -1,5 +1,4 @@
 import React, { useState, useEffect } from 'react';
-import './Github.css';
 
 function Github() {
   const [GitHubCalendar, setGitHubCalendar] = useState(null);

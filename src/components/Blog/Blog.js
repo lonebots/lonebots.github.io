@@ -1,7 +1,6 @@
 import { useEffect } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import { getPosts, getTags, getPostsByTag } from '../../utils/blog';
-import './Blog.css';
 
 function Blog() {
   const [searchParams, setSearchParams] = useSearchParams();
@@ -37,18 +36,20 @@ function Blog() {
   };
 
   return (
-    <section className="blog">
-      <header className="page-intro">
-        <h1>Blog</h1>
+    <section className="w-full">
+      <header className="mb-10 max-[600px]:mb-8">
+        <h1 className="text-[calc(1.65rem+0.2vw)] leading-tight font-medium max-[600px]:text-[1.65rem]">
+          Blog
+        </h1>
       </header>
 
-      {/* <p>Notes on software, robotics, learning, and things I&apos;m trying to understand.</p> */}
-
       {allPosts.length > 0 && (
-        <div className="blog__filters">
+        <div className="mb-10 flex flex-wrap gap-2 max-[600px]:mb-8">
           <button
             type="button"
-            className={`blog__filter ${!selectedTag ? 'blog__filter--active' : ''}`}
+            className={`p-0 text-[calc(1rem+0.12vw)] leading-snug max-[600px]:text-[0.9rem] ${
+              !selectedTag ? 'text-fg-alt' : 'text-fg-muted hover:text-fg-alt'
+            }`}
             onClick={clearTag}
           >
             all
@@ -58,7 +59,9 @@ function Blog() {
             <button
               type="button"
               key={tag}
-              className={`blog__filter ${selectedTag === tag ? 'blog__filter--active' : ''}`}
+              className={`p-0 text-[calc(1rem+0.12vw)] leading-snug max-[600px]:text-[0.9rem] ${
+                selectedTag === tag ? 'text-fg-alt' : 'text-fg-muted hover:text-fg-alt'
+              }`}
               onClick={() => handleTagClick(tag)}
             >
               #{tag}
@@ -67,21 +70,27 @@ function Blog() {
         </div>
       )}
 
-      <div className="blog__posts">
+      <div className="flex flex-col gap-8 max-[600px]:gap-6">
         {posts.length === 0 ? (
-          <div className="blog__empty">
-            <p>{getEmptyMessage()}</p>
+          <div className="pt-4 text-fg-muted">
+            <p className="text-[calc(1.05rem+0.15vw)] leading-relaxed">{getEmptyMessage()}</p>
           </div>
         ) : (
           posts.map((post) => (
-            <article key={post.slug} className="blog__post">
-              <Link to={`/blog/${post.slug}`} className="blog__post-link">
-                <h2>{post.title}</h2>
+            <article key={post.slug} className="p-0">
+              <Link to={`/blog/${post.slug}`} className="text-fg-alt hover:text-primary-hover">
+                <h2 className="mb-1 text-[calc(1.2rem+0.18vw)] leading-snug font-medium max-[600px]:text-[1.2rem]">
+                  {post.title}
+                </h2>
               </Link>
 
-              <p className="blog__meta">{new Date(post.date).toLocaleDateString()}</p>
+              <p className="mb-2 text-[calc(0.9rem+0.12vw)] leading-snug text-fg-muted max-[600px]:text-[0.9rem]">
+                {new Date(post.date).toLocaleDateString()}
+              </p>
 
-              <p className="blog__excerpt">{post.excerpt}</p>
+              <p className="text-[calc(1.05rem+0.15vw)] leading-relaxed text-fg max-[600px]:text-[1.05rem]">
+                {post.excerpt}
+              </p>
             </article>
           ))
         )}

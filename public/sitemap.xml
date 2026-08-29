@@ -13,10 +13,6 @@
   </url>
 
   <url>
-    <loc>http://localhost:3000/works/social-media-server</loc>
-  </url>
-
-  <url>
     <loc>http://localhost:3000/works/noteit</loc>
   </url>
 
@@ -26,6 +22,10 @@
 
   <url>
     <loc>http://localhost:3000/works/blood-bank</loc>
+  </url>
+
+  <url>
+    <loc>http://localhost:3000/works/social-media-server</loc>
   </url>
 
   <url>

@@ -1,5 +1,4 @@
 import { skills } from '../../portfolio';
-import './Skills.css';
 
 function Skills() {
   if (!skills.length) return null;

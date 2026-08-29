@@ -2,13 +2,10 @@ import { Link } from 'react-router-dom';
 import { header } from '../../portfolio';
 import Navbar from '../Navbar/Navbar';
 
-import './Header.css';
-
 function Header() {
   return (
-    <header className="header">
-      <Link className="header__name" to="/">
-        {' '}
+    <header className="mx-auto mt-8 flex h-16 w-[min(92%,600px)] items-center justify-between">
+      <Link className="text-inherit no-underline" to="/">
         {header.title}
       </Link>
 
