@@ -49,7 +49,7 @@
     background: var(--clr-bg);
     color: var(--clr-fg);
     font-family: Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-    font-size: calc(1.2rem + 0.25vw);
+    font-size: calc(1rem + 0.25vw);
     line-height: 1.6;
     -webkit-font-smoothing: antialiased;
     text-rendering: optimizeLegibility;
