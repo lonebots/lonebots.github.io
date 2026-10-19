@@ -31,4 +31,20 @@
   <url>
     <loc>http://localhost:3000/works/image-classifier</loc>
   </url>
+
+  <url>
+    <loc>http://localhost:3000/blog/getting-started-with-machine-learning</loc>
+  </url>
+
+  <url>
+    <loc>http://localhost:3000/blog/setting-up-micro-ros-on-esp32</loc>
+  </url>
+
+  <url>
+    <loc>http://localhost:3000/blog/building-ping-pong-game-with-ros2-turtlesim</loc>
+  </url>
+
+  <url>
+    <loc>http://localhost:3000/blog/learn-to-consume</loc>
+  </url>
 </urlset>
