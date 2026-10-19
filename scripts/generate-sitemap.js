@@ -18,7 +18,7 @@ function getBlogPosts() {
     return [];
   }
 
-  const files = fs.readdirSync(BLOG_DIR).filter((file) => file.endsWith('.md'));
+  const files = fs.readdirSync(BLOG_DIR, {recursive: true}).filter((file) => file.endsWith('.md'));
 
   return files
     .map((file) => {
