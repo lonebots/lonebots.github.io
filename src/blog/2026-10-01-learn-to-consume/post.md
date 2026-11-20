@@ -8,7 +8,6 @@ excerpt: A random thought that struck my mind about humans consuming random know
 tags: [thought, human]
 ---
 
-
 We are taught to consume more.
 
 More books. More videos. More articles. More opinions. More information.
@@ -49,4 +48,4 @@ You don't need to keep up with everything.
 
 You need to understand a few things deeply enough that they become part of how you think.
 
-*Learn to consume. Not everything deserves to be remembered.*
+_Learn to consume. Not everything deserves to be remembered._
