@@ -18,7 +18,9 @@ function getBlogPosts() {
     return [];
   }
 
-  const files = fs.readdirSync(BLOG_DIR, {recursive: true}).filter((file) => file.endsWith('.md'));
+  const files = fs
+    .readdirSync(BLOG_DIR, { recursive: true })
+    .filter((file) => file.endsWith('.md'));
 
   return files
     .map((file) => {
@@ -49,7 +51,8 @@ function getProjects() {
 }
 
 function createUrl(pathname) {
-  return `  <url>\n    <loc>${SITE_URL}${pathname}</loc>\n  </url>`;
+  const hashRoutedPath = pathname === '/' ? '' : `/#${pathname}`; // handle # routing
+  return `  <url>\n    <loc>${SITE_URL}${hashRoutedPath}</loc>\n  </url>`;
 }
 
 function generateSitemap() {
