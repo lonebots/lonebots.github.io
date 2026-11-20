@@ -49,6 +49,7 @@ function getProjects() {
 }
 
 function createUrl(pathname) {
+  pathname = pathname === '/' ? '' : `/#${pathname}`; // handle # routing
   return `  <url>\n    <loc>${SITE_URL}${pathname}</loc>\n  </url>`;
 }
 
