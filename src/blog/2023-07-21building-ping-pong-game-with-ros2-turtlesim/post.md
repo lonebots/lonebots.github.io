@@ -5,7 +5,7 @@ date: 2023-07-21
 updated: 2023-07-21
 draft: false
 excerpt: A hands-on ROS 2 project using Turtlesim to build a simple ping-pong game with a ball and two controllable player turtles.
-tags: [ros, ros2, turtlesim, python, robotics]
+tags: [turtlesim]
 ---
 
 Applying what you learn through hands-on projects is one of the best ways to solidify your understanding.

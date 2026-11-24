@@ -17,6 +17,14 @@ const handleDetailRoute = (route) => (req, res, next) => {
 module.exports = function setupProxy(app) {
   app.get('/projects/:slug', handleDetailRoute('projects'));
   app.get('/projects/:slug/', handleDetailRoute('projects'));
-  app.get('/blog/:slug', handleDetailRoute('blog'));
-  app.get('/blog/:slug/', handleDetailRoute('blog'));
+  app.get('/blogs/:slug', handleDetailRoute('blogs'));
+  app.get('/blogs/:slug/', handleDetailRoute('blogs'));
+  app.get('/blog', (req, res) => res.redirect(301, '/blogs'));
+  app.get('/blog/', (req, res) => res.redirect(301, '/blogs'));
+  app.get('/blog/:slug', (req, res) =>
+    res.redirect(301, req.originalUrl.replace('/blog/', '/blogs/'))
+  );
+  app.get('/blog/:slug/', (req, res) =>
+    res.redirect(301, req.originalUrl.replace('/blog/', '/blogs/'))
+  );
 };

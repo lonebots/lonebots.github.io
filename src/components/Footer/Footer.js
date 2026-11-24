@@ -4,7 +4,7 @@ function Footer() {
   const year = new Date().getFullYear();
 
   return (
-    <footer className="mx-auto flex w-11/12 max-w-shell items-center justify-between py-6 text-small text-fg-muted mobile:py-5">
+    <footer className="mx-auto flex w-11/12 max-w-shell items-center justify-between py-6 text-caption text-fg-muted mobile:py-5">
       <span>© {year} jishnu suresh</span>
 
       <div className="flex items-center gap-4 mobile:gap-3">

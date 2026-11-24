@@ -5,7 +5,7 @@ date: 2026-10-01
 updated:
 draft: false
 excerpt: A random thought that struck my mind about humans consuming random knowledge without actually comprehending it.
-tags: [thought, human]
+tags: [thoughts,]
 ---
 
 We are taught to consume more.

@@ -31,8 +31,8 @@ function Blog() {
       title,
       description,
       canonical: selectedTag
-        ? `${siteUrl}/blog/?tag=${encodeURIComponent(selectedTag)}`
-        : `${siteUrl}/blog/`,
+        ? `${siteUrl}/blogs/?tag=${encodeURIComponent(selectedTag)}`
+        : `${siteUrl}/blogs/`,
       ogImage: `${siteUrl}/og-image.png`,
     });
   }, [selectedTag]);
@@ -81,15 +81,11 @@ function Blog() {
 
   return (
     <section className="w-full">
-      <header className="mb-10 mobile:mb-8">
-        <h1 className="text-h1 leading-tight font-medium">Writing</h1>
-      </header>
-
       {allPosts.length > 0 && (
-        <div className="mb-10 flex flex-wrap gap-2 mobile:mb-8">
+        <div className="mb-10 flex flex-wrap gap-2 mobile:mb-8 mt-8">
           <button
             type="button"
-            className={`p-0 text-meta leading-snug ${
+            className={`p-0 text-nav leading-snug ${
               !selectedTag ? 'text-fg-alt' : 'text-fg-muted hover:text-fg-alt'
             }`}
             onClick={clearTag}
@@ -101,7 +97,7 @@ function Blog() {
             <button
               type="button"
               key={tag}
-              className={`p-0 text-meta leading-snug ${
+              className={`p-0 text-nav leading-snug ${
                 selectedTag === tag ? 'text-fg-alt' : 'text-fg-muted hover:text-fg-alt'
               }`}
               onClick={() => handleTagClick(tag)}
@@ -112,41 +108,39 @@ function Blog() {
         </div>
       )}
 
-      <div className="flex flex-col">
+      <div className="group/list flex flex-col">
         {posts.length === 0 ? (
           <div className="pt-4 text-fg-muted">
-            <p className="text-body leading-relaxed">{getEmptyMessage()}</p>
+            <p className="text-lead leading-relaxed">{getEmptyMessage()}</p>
           </div>
         ) : (
           pagedPosts.map((post) => (
-            <article
+            <Link
               key={post.slug}
-              className="grid grid-cols-list items-baseline gap-4 py-4 mobile:grid-cols-1 mobile:gap-1"
+              to={`/blogs/${post.slug}`}
+              className="grid grid-cols-list items-baseline gap-4 py-4 transition-opacity duration-150 group-hover/list:opacity-45 hover:!opacity-100 mobile:grid-cols-1 mobile:gap-1"
             >
               <div>
-                <p className="mb-1 text-small text-fg-muted">{post.tags?.[0] || 'Writing'}</p>
-                <Link
-                  to={`/blog/${post.slug}`}
-                  className="text-body font-medium text-fg-alt underline underline-offset-4 hover:text-primary-hover"
-                >
+                <p className="mb-1 text-meta text-fg-muted">{post.tags?.[0] || 'Writing'}</p>
+                <span className="text-lead font-medium text-fg-alt transition-colors">
                   {post.title}
-                </Link>
+                </span>
               </div>
-              <time className="text-small text-fg-muted" dateTime={post.date}>
+              <time className="text-meta text-fg-muted" dateTime={post.date}>
                 {new Date(post.date).toLocaleDateString('en-US', {
                   month: 'short',
                   day: '2-digit',
                   year: 'numeric',
                 })}
               </time>
-            </article>
+            </Link>
           ))
         )}
       </div>
 
       {posts.length > pageSize && (
         <nav
-          className="mt-12 flex items-center justify-between pt-5 text-meta"
+          className="mt-12 flex items-center justify-between pt-5 text-nav"
           aria-label="Blog pages"
         >
           <button

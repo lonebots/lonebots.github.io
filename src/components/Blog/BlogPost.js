@@ -67,7 +67,7 @@ function BlogPost() {
   const post = getPostBySlug(slug);
   const headings = post ? getHeadings(post.content) : [];
   const siteUrl = (process.env.REACT_APP_SITE_URL || window.location.origin).replace(/\/$/, '');
-  const canonicalUrl = `${siteUrl}/blog/${slug}/`;
+  const canonicalUrl = `${siteUrl}/blogs/${slug}/`;
   const ogImage = `${siteUrl}/og-image.png`;
   const schema = post
     ? {
@@ -86,7 +86,7 @@ function BlogPost() {
       setPageSeo({
         title: 'Article Not Found | Jishnu Suresh',
         description: 'The requested article could not be found.',
-        canonical: `${window.location.origin}/blog/not-found/`,
+        canonical: `${window.location.origin}/blogs/not-found/`,
         ogImage: `${window.location.origin}/og-image.png`,
         noindex: true,
       });
@@ -135,10 +135,10 @@ function BlogPost() {
   if (!post) {
     return (
       <section className="w-full min-h-screen">
-        <h2 className="mb-5 text-h1 font-medium text-fg-alt">Post Not Found</h2>
+        <h2 className="mb-5 text-page font-medium text-fg-alt">Post Not Found</h2>
         <p>The blog post you are looking for does not exist.</p>
         <Link
-          to="/blog"
+          to="/blogs"
           className="text-primary underline underline-offset-2 transition-colors duration-150 hover:text-primary-hover"
         >
           ← Back to Blog
@@ -149,7 +149,7 @@ function BlogPost() {
 
   return (
     <article className="relative w-full min-h-screen">
-      <Link to="/blog" className="mb-8 inline-block text-meta text-fg-muted hover:text-fg-alt">
+      <Link to="/blogs" className="mb-8 mt-4 inline-block text-nav text-fg-muted hover:text-fg-alt">
         ← Index
       </Link>
 
@@ -174,7 +174,7 @@ function BlogPost() {
 
       <div className="w-full">
         <header className="mb-10">
-          <h1 className="mb-4 text-post font-medium mobile:text-h1">{post.title}</h1>
+          <h1 className="mb-4 text-display font-medium mobile:text-page">{post.title}</h1>
           <p className="text-meta text-fg-muted">
             {new Date(post.date).toLocaleDateString('en-US', {
               month: 'long',
@@ -184,7 +184,7 @@ function BlogPost() {
           </p>
         </header>
 
-        <div data-post-content className="prose prose-neutral max-w-none">
+        <div data-post-content className="prose prose-neutral text-reading max-w-none">
           <ReactMarkdown
             remarkPlugins={[remarkGfm]}
             components={{

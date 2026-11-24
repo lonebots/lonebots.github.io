@@ -25,18 +25,18 @@ function About() {
 
   return (
     <article className="w-full">
-      <section className="mb-16 mobile:mb-12">
+      <section className="mb-16 mobile:mb-12 mt-4">
         <img
           src={about.photo}
           alt="Jishnu Suresh"
           className="mb-8 block h-36 w-36 -ml-4 rounded-full object-cover"
         />
 
-        <p className="mb-5 max-w-shell text-body leading-relaxed text-fg">{about.role}</p>
+        <p className="mb-5 max-w-shell text-lead leading-relaxed text-fg">{about.role}</p>
 
-        <p className="mb-5 max-w-shell text-body leading-relaxed text-fg">{about.description}</p>
+        <p className="mb-5 max-w-shell text-lead leading-relaxed text-fg">{about.description}</p>
 
-        <p className="mb-5 max-w-shell text-body leading-relaxed text-fg">
+        <p className="mb-5 max-w-shell text-lead leading-relaxed text-fg">
           Away from computers, I enjoy riding, working out, and following motorsports. I read a lot,
           and I am curious about almost everything.
         </p>
@@ -66,28 +66,28 @@ function About() {
 
       {recentExperience.length > 0 && (
         <section className="mb-12 mobile:mb-10">
-          <h2 className="mb-4 text-h2 font-medium leading-tight">Experience</h2>
+          <h2 className="mb-4 text-section font-medium leading-tight">Experience</h2>
 
-          <div className="flex flex-col">
+          <div className="group/list flex flex-col">
             {recentExperience.map((experience) => (
               <a
                 href={experience.url}
                 target="_blank"
                 rel="noreferrer"
-                className="grid grid-cols-list items-baseline gap-4 py-3 hover:text-primary"
+                className="grid grid-cols-list items-baseline gap-4 py-3 transition-opacity duration-150 group-hover/list:opacity-45 hover:!opacity-100"
                 key={`${experience.company}-${experience.year_from}-${experience.year_to}`}
               >
                 <span className="flex items-baseline gap-3">
                   <span>
-                    <span className="block text-body font-medium text-fg-alt">
+                    <span className="block text-lead font-medium text-fg-alt">
                       {experience.company}
                     </span>
                     {experience.role && (
-                      <span className="block text-small text-fg-muted">{experience.role}</span>
+                      <span className="block text-meta text-fg-muted">{experience.role}</span>
                     )}
                   </span>
                 </span>
-                <span className="text-right text-small text-fg-muted">
+                <span className="text-right text-meta text-fg-muted">
                   {experience.year_from} – {experience.year_to}
                 </span>
               </a>
@@ -99,28 +99,26 @@ function About() {
       {recentPosts.length > 0 && (
         <section className="mb-12 mobile:mb-10">
           <div className="mb-4 flex items-baseline justify-between">
-            <h2 className="text-h2 font-medium leading-tight">Recent Writings</h2>
-            <Link to="/blog" className="text-meta text-primary underline underline-offset-2">
+            <h2 className="text-section font-medium leading-tight">Recent Writings</h2>
+            <Link to="/blogs" className="text-nav text-primary underline underline-offset-2">
               View all
             </Link>
           </div>
 
-          <div className="flex flex-col">
+          <div className="group/list flex flex-col">
             {recentPosts.map((post) => (
               <Link
-                to={`/blog/${post.slug}`}
-                className="grid grid-cols-list items-baseline gap-4 py-3 mobile:grid-cols-1 mobile:gap-0"
+                to={`/blogs/${post.slug}`}
+                className="grid grid-cols-list items-baseline gap-4 py-3 transition-opacity duration-150 group-hover/list:opacity-45 hover:!opacity-100 mobile:grid-cols-1 mobile:gap-0"
                 key={post.slug}
               >
                 <span>
-                  <span className="mb-1 block text-small text-fg-muted">
+                  <span className="mb-1 block text-meta text-fg-muted">
                     {post.tags?.[0] || 'Writing'}
                   </span>
-                  <span className="text-body font-medium text-fg-alt underline underline-offset-2">
-                    {post.title}
-                  </span>
+                  <span className="text-lead font-medium text-fg-alt">{post.title}</span>
                 </span>
-                <span className="text-meta text-fg-muted mobile:text-small">
+                <span className="text-meta text-fg-muted mobile:text-meta">
                   {new Date(post.date).toLocaleDateString('en-US', {
                     month: 'short',
                     day: '2-digit',

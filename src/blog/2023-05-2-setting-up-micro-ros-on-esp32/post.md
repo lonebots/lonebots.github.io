@@ -5,7 +5,7 @@ date: 2023-05-22
 updated: 2023-05-22
 draft: false
 excerpt: A practical guide to setting up micro-ROS on an ESP32, connecting it to ROS 2, and testing communication through a micro-ROS agent.
-tags: [ros, ros2, micro-ros, esp32, robotics]
+tags: [ros2, esp32, robotics]
 ---
 
 Let's get the job done.

@@ -60,8 +60,10 @@ Most edits belong in `src/portfolio.js`, `src/blog/*/post.md`, or `src/component
 | `/`               | About              |
 | `/projects`       | Projects list      |
 | `/projects/:slug` | Project detail     |
-| `/blog`           | Writing archive    |
-| `/blog/:slug`     | Individual article |
+| `/blogs`          | Writing archive    |
+| `/blogs/:slug`    | Individual article |
+
+Legacy `/blog` and `/blog/:slug` routes redirect to `/blogs` and `/blogs/:slug`.
 
 Legacy `/works` and `/works/:slug` routes redirect to `/projects` and `/projects/:slug`.
 
@@ -124,13 +126,13 @@ The blog generator:
 
 - Validates required frontmatter
 - Skips drafts
-- Copies image assets to `public/blog/<slug>/`
+- Copies image assets to `public/blogs/<slug>/`
 - Rewrites relative Markdown links
 - Writes `src/generated/blog.js`
-- Generates per-post SEO HTML at `public/blog/<slug>/index.html`
+- Generates per-post SEO HTML at `public/blogs/<slug>/index.html`
 - Generates `public/feed.xml`
 
-Never edit `src/generated/blog.js` or generated files under `public/blog/` manually.
+Never edit `src/generated/blog.js` or generated files under `public/blogs/` manually.
 
 ## Blog behavior
 
@@ -151,7 +153,7 @@ The Decap CMS scaffold is in `public/admin/`.
 - Storage: GitHub repository
 - Editorial workflow: enabled
 - Media target: `src/blog/<slug>/`
-- Public media path: `/blog/<slug>/`
+- Public media path: `/blogs/<slug>/`
 
 GitHub authentication for Decap requires an OAuth provider or compatible hosted authentication service. GitHub Pages itself cannot provide CMS login.
 
@@ -241,7 +243,7 @@ Use the common social image `/og-image.png` unless a future post-specific overri
 Post canonical URLs use:
 
 ```text
-https://<site>/blog/<slug>/
+https://<site>/blogs/<slug>/
 ```
 
 The RSS feed is generated at `public/feed.xml`.
@@ -318,7 +320,7 @@ After non-trivial code changes:
 1. Run `npm run lint`.
 2. Run `npm run build`.
 3. For UI work, verify desktop and mobile widths.
-4. For route or SEO work, verify direct source responses at `/`, `/projects/`, `/projects/:slug/`, `/blog/`, and `/blog/:slug/`.
+4. For route or SEO work, verify direct source responses at `/`, `/projects/`, `/projects/:slug/`, `/blogs/`, and `/blogs/:slug/`.
 5. For blog changes, run `npm run generate-blog` and verify RSS/sitemap output.
 
 ## Agent operating rules
