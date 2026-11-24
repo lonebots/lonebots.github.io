@@ -2,29 +2,22 @@ import { Link } from 'react-router-dom';
 
 function ProjectContainer({ project }) {
   return (
-    <article className="grid grid-cols-list gap-4 pb-6 mobile:grid-cols-1">
+    <article className="grid grid-cols-list gap-4 pb-6 transition-opacity duration-150 group-hover/list:opacity-45 hover:!opacity-100 mobile:grid-cols-1">
       <div>
-        <h2 className="mb-1 text-body leading-snug font-medium">
-          <Link
-            to={`/projects/${project.slug}`}
-            className="text-fg-alt underline underline-offset-4 hover:text-primary-hover"
-          >
-            {project.name}
+        <h2 className="mb-1 text-lead leading-snug font-medium">
+          <Link to={`/projects/${project.slug}`} className="block text-fg-alt transition-colors">
+            <span>{project.name}</span>
+            <span className="mt-1 block text-lead leading-relaxed text-fg">
+              {project.description}
+            </span>
+            <span className="mt-2 block text-meta leading-relaxed text-fg-muted">
+              {project.stack.join(' · ')}
+            </span>
           </Link>
         </h2>
-        <p className="text-body leading-relaxed text-fg">{project.description}</p>
-        <div className="mt-2 text-small leading-relaxed text-fg-muted">
-          {project.stack.join(' · ')}
-        </div>
       </div>
 
-      <div className="flex gap-3 text-small leading-snug mobile:mt-1">
-        <Link
-          to={`/projects/${project.slug}`}
-          className="text-primary underline underline-offset-2"
-        >
-          Details
-        </Link>
+      <div className="flex gap-3 text-meta leading-snug mobile:mt-1">
         {project.sourceCode && (
           <a
             href={project.sourceCode}

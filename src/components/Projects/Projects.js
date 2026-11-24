@@ -28,15 +28,13 @@ function Projects() {
 
   return (
     <section className="w-full">
-      <header className="mb-10 mobile:mb-8">
-        <h1 className="mb-3 text-h1 leading-tight font-medium text-fg-alt">Projects</h1>
-
-        <p className="max-w-shell text-body leading-relaxed text-fg">
+      <header className="mb-10 mobile:mb-8 mt-4">
+        <p className="max-w-shell text-lead leading-relaxed text-fg">
           A collection of experiments, projects, and rabbit holes I’ve explored along the way.
         </p>
       </header>
 
-      <div className="flex flex-col gap-8 mobile:gap-6">
+      <div className="group/list flex flex-col gap-8 mobile:gap-6">
         {projects.map((project) => (
           <ProjectContainer key={project.slug} project={project} />
         ))}

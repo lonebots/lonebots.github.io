@@ -18,6 +18,11 @@ function LegacyProjectRedirect() {
   return <Navigate to={location.pathname.replace('/works/', '/projects/')} replace />;
 }
 
+function LegacyBlogRedirect() {
+  const location = useLocation();
+  return <Navigate to={location.pathname.replace('/blog/', '/blogs/')} replace />;
+}
+
 function NotFound() {
   useEffect(() => {
     setPageSeo({
@@ -31,8 +36,8 @@ function NotFound() {
 
   return (
     <section className="w-full min-h-screen">
-      <h1 className="mb-4 text-h1">404</h1>
-      <p className="text-body text-fg-muted">Page not found.</p>
+      <h1 className="mb-4 text-page mt-4">404</h1>
+      <p className="text-lead text-fg-muted">Page not found.</p>
     </section>
   );
 }
@@ -48,7 +53,7 @@ function App() {
     <div id="top" className="flex w-full min-h-screen flex-col bg-bg text-fg">
       <Header />
 
-      <main className="mx-auto flex w-11/12 max-w-shell flex-1 flex-col py-10 pb-16">
+      <main className="mx-auto flex w-11/12 max-w-shell flex-1 flex-col pt-16 pb-16">
         <ErrorBoundary>
           <Suspense fallback={null}>
             <Routes>
@@ -57,8 +62,10 @@ function App() {
               <Route path="/projects/:slug" element={<Project />} />
               <Route path="/works" element={<Navigate to="/projects" replace />} />
               <Route path="/works/:slug" element={<LegacyProjectRedirect />} />
-              <Route path="/blog" element={<Blog />} />
-              <Route path="/blog/:slug" element={<BlogPost />} />
+              <Route path="/blog" element={<Navigate to="/blogs" replace />} />
+              <Route path="/blog/:slug" element={<LegacyBlogRedirect />} />
+              <Route path="/blogs" element={<Blog />} />
+              <Route path="/blogs/:slug" element={<BlogPost />} />
               <Route path="*" element={<NotFound />} />
             </Routes>
           </Suspense>

@@ -218,9 +218,9 @@ function generateSitemap() {
   const urls = [
     '/',
     '/projects',
-    '/blog',
+    '/blogs',
     ...projects.map((slug) => `/projects/${slug}/`),
-    ...blogPosts.map((slug) => `/blog/${slug}/`),
+    ...blogPosts.map((slug) => `/blogs/${slug}/`),
   ];
 
   const uniqueUrls = [...new Set(urls)];

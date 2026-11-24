@@ -47,9 +47,8 @@
     min-height: 100vh;
     background: var(--clr-bg);
     color: var(--clr-fg);
-    font-family: Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-    font-size: calc(1rem + 0.25vw);
-    line-height: 1.6;
+    font-family: 'Geist Sans', ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont,
+      'Segoe UI', sans-serif;
     -webkit-font-smoothing: antialiased;
     text-rendering: optimizeLegibility;
   }

@@ -29,6 +29,9 @@ jobs:
       - name: install dependencies
         run: npm ci
 
+      - name: generate blog data
+        run: npm run generate-blog
+
       - name: run eslint
         run: npm run lint
 

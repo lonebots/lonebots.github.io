@@ -5,7 +5,8 @@ const prettier = require('prettier');
 require('dotenv').config();
 
 const BLOG_DIR = path.join(__dirname, '..', 'src', 'blog');
-const PUBLIC_BLOG_DIR = path.join(__dirname, '..', 'public', 'blog');
+const PUBLIC_BLOG_DIR = path.join(__dirname, '..', 'public', 'blogs');
+const LEGACY_PUBLIC_BLOG_DIR = path.join(__dirname, '..', 'public', 'blog');
 const GENERATED_DIR = path.join(__dirname, '..', 'src', 'generated');
 const GENERATED_FILE = path.join(GENERATED_DIR, 'blog.js');
 const SITE_URL = process.env.REACT_APP_SITE_URL?.replace(/\/$/, '') || 'https://lonebots.github.io';
@@ -43,6 +44,7 @@ const posts = [];
 const PUBLIC_DIR = path.join(__dirname, '..', 'public');
 
 fs.rmSync(PUBLIC_BLOG_DIR, { recursive: true, force: true });
+fs.rmSync(LEGACY_PUBLIC_BLOG_DIR, { recursive: true, force: true });
 fs.mkdirSync(PUBLIC_BLOG_DIR, { recursive: true });
 fs.mkdirSync(GENERATED_DIR, { recursive: true });
 
@@ -103,7 +105,7 @@ for (const directory of blogDirectories) {
 
       const cleanTarget = target.replace(/^<|>$/g, '');
 
-      return `${prefix}/blog/${data.slug}/${cleanTarget}${suffix}`;
+      return `${prefix}/blogs/${data.slug}/${cleanTarget}${suffix}`;
     }
   );
 
@@ -122,10 +124,10 @@ for (const directory of blogDirectories) {
 posts.sort((a, b) => new Date(b.date) - new Date(a.date));
 
 for (const post of posts) {
-  const seoDirectory = path.join(PUBLIC_DIR, 'blog', post.slug);
+  const seoDirectory = path.join(PUBLIC_DIR, 'blogs', post.slug);
   fs.mkdirSync(seoDirectory, { recursive: true });
 
-  const canonicalUrl = `${SITE_URL}/blog/${post.slug}/`;
+  const canonicalUrl = `${SITE_URL}/blogs/${post.slug}/`;
   const ogImage = `${SITE_URL}/og-image.png`;
   const schema = {
     '@context': 'https://schema.org',
@@ -155,9 +157,6 @@ for (const post of posts) {
     <script>
       (function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-PBVNJX4F');
     </script>
-    <script>
-      (function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-PBVNJX4F');
-    </script>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>${escapeHtml(post.title)} | Jishnu Suresh</title>
@@ -169,7 +168,7 @@ for (const post of posts) {
     <meta itemprop="description" content="${escapeHtml(post.excerpt)}" />
     <meta itemprop="image" content="${ogImage}" />
     <link rel="canonical" href="${canonicalUrl}" />
-    <link rel="alternate" type="application/rss+xml" title="Jishnu Suresh - Writing" href="${SITE_URL}/feed.xml" />
+    <link rel="alternate" type="application/rss+xml" title="Writing | Jishnu Suresh" href="${SITE_URL}/feed.xml" />
     <meta property="og:type" content="article" />
     <meta property="og:url" content="${canonicalUrl}" />
     <meta property="og:title" content="${escapeHtml(post.title)} | Jishnu Suresh" />
@@ -193,7 +192,7 @@ for (const post of posts) {
       <p>${escapeHtml(post.excerpt)}</p>
     </noscript>
     <script>
-      sessionStorage.setItem('redirect', ${JSON.stringify(`/blog/${post.slug}/`)});
+      sessionStorage.setItem('redirect', ${JSON.stringify(`/blogs/${post.slug}/`)});
       window.location.replace('/');
     </script>
   </body>
@@ -207,10 +206,10 @@ const feedItems = posts
   .map(
     (post) => `    <item>
       <title>${escapeXml(post.title)}</title>
-      <link>${SITE_URL}/blog/${post.slug}/</link>
+      <link>${SITE_URL}/blogs/${post.slug}/</link>
       <description>${escapeXml(post.excerpt)}</description>
       <pubDate>${new Date(post.date).toUTCString()}</pubDate>
-      <guid isPermaLink="true">${SITE_URL}/blog/${post.slug}/</guid>
+      <guid isPermaLink="true">${SITE_URL}/blogs/${post.slug}/</guid>
       ${post.tags.map((tag) => `<category>${escapeXml(tag)}</category>`).join('\n      ')}
     </item>`
   )
@@ -220,7 +219,7 @@ const feed = `<?xml version="1.0" encoding="UTF-8"?>
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
   <channel>
     <title>Writing | Jishnu Suresh</title>
-    <link>${SITE_URL}/blog/</link>
+    <link>${SITE_URL}/blogs/</link>
     <description>Writing on software engineering, robotics, and systems.</description>
     <language>en-us</language>
     <atom:link href="${SITE_URL}/feed.xml" rel="self" type="application/rss+xml" />
@@ -231,9 +230,9 @@ ${feedItems}
 
 fs.writeFileSync(path.join(PUBLIC_DIR, 'feed.xml'), feed);
 
-const writingSeoDirectory = path.join(PUBLIC_DIR, 'blog');
+const writingSeoDirectory = path.join(PUBLIC_DIR, 'blogs');
 fs.mkdirSync(writingSeoDirectory, { recursive: true });
-const writingCanonical = `${SITE_URL}/blog/`;
+const writingCanonical = `${SITE_URL}/blogs/`;
 const writingSeoHtml = `<!doctype html>
 <html lang="en">
   <head>
@@ -267,7 +266,7 @@ const writingSeoHtml = `<!doctype html>
       <p>Writing on software engineering, robotics, and systems.</p>
     </noscript>
     <script>
-      sessionStorage.setItem('redirect', '/blog/');
+      sessionStorage.setItem('redirect', '/blogs/');
       window.location.replace('/');
     </script>
   </body>

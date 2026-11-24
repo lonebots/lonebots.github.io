@@ -36,8 +36,7 @@ Thumbs.db
 *.temp
 
 # Generated SEO and content output
-src/generated/
-public/blog/
+public/blogs/
 public/projects/
 public/feed.xml
 public/robots.txt

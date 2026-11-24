@@ -48,10 +48,10 @@ function Project() {
   if (!project) {
     return (
       <section className="w-full">
-        <h1 className="mb-4 text-h1">Project not found</h1>
+        <h1 className="mb-4 text-page mt-4">Project not found</h1>
         <Link
           to="/projects"
-          className="text-meta text-fg-muted underline underline-offset-4 hover:text-fg-alt"
+          className="text-nav text-fg-muted underline underline-offset-4 hover:text-fg-alt"
         >
           ← Projects
         </Link>
@@ -61,30 +61,35 @@ function Project() {
 
   return (
     <article className="max-w-shell">
-      <Link className="mb-8 inline-block text-meta text-fg-muted hover:text-fg-alt" to="/projects">
+      <Link
+        className="mb-8 mt-4 inline-block text-nav text-fg-muted hover:text-fg-alt"
+        to="/projects"
+      >
         ← Projects
       </Link>
 
       <header className="mb-10">
-        <h1 className="mb-3 text-post font-medium leading-tight mobile:text-h1">{project.name}</h1>
-        <p className="mb-4 max-w-prose text-body leading-relaxed text-fg">{project.description}</p>
-        <p className="text-small text-fg-muted">{project.stack.join(' · ')}</p>
+        <h1 className="mb-3 text-display font-medium leading-tight mobile:text-page">
+          {project.name}
+        </h1>
+        <p className="mb-4 max-w-prose text-lead leading-relaxed text-fg">{project.description}</p>
+        <p className="text-meta text-fg-muted">{project.stack.join(' · ')}</p>
       </header>
 
       <section className="mb-10">
-        <h2 className="mb-3 text-h2 font-medium">About</h2>
-        <p className="max-w-prose text-body leading-relaxed text-fg">{project.description}</p>
+        <h2 className="mb-3 text-section font-medium">About</h2>
+        <p className="max-w-prose text-lead leading-relaxed text-fg">{project.description}</p>
       </section>
 
       <section className="mb-10">
-        <h2 className="mb-3 text-h2 font-medium">Built with</h2>
-        <p className="text-body leading-relaxed text-fg-muted">{project.stack.join(' · ')}</p>
+        <h2 className="mb-3 text-section font-medium">Built with</h2>
+        <p className="text-lead leading-relaxed text-fg-muted">{project.stack.join(' · ')}</p>
       </section>
 
       {(project.sourceCode || project.livePreview) && (
         <section>
-          <h2 className="mb-3 text-h2 font-medium">Links</h2>
-          <div className="flex flex-wrap gap-4 text-meta">
+          <h2 className="mb-3 text-section font-medium">Links</h2>
+          <div className="flex flex-wrap gap-4 text-nav">
             {project.sourceCode && (
               <a
                 href={project.sourceCode}

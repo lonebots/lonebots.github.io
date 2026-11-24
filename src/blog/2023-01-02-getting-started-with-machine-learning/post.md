@@ -5,7 +5,7 @@ date: 2023-01-02
 updated: 2023-01-02
 draft: false
 excerpt: A beginner's introduction to machine learning, supervised learning, datasets, training, and how machines learn to make predictions.
-tags: [machine-learning, ai, supervised-learning]
+tags: [machine-learning]
 ---
 
 The words **machine learning** might instill a sense of wonder in your mind, as they did in mine. For the past few months, I have been trying to unravel the mystery behind the black curtains.
