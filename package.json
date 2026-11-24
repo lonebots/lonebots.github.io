@@ -39,6 +39,9 @@
     "tailwindcss": "^3.4.19"
   },
   "scripts": {
+    "prestart": "npm run generate-blog",
+    "prebuild": "npm run generate-blog",
+    "start": "react-scripts start",
     "dev": "npm run generate-blog && react-scripts start",
     "build": "npm run configure && react-scripts build",
     "configure": "node scripts/configure-site.js && npm run generate-blog && npm run sitemap",
