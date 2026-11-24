@@ -282,6 +282,7 @@ For local development, the usual value is `http://localhost:3000`.
 | `npm run generate-blog` | Regenerate blog data, asset copies, SEO HTML, and RSS              |
 | `npm run sitemap`       | Regenerate `public/sitemap.xml`                                    |
 | `npm run lint`          | Run ESLint                                                         |
+| `npm run lint` | Generates blog data first, then runs ESLint |
 | `npm run format`        | Format committed source files with Prettier                        |
 | `npm run analyze`       | Inspect production bundle source maps                              |
 | `npm run deploy`        | Run legacy `gh-pages` deployment                                   |
