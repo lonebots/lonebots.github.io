@@ -82,7 +82,14 @@ function BlogPost() {
 
   useEffect(() => {
     if (!post) {
-      document.title = 'Post Not Found';
+      document.title = 'Article Not Found | Jishnu Suresh';
+      setPageSeo({
+        title: 'Article Not Found | Jishnu Suresh',
+        description: 'The requested article could not be found.',
+        canonical: `${window.location.origin}/blog/not-found/`,
+        ogImage: `${window.location.origin}/og-image.png`,
+        noindex: true,
+      });
       return undefined;
     }
 

@@ -152,11 +152,22 @@ for (const post of posts) {
   const seoHtml = `<!doctype html>
 <html lang="en">
   <head>
+    <script>
+      (function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-PBVNJX4F');
+    </script>
+    <script>
+      (function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-PBVNJX4F');
+    </script>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>${escapeHtml(post.title)} | Jishnu Suresh</title>
     <meta name="description" content="${escapeHtml(post.excerpt)}" />
     <meta name="robots" content="index, follow" />
+    <meta name="author" content="Jishnu Suresh" />
+    <meta name="language" content="English" />
+    <meta itemprop="name" content="${escapeHtml(post.title)} | Jishnu Suresh" />
+    <meta itemprop="description" content="${escapeHtml(post.excerpt)}" />
+    <meta itemprop="image" content="${ogImage}" />
     <link rel="canonical" href="${canonicalUrl}" />
     <link rel="alternate" type="application/rss+xml" title="Jishnu Suresh - Writing" href="${SITE_URL}/feed.xml" />
     <meta property="og:type" content="article" />
@@ -164,11 +175,16 @@ for (const post of posts) {
     <meta property="og:title" content="${escapeHtml(post.title)} | Jishnu Suresh" />
     <meta property="og:description" content="${escapeHtml(post.excerpt)}" />
     <meta property="og:image" content="${ogImage}" />
+    <meta property="og:image:alt" content="${escapeHtml(post.title)} | Jishnu Suresh" />
+    <meta property="og:image:type" content="image/png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
     <meta property="og:site_name" content="Jishnu Suresh" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="${escapeHtml(post.title)} | Jishnu Suresh" />
     <meta name="twitter:description" content="${escapeHtml(post.excerpt)}" />
     <meta name="twitter:image" content="${ogImage}" />
+    <meta name="twitter:image:alt" content="${escapeHtml(post.title)} | Jishnu Suresh" />
     <script type="application/ld+json">${JSON.stringify(schema)}</script>
   </head>
   <body>
@@ -221,11 +237,19 @@ const writingCanonical = `${SITE_URL}/blog/`;
 const writingSeoHtml = `<!doctype html>
 <html lang="en">
   <head>
+    <script>
+      (function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-PBVNJX4F');
+    </script>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Writing | Jishnu Suresh</title>
     <meta name="description" content="Writing on software engineering, robotics, and systems." />
     <meta name="robots" content="index, follow" />
+    <meta name="author" content="Jishnu Suresh" />
+    <meta name="language" content="English" />
+    <meta itemprop="name" content="Writing | Jishnu Suresh" />
+    <meta itemprop="description" content="Writing on software engineering, robotics, and systems." />
+    <meta itemprop="image" content="${OG_IMAGE}" />
     <link rel="canonical" href="${writingCanonical}" />
     <meta property="og:type" content="website" />
     <meta property="og:url" content="${writingCanonical}" />

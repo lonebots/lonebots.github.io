@@ -11,7 +11,14 @@ const setMetaTag = (selector, attribute, value) => {
   element.setAttribute(attribute, value);
 };
 
-const setPageSeo = ({ title, description, canonical, ogType = 'website', ogImage }) => {
+const setPageSeo = ({
+  title,
+  description,
+  canonical,
+  ogType = 'website',
+  ogImage,
+  noindex = false,
+}) => {
   document.title = title;
 
   let canonicalElement = document.head.querySelector('link[rel="canonical"]');
@@ -21,8 +28,13 @@ const setPageSeo = ({ title, description, canonical, ogType = 'website', ogImage
     document.head.appendChild(canonicalElement);
   }
 
-  canonicalElement.href = canonical;
+  setMetaTag('meta[name="robots"]', 'content', noindex ? 'noindex, nofollow' : 'index, follow');
 
+  if (noindex) {
+    canonicalElement.remove();
+  } else {
+    canonicalElement.href = canonical;
+  }
   setMetaTag('meta[name="description"]', 'content', description);
   setMetaTag('meta[property="og:type"]', 'content', ogType);
   setMetaTag('meta[property="og:title"]', 'content', title);
