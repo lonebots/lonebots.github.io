@@ -43,7 +43,6 @@
   }
 
   body {
-    text-transform: lowercase;
     width: 100%;
     min-height: 100vh;
     background: var(--clr-bg);
@@ -112,4 +111,9 @@
   --tw-prose-quote-borders: var(--clr-border);
   --tw-prose-th-borders: var(--clr-border);
   --tw-prose-td-borders: var(--clr-border);
+}
+
+[data-post-content] h2,
+[data-post-content] h3 {
+  scroll-margin-top: 2rem;
 }

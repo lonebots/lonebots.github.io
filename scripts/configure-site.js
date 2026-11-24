@@ -47,6 +47,16 @@ fs.writeFileSync(robotsPath, robots);
 console.log('Generated public/robots.txt');
 
 /*
+ * 3. GitHub Pages fallback
+ */
+
+const fallbackPath = path.join(ROOT_DIR, 'public', '404.html');
+if (fs.existsSync(fallbackPath)) {
+  const fallback = fs.readFileSync(fallbackPath, 'utf8').replace(/%REACT_APP_SITE_URL%/g, siteUrl);
+  fs.writeFileSync(fallbackPath, fallback);
+}
+
+/*
  * 3. sitemap.xml
  *
  * Your existing generate-sitemap.js should read SITE_URL

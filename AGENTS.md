@@ -1,149 +1,333 @@
 # AGENTS.md
 
-Personal portfolio site for Jishnu Suresh (`lonebots`). React SPA deployed to GitHub Pages at [lonebots.github.io](https://lonebots.github.io), with a custom domain at [jishnusuresh.me](https://jishnusuresh.me).
+Personal portfolio and writing site for Jishnu Suresh (`lonebots`). It is a React single-page application deployed to GitHub Pages at https://lonebots.github.io.
 
 ## Tech stack
 
-| Layer      | Choice                                                                                                                                                                         |
-| ---------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| Framework  | React 18 (Create React App via `react-scripts` 5)                                                                                                                              |
-| Routing    | React Router v6 (`BrowserRouter`, 5 routes)                                                                                                                                    |
-| UI         | Material UI v4 icons, Tailwind CSS v3 (utility classes) + theme CSS variables                                                                                                  |
-| Content    | Static config in `src/portfolio.js` + markdown blog posts                                                                                                                      |
-| Blog       | Markdown in `src/blog/*/post.md` (frontmatter via `gray-matter`), rendered at runtime with `react-markdown` + `remark-gfm`, static assets copied by `scripts/generate-blog.js` |
-| Other deps | `react-github-calendar` (lazy-loaded, currently unused), `prop-types`, Tailwind v3 + `@tailwindcss/typography` (dev deps)                                                      |
-| SEO        | JSON-LD schemas (`src/utils/schemas.js`, `src/hooks/useSchema.js`), `robots.txt`, `sitemap.xml`, `feed.xml`, Open Graph/Twitter meta in `public/index.html`                    |
-| Env vars   | `REACT_APP_SITE_URL` — used for canonical/OG/RSS URLs and JSON-LD; `scripts/configure-site.js` injects it into `package.json` `homepage` and `public/robots.txt` at build time |
-| Deploy     | GitHub Actions (`deploy.yml`) → GitHub Pages. Legacy `gh-pages` script still available (`npm run deploy`)                                                                      |
+| Layer      | Choice                                                            |
+| ---------- | ----------------------------------------------------------------- |
+| Framework  | React 18 with Create React App / `react-scripts` 5                |
+| Routing    | React Router v6 with `BrowserRouter`                              |
+| Styling    | Tailwind CSS v3, theme CSS variables, `@tailwindcss/typography`   |
+| Icons      | Material UI v4 icons                                              |
+| Content    | Static portfolio data in `src/portfolio.js`                       |
+| Writing    | Markdown posts in `src/blog/*/post.md`, parsed with `gray-matter` |
+| Markdown   | `react-markdown` with `remark-gfm`                                |
+| SEO        | Canonicals, Open Graph, Twitter tags, RSS, sitemap, JSON-LD       |
+| CMS        | Decap CMS scaffold at `/admin/`                                   |
+| Deployment | GitHub Actions and GitHub Pages                                   |
 
-No backend. No test runner or spec files (testing libs are unused devDependencies).
+There is no application backend or test runner. Testing libraries exist as dependencies but no spec suite is configured.
 
 ## Repository layout
 
-```
-public/           Static assets (index.html, favicon, 404.html, robots.txt, sitemap.xml, feed.xml, og-image.png)
-  blog/           Post assets copied at build by scripts/generate-blog.js
-scripts/          Build tooling: configure-site.js, generate-blog.js, generate-sitemap.js, pre-deploy.sh
+```text
+public/
+  index.html                 Base page metadata
+  404.html                   GitHub Pages SPA fallback
+  feed.xml                   Generated RSS feed
+  sitemap.xml                Generated sitemap
+  og-image.png               Common social preview image
+  admin/                     Decap CMS entry point and configuration
+  blog/                      Generated post HTML and copied assets
+
+scripts/
+  configure-site.js          Rewrites deployment URLs and robots.txt
+  generate-blog.js           Generates blog data, SEO HTML, assets, and RSS
+  generate-sitemap.js        Generates sitemap URLs
+
 src/
-  portfolio.js    Site content (header, about, projects, skills, contact)
-  App.js          Shell: Header, lazy-loaded routed pages, Footer
-  index.js        createRoot + BrowserRouter + ThemeProvider bootstrap
-  index.css       Global resets + theme CSS custom properties (html[data-theme])
-  contexts/       ThemeContext (light/dark)
-  blog/           Markdown posts (one folder per post, each with post.md + optional assets)
-  generated/      blog.js — generated by scripts/generate-blog.js (do not edit by hand)
-  hooks/          useSchema (JSON-LD injection)
-  utils/          blog.js (post helpers), schemas.js (JSON-LD builders)
-  components/     One folder per UI section; styling via Tailwind utility classes in JSX
-    Access/       Images (imported by portfolio.js)
+  App.js                     Route shell
+  index.js                   BrowserRouter and theme bootstrap
+  index.css                  Global styles and theme variables
+  portfolio.js               Header, profile, projects, experience, skills, contact
+  blog/*/post.md             Markdown article sources
+  generated/blog.js          Generated blog data; do not edit manually
+  components/                Pages and reusable UI
+  contexts/theme.js          Theme state and localStorage persistence
+  hooks/useSchema.js         JSON-LD lifecycle hook
+  utils/seo.js               Shared page title and social metadata helper
+  utils/schemas.js           JSON-LD builders
+  utils/blog.js              Blog sorting, filtering, and read-time helpers
 ```
 
-Most edits are either **content** (`portfolio.js` or `src/blog/*/post.md`) or **presentation** (`components/*`, `index.css`, `tailwind.config.js`). There are no per-component `.css` files — all styling is Tailwind utility classes in the JSX, with theme tokens defined once in `src/index.css` and mapped to Tailwind color names in `tailwind.config.js`.
+Most edits belong in `src/portfolio.js`, `src/blog/*/post.md`, or `src/components/`.
 
-## Architecture
+## Routes
 
+| Route             | Page               |
+| ----------------- | ------------------ |
+| `/`               | About              |
+| `/projects`       | Projects list      |
+| `/projects/:slug` | Project detail     |
+| `/blog`           | Writing archive    |
+| `/blog/:slug`     | Individual article |
+
+Legacy `/works` and `/works/:slug` routes redirect to `/projects` and `/projects/:slug`.
+
+The site uses `BrowserRouter`, not `HashRouter`. GitHub Pages routes require `public/404.html` to store the original path and redirect back to the app through `sessionStorage`.
+
+## Portfolio content
+
+Edit `src/portfolio.js`.
+
+Exports:
+
+- `header`
+- `about`
+- `projects`
+- `skills`
+- `contact`
+- `experiences`
+
+The About page displays profile content, Experience rows, and recent Writing rows.
+
+Project content uses `slug`, `name`, `descriptionSmall`, `description`, `stack`, `sourceCode`, and `livePreview`.
+
+Experience content uses `company`, `url`, `role`, `year_from`, `month_from`, `year_to`, `month_to`, and `description`.
+
+## Blog content
+
+Create a folder and article:
+
+```text
+src/blog/<slug>/post.md
 ```
-index.js
-  └─ BrowserRouter
-       └─ ThemeProvider (localStorage + prefers-color-scheme)
-            └─ App
-                 ├─ Header (logo link + Navbar)
-                 ├─ main → ErrorBoundary → Suspense
-                 │    └─ Routes
-                 │         ├─ /            → About (home: intro + recent writings + recent works)
-                 │         ├─ /works       → Projects (project list)
-                 │         ├─ /works/:slug → Work (project detail)
-                 │         ├─ /blog        → Blog (archive, tag filter via ?tag=)
-                 │         └─ /blog/:slug  → BlogPost (markdown render)
-                 └─ Footer (copyright + GitHub/LinkedIn links)
+
+Required frontmatter:
+
+```yaml
+---
+title: Article Title
+slug: article-slug
+date: 2026-11-24
+updated:
+draft: false
+excerpt: Short article summary.
+tags: [engineering, robotics]
+---
 ```
 
-- **Content vs UI:** `portfolio.js` exports `header`, `about`, `projects`, `skills`, `contact`. Empty arrays or missing optional fields hide related UI.
-- **Blog:** `scripts/generate-blog.js` reads `src/blog/*/post.md`, validates frontmatter (`title`, `slug`, `date`, `excerpt`, `tags`), copies images to `public/blog/<slug>/`, rewrites relative markdown asset links, and writes `src/generated/blog.js`. Run it via `npm run generate-blog` or any build (`npm run build` runs configure → blog → sitemap).
-- **Theming:** Theme name is applied as `data-theme` on `<html>` (both `src/contexts/theme.js` and the pre-React script in `public/index.html`). CSS custom properties live in `src/index.css` under `html[data-theme='light']` / `html[data-theme='dark']`.
-- **SEO:** `public/index.html` ships canonical/OG/Twitter tags and a Person JSON-LD, all templated with `%REACT_APP_SITE_URL%`. Route components also set `document.title` in `useEffect`.
-- **Env var:** `REACT_APP_SITE_URL` must be set in `.env` (see `env.example`) before building; `scripts/configure-site.js` fails the build without it.
+Optional frontmatter:
+
+- `updated`: updated date
+- `cover`: cover/asset reference
+- `draft: true`: hides the post
+
+Local image references should be relative to `post.md`:
+
+```md
+![Description](diagram.png)
+```
+
+The blog generator:
+
+- Validates required frontmatter
+- Skips drafts
+- Copies image assets to `public/blog/<slug>/`
+- Rewrites relative Markdown links
+- Writes `src/generated/blog.js`
+- Generates per-post SEO HTML at `public/blog/<slug>/index.html`
+- Generates `public/feed.xml`
+
+Never edit `src/generated/blog.js` or generated files under `public/blog/` manually.
+
+## Blog behavior
+
+- Posts are sorted newest first.
+- The archive supports tag filtering with `?tag=<tag>`.
+- The archive supports client-side paging through `?page=<number>`.
+- A single post generates an H2/H3 section index.
+- The section index is fixed outside the 760px content column at wide viewport widths.
+- Posts without headings render normally in the full content column.
+- Markdown section IDs are generated from heading text.
+
+## CMS
+
+The Decap CMS scaffold is in `public/admin/`.
+
+- CMS URL: `/admin/`
+- Collections: Writing posts
+- Storage: GitHub repository
+- Editorial workflow: enabled
+- Media target: `src/blog/<slug>/`
+- Public media path: `/blog/<slug>/`
+
+GitHub authentication for Decap requires an OAuth provider or compatible hosted authentication service. GitHub Pages itself cannot provide CMS login.
+
+## Styling system
+
+Styling uses Tailwind utility classes in JSX. There are no per-component CSS files.
+
+Theme CSS variables are declared in `src/index.css` and mapped in `tailwind.config.js`:
+
+- `bg`
+- `bg-alt`
+- `fg`
+- `fg-alt`
+- `fg-muted`
+- `primary`
+- `primary-hover`
+- `border`
+
+The Tailwind design tokens include:
+
+- Shell widths: `max-w-shell`, `w-shell`
+- Reading width: `max-w-post-shell`
+- Post index width: `w-index`
+- Shared text sizes: `text-body`, `text-small`, `text-meta`, `text-h1`, `text-h2`, `text-post`
+- Custom breakpoints: `mobile` and `index`
+- Shared list grid: `grid-cols-list`
+
+Prefer existing semantic design tokens over arbitrary bracket values such as `text-[1.05rem]`, `w-[760px]`, or `grid-cols-[...]`.
+
+Keep sections visually minimal. Avoid unnecessary borders, rules, cards, and repeated separators.
+
+## Page layout
+
+- Header and content share the 760px shell.
+- Header contains the Jishnu Suresh name, About, Projects, Writing, and theme toggle.
+- About page shows the profile image, intro, Experience, and recent Writing.
+- Projects page lists projects without heavy cards or horizontal separators.
+- Project detail pages use the project name and content.
+- Writing page uses compact rows and pagination.
+- Post pages use the 760px content column with H2/H3 index outside on sufficiently wide screens.
+- Footer uses the same 760px shell and no decorative top border.
+
+The portrait source is `src/components/Access/avatar-original-rounded.png`. It is displayed as a 144px circular image, with the original subject aligned evenly inside.
+
+## SEO
+
+Title pattern:
+
+```text
+{Page Title} | Jishnu Suresh
+```
+
+Examples:
+
+- `About | Jishnu Suresh`
+- `Projects | Jishnu Suresh`
+- `Writing | Jishnu Suresh`
+- `<Article Title> | Jishnu Suresh`
+- `<Project Name> | Jishnu Suresh`
+
+Descriptions must be properly cased and sentence-complete. Do not lowercase names or descriptions globally.
+
+Shared metadata helper:
+
+- `src/utils/seo.js`
+- Sets document title
+- Sets canonical URL
+- Sets description
+- Sets Open Graph type, title, description, URL, and image
+- Sets Twitter title, description, and image
+
+JSON-LD helpers:
+
+- `src/utils/schemas.js`
+- `src/hooks/useSchema.js`
+
+Page-specific structured data:
+
+- About: Person
+- Projects list: CollectionPage
+- Project detail: SoftwareApplication
+- Writing list: CollectionPage
+- Individual posts: BlogPosting
+
+Use the common social image `/og-image.png` unless a future post-specific override is deliberately implemented.
+
+Post canonical URLs use:
+
+```text
+https://<site>/blog/<slug>/
+```
+
+The RSS feed is generated at `public/feed.xml`.
+The sitemap is generated at `public/sitemap.xml`.
+The sitemap contains clean routes, not HashRouter URLs.
+
+## Build and environment
+
+Environment file:
+
+```text
+.env
+REACT_APP_SITE_URL=https://lonebots.github.io
+```
+
+Use `env.example` as the template.
+
+`REACT_APP_SITE_URL` is required for the build.
+
+The configure script injects it into:
+
+- `package.json` `homepage`
+- `public/robots.txt`
+- Generated canonical and social URLs
+
+For local development, the usual value is `http://localhost:3000`.
 
 ## Commands
 
-| Command                                | Purpose                                             |
-| -------------------------------------- | --------------------------------------------------- |
-| `npm start`                            | Dev server (port 3000)                              |
-| `npm run dev`                          | `generate-blog` then dev server                     |
-| `npm run build`                        | Configure (env, blog, sitemap) + production build   |
-| `npm run configure`                    | Env injection + blog + sitemap generators           |
-| `npm run generate-blog`                | Regenerate `src/generated/blog.js` + `public/blog/` |
-| `npm run sitemap`                      | Regenerate `public/sitemap.xml`                     |
-| `npm run lint`                         | ESLint (.eslintrc.json committed)                   |
-| `npm run format`                       | Prettier write                                      |
-| `npm run analyze`                      | source-map-explorer on `build/static/js/*.js`       |
-| `npm run predeploy` + `npm run deploy` | Legacy gh-pages deploy (GitHub Actions is primary)  |
-| `scripts/pre-deploy.sh`                | Manual pre-deploy sanity checks                     |
+| Command                 | Purpose                                                            |
+| ----------------------- | ------------------------------------------------------------------ |
+| `npm start`             | Start React development server on port 3000                        |
+| `npm run dev`           | Generate blog output, then start development server                |
+| `npm run build`         | Configure site, generate blog/RSS/SEO, generate sitemap, and build |
+| `npm run configure`     | Run configure plus blog and sitemap generators                     |
+| `npm run generate-blog` | Regenerate blog data, asset copies, SEO HTML, and RSS              |
+| `npm run sitemap`       | Regenerate `public/sitemap.xml`                                    |
+| `npm run lint`          | Run ESLint                                                         |
+| `npm run format`        | Format committed source files with Prettier                        |
+| `npm run analyze`       | Inspect production bundle source maps                              |
+| `npm run deploy`        | Run legacy `gh-pages` deployment                                   |
 
-Lockfile is **npm** (`package-lock.json`). There is no `yarn.lock`; use npm.
+Lockfile: `package-lock.json`. Use npm, not yarn or pnpm.
 
-## Workflows
+## Deployment
 
-### Change site content
+GitHub Actions builds and deploys the site to GitHub Pages.
 
-Edit `src/portfolio.js`. Rebuild or refresh dev server. No CMS or API.
-
-### Add / edit a blog post
-
-1. Create `src/blog/<slug>/post.md` with frontmatter: `title`, `slug`, `date`, `excerpt`, `tags` (strings or array). Optional: `updated`, `cover`, `draft: true` (skipped at build).
-2. Reference local images via relative paths — the generator rewrites them to `/blog/<slug>/...`.
-3. Run `npm run generate-blog` (dev) or `npm run build` (production) to regenerate `src/generated/blog.js`.
-
-### Change layout or styling
-
-Edit the relevant component's JSX (Tailwind utility classes). Theme tokens live in `src/index.css` (`html[data-theme]` CSS variables) and are mapped to Tailwind colors in `tailwind.config.js` (`bg`, `fg`, `primary`, `border`, etc.). Tailwind content globs `./src/**/*.{js,jsx}`, so new JSX files are picked up automatically.
-
-### Deploy
-
-Primary path is CI: push to `main` → `.github/workflows/deploy.yml` builds and deploys via GitHub Pages Actions (requires the `github-pages` environment and `REACT_APP_SITE_URL` repository variable).
-
-Legacy local path (from the branch you intend to ship):
-
-```bash
-npm run deploy   # runs predeploy → build, then gh-pages -d build
-```
-
-### Branching
-
-`main` is the default branch. Feature work happens on topic branches (e.g. `design-rewamp-2.0`). Merge via PR before deploy. `.github/workflows/ci.yml` lints and builds on PRs to `main`.
+- Pull requests to `main` run CI lint/build.
+- Pushes to `main` can deploy through the Pages workflow.
+- `public/404.html` supplies the SPA deep-link fallback.
+- Do not manually deploy or commit unless explicitly requested.
 
 ## Conventions
 
-- **Components:** Functional components, default exports, PropTypes only where used (`ThemeProvider`).
-- **Styling:** Tailwind utility classes in JSX (no per-component CSS files). Theme via `html[data-theme]` CSS variables in `index.css`, mapped to Tailwind color tokens in `tailwind.config.js` (`bg`, `fg`, `primary`, `primary-hover`, `border`, `fg-muted`, etc.). `@tailwindcss/typography` plugin is enabled for markdown (blog post) prose.
-- **Links:** External links use `target='__blank'` (double underscore — existing pattern, deprecated; prefer `_blank` + `rel="noreferrer"` in new code).
-- **Keys:** Stable keys where possible (`project.slug`, `post.slug`, `tag`). No `uniqid()` usage remains.
-- **Icons:** `@material-ui/icons` (v4 API).
-- **Routing:** Pages are lazy-loaded via `React.lazy` + `Suspense`; `ErrorBoundary` wraps all routes.
-- **Document title:** Set in `useEffect` inside route components (`About`, `Projects`, `Work`, `Blog`, `BlogPost`).
+- Use functional React components and default exports.
+- Use stable React keys: project slug, post slug, tag, or experience identity.
+- Use `_blank` with `rel="noreferrer"` for external links.
+- Use `NavLink` for active navigation states.
+- Use `useEffect` for document title and page metadata.
+- Use `useSchema` for JSON-LD lifecycle updates.
+- Use Tailwind design tokens and avoid arbitrary bracket classes.
+- Keep routes and visible labels consistent:
+  - Project UI = Projects
+  - Employment UI = Experience
+  - Article UI = Writing
+- Preserve `/works` redirects for existing external links and bookmarks.
+- Do not commit generated files by hand.
 
-## Constraints and caveats
+## Validation
 
-1. **Env required to build:** `npm run build` fails without `REACT_APP_SITE_URL` (see `env.example`). CI passes it as a repo/org variable named `REACT_APP_SITE_URL`.
-2. **`package.json` `homepage` is rewritten by the build** (`scripts/configure-site.js` sets it to `REACT_APP_SITE_URL`). Don't manually edit it — it reads as `http://localhost:3000` in the repo.
-3. **Generated files:** `src/generated/blog.js`, `public/robots.txt`, `public/sitemap.xml`, `public/blog/` are build outputs. Edit sources (`src/blog/*/post.md`, `public/index.html`, configs) and regenerate.
-4. **Unused code:** `Skills`, `ScrollToTop`, `Github`, `PageLoader`, `WorkPage`, and `Footer/Social` exist but are not mounted anywhere. `react-github-calendar` is only referenced by unused `Github`. `@material-ui/core` is a dependency but has zero source imports.
-5. **Navbar visibility logic:** Works link checks `projects.length`; Blog link checks `contact.blog`. Both arrays/fields are populated today, so nav works, but clearing `projects` hides Works and removing `contact.blog` hides Blog.
-6. **`docs/` is deleted in the working tree** (previously `docs/content-model.md`, `docs/deployment.md`, `docs/styling-and-theming.md`, `docs/development-tooling.md`, `docs/phase-6-deployment.md`). Treat `AGENTS.md` as the single source of truth until docs are restored.
-7. **GH Pages SPA fallback:** Direct navigation to deep routes is mitigated by `public/404.html` (a copy of the SPA shell). Deploy workflow publishes `build/` via the Pages action.
-8. **No tests:** Do not expect a test runner or spec files. Testing libs in devDependencies are unused.
-9. **CI:** `ci.yml` runs lint + build on PRs; `deploy.yml` builds and deploys on push to `main`. Build and deploy are no longer manual-only.
-10. **`about.photo` is unused by components** (About page renders text intro only); `Skills` and `Contact` data exist in `portfolio.js` but have no mounted consumers.
-11. **Working tree is mid-Tailwind migration (branch `patch/cicd`):** the `.css` files, `App.css`, and BEM classes are gone and components use Tailwind utilities, but `npm run build` currently fails on an ESLint error (`react/no-unescaped-entities` in `src/components/About/About.js`). Don't assume `main` builds until the migration merges. This file describes the Tailwind state.
-12. **Unwired, untracked scripts (`scripts/generate-content.js`, `scripts/content-template.html`):** not referenced in `package.json` and target a `src/works/` directory that doesn't exist yet. Ignore them (or finish wiring) — they are not part of the active build (`configure-site.js` + `generate-blog.js` + `generate-sitemap.js` are the live generators).
+After non-trivial code changes:
+
+1. Run `npm run lint`.
+2. Run `npm run build`.
+3. For UI work, verify desktop and mobile widths.
+4. For route or SEO work, verify direct source responses at `/`, `/projects/`, `/projects/:slug/`, `/blog/`, and `/blog/:slug/`.
+5. For blog changes, run `npm run generate-blog` and verify RSS/sitemap output.
 
 ## Agent operating rules
 
-1. **Read this file** at the start of every task.
-2. **Verify against code** when docs and implementation disagree; update `AGENTS.md` after confirming behavior (docs/ is currently deleted).
-3. **Minimal diffs:** Match existing patterns. Do not refactor unrelated code or add abstractions.
-4. **Content changes** → `portfolio.js` or `src/blog/*/post.md`. **UI changes** → components + Tailwind. Avoid cross-cutting edits.
-5. **Test:** Run `npm run build` after non-trivial changes (requires `REACT_APP_SITE_URL` in `.env`). Run lint/format for style checks — configs are committed.
-6. **Update `AGENTS.md`** when you discover new constraints, change routing/deployment/theming, or alter the content model.
-7. **Do not commit** unless explicitly asked. **Do not deploy** unless explicitly asked.
-8. **Do not invent** requirements, env vars, APIs, or CI jobs that are not in the repo. If you add an env var, update `env.example`.
+1. Read this file at the start of every task.
+2. Verify behavior against implementation when documentation differs.
+3. Make focused changes; do not refactor unrelated code.
+4. Match existing Tailwind and component patterns.
+5. Update this file whenever routing, content models, deployment, theming, SEO, or build workflows change.
+6. Do not commit or deploy unless explicitly asked.
+7. Do not invent environment variables or services.
+8. Keep the repository source of truth accurate.

@@ -1,8 +1,8 @@
-import aboutpic from './components/Access/logo.png';
+import aboutpic from './components/Access/avatar.png';
 
 const header = {
   homepage: '/',
-  title: 'jishnu suresh',
+  title: 'Jishnu Suresh',
 };
 
 const about = {
@@ -11,7 +11,7 @@ const about = {
   fname: 'Jishnu',
   lname: 'Suresh',
 
-  role: 'Software engineer interested in robots, systems, and things that move.',
+  role: 'Software Engineer interested in robotics, systems, and things that move.',
 
   nickname: 'lonebots',
 
@@ -99,4 +99,17 @@ const contact = {
   know_more: 'https://github.com/lonebots?tab=repositories',
 };
 
-export { header, about, projects, skills, contact };
+const experiences = [
+  {
+    company: 'Buy Me a Coffee',
+    url: 'https://buymeacoffee.com',
+    role: 'Software Engineer',
+    year_from: 2023,
+    month_from: 'July',
+    year_to: 'Present',
+    month_to: '',
+    description: 'Working on creator tooling.',
+  },
+];
+
+export { header, about, projects, skills, contact, experiences };

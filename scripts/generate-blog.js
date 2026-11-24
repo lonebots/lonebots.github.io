@@ -2,11 +2,24 @@ const fs = require('fs');
 const path = require('path');
 const matter = require('gray-matter');
 const prettier = require('prettier');
+require('dotenv').config();
 
 const BLOG_DIR = path.join(__dirname, '..', 'src', 'blog');
 const PUBLIC_BLOG_DIR = path.join(__dirname, '..', 'public', 'blog');
 const GENERATED_DIR = path.join(__dirname, '..', 'src', 'generated');
 const GENERATED_FILE = path.join(GENERATED_DIR, 'blog.js');
+const SITE_URL = process.env.REACT_APP_SITE_URL?.replace(/\/$/, '') || 'https://lonebots.github.io';
+const OG_IMAGE = `${SITE_URL}/og-image.png`;
+
+const escapeHtml = (value) =>
+  String(value)
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#39;');
+
+const escapeXml = escapeHtml;
 
 const isAsset = (filename) => /\.(png|jpe?g|gif|webp|svg|avif)$/i.test(filename);
 
@@ -27,6 +40,7 @@ const formatDate = (value) => {
 };
 
 const posts = [];
+const PUBLIC_DIR = path.join(__dirname, '..', 'public');
 
 fs.rmSync(PUBLIC_BLOG_DIR, { recursive: true, force: true });
 fs.mkdirSync(PUBLIC_BLOG_DIR, { recursive: true });
@@ -106,6 +120,136 @@ for (const directory of blogDirectories) {
 }
 
 posts.sort((a, b) => new Date(b.date) - new Date(a.date));
+
+for (const post of posts) {
+  const seoDirectory = path.join(PUBLIC_DIR, 'blog', post.slug);
+  fs.mkdirSync(seoDirectory, { recursive: true });
+
+  const canonicalUrl = `${SITE_URL}/blog/${post.slug}/`;
+  const ogImage = `${SITE_URL}/og-image.png`;
+  const schema = {
+    '@context': 'https://schema.org',
+    '@type': 'BlogPosting',
+    headline: post.title,
+    description: post.excerpt,
+    datePublished: post.date,
+    dateModified: post.updated || post.date,
+    url: canonicalUrl,
+    mainEntityOfPage: canonicalUrl,
+    image: [ogImage],
+    author: {
+      '@type': 'Person',
+      name: 'Jishnu Suresh',
+      url: `${SITE_URL}/`,
+    },
+    publisher: {
+      '@type': 'Person',
+      name: 'Jishnu Suresh',
+      url: `${SITE_URL}/`,
+    },
+  };
+
+  const seoHtml = `<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>${escapeHtml(post.title)} | Jishnu Suresh</title>
+    <meta name="description" content="${escapeHtml(post.excerpt)}" />
+    <meta name="robots" content="index, follow" />
+    <link rel="canonical" href="${canonicalUrl}" />
+    <link rel="alternate" type="application/rss+xml" title="Jishnu Suresh - Writing" href="${SITE_URL}/feed.xml" />
+    <meta property="og:type" content="article" />
+    <meta property="og:url" content="${canonicalUrl}" />
+    <meta property="og:title" content="${escapeHtml(post.title)} | Jishnu Suresh" />
+    <meta property="og:description" content="${escapeHtml(post.excerpt)}" />
+    <meta property="og:image" content="${ogImage}" />
+    <meta property="og:site_name" content="Jishnu Suresh" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="${escapeHtml(post.title)} | Jishnu Suresh" />
+    <meta name="twitter:description" content="${escapeHtml(post.excerpt)}" />
+    <meta name="twitter:image" content="${ogImage}" />
+    <script type="application/ld+json">${JSON.stringify(schema)}</script>
+  </head>
+  <body>
+    <noscript>
+      <h1>${escapeHtml(post.title)}</h1>
+      <p>${escapeHtml(post.excerpt)}</p>
+    </noscript>
+    <script>
+      sessionStorage.setItem('redirect', ${JSON.stringify(`/blog/${post.slug}/`)});
+      window.location.replace('/');
+    </script>
+  </body>
+</html>
+`;
+
+  fs.writeFileSync(path.join(seoDirectory, 'index.html'), seoHtml);
+}
+
+const feedItems = posts
+  .map(
+    (post) => `    <item>
+      <title>${escapeXml(post.title)}</title>
+      <link>${SITE_URL}/blog/${post.slug}/</link>
+      <description>${escapeXml(post.excerpt)}</description>
+      <pubDate>${new Date(post.date).toUTCString()}</pubDate>
+      <guid isPermaLink="true">${SITE_URL}/blog/${post.slug}/</guid>
+      ${post.tags.map((tag) => `<category>${escapeXml(tag)}</category>`).join('\n      ')}
+    </item>`
+  )
+  .join('\n');
+
+const feed = `<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>Writing | Jishnu Suresh</title>
+    <link>${SITE_URL}/blog/</link>
+    <description>Writing on software engineering, robotics, and systems.</description>
+    <language>en-us</language>
+    <atom:link href="${SITE_URL}/feed.xml" rel="self" type="application/rss+xml" />
+${feedItems}
+  </channel>
+</rss>
+`;
+
+fs.writeFileSync(path.join(PUBLIC_DIR, 'feed.xml'), feed);
+
+const writingSeoDirectory = path.join(PUBLIC_DIR, 'blog');
+fs.mkdirSync(writingSeoDirectory, { recursive: true });
+const writingCanonical = `${SITE_URL}/blog/`;
+const writingSeoHtml = `<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Writing | Jishnu Suresh</title>
+    <meta name="description" content="Writing on software engineering, robotics, and systems." />
+    <meta name="robots" content="index, follow" />
+    <link rel="canonical" href="${writingCanonical}" />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="${writingCanonical}" />
+    <meta property="og:title" content="Writing | Jishnu Suresh" />
+    <meta property="og:description" content="Writing on software engineering, robotics, and systems." />
+    <meta property="og:image" content="${OG_IMAGE}" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Writing | Jishnu Suresh" />
+    <meta name="twitter:description" content="Writing on software engineering, robotics, and systems." />
+    <meta name="twitter:image" content="${OG_IMAGE}" />
+  </head>
+  <body>
+    <noscript>
+      <h1>Writing | Jishnu Suresh</h1>
+      <p>Writing on software engineering, robotics, and systems.</p>
+    </noscript>
+    <script>
+      sessionStorage.setItem('redirect', '/blog/');
+      window.location.replace('/');
+    </script>
+  </body>
+</html>
+`;
+fs.writeFileSync(path.join(writingSeoDirectory, 'index.html'), writingSeoHtml);
 
 const generatedSource = `/* eslint-disable */
 

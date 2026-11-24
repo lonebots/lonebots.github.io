@@ -10,8 +10,9 @@ export const schemas = {
     '@context': 'https://schema.org',
     '@type': 'Person',
     name: 'Jishnu Suresh',
-    url: 'https://jishnusuresh.me',
-    description: 'Developer, Robotics Enthusiast, Traveler',
+    url: 'https://lonebots.github.io',
+    description:
+      'Jishnu Suresh is a Software Engineer interested in robotics, systems, and things that move.',
     sameAs: [
       'https://github.com/lonebots',
       'https://linkedin.com/in/lonebots',
@@ -54,12 +55,12 @@ export const schemas = {
     author: {
       '@type': 'Person',
       name: 'Jishnu Suresh',
-      url: 'https://jishnusuresh.me',
+      url: 'https://lonebots.github.io',
     },
     publisher: {
-      '@type': 'Organization',
+      '@type': 'Person',
       name: 'Jishnu Suresh',
-      url: 'https://jishnusuresh.me',
+      url: 'https://lonebots.github.io',
     },
   }),
 
@@ -70,7 +71,7 @@ export const schemas = {
     '@context': 'https://schema.org',
     '@type': 'Organization',
     name: 'Jishnu Suresh',
-    url: 'https://jishnusuresh.me',
+    url: 'https://lonebots.github.io',
     sameAs: [
       'https://github.com/lonebots',
       'https://linkedin.com/in/lonebots',
