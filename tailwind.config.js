@@ -40,7 +40,7 @@ export const theme = {
       meta: ['1rem', '1.5'],
       nav: ['1.125rem', '1.5'],
       reading: ['1.25rem', '1.75'],
-      brand: ['1.875rem', '1.25'],
+      brand: ['1.6rem', '1.25'],
       body: ['1.125rem', '1.7'],
       lead: ['1.25rem', '1.7'],
       section: ['1.625rem', '1.25'],
