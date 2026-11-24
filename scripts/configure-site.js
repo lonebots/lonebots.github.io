@@ -52,7 +52,10 @@ console.log('Generated public/robots.txt');
 
 const fallbackPath = path.join(ROOT_DIR, 'public', '404.html');
 if (fs.existsSync(fallbackPath)) {
-  const fallback = fs.readFileSync(fallbackPath, 'utf8').replace(/%REACT_APP_SITE_URL%/g, siteUrl);
+  const fallback = fs
+    .readFileSync(fallbackPath, 'utf8')
+    .replace(/%REACT_APP_SITE_URL%/g, siteUrl)
+    .replace(/%PUBLIC_URL%/g, siteUrl);
   fs.writeFileSync(fallbackPath, fallback);
 }
 
