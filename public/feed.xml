@@ -1,51 +1,53 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
-    <channel>
-        <title>Jishnu Suresh</title>
-        <link>https://jishnusuresh.me</link>
-        <description>Developer, Robotics Enthusiast, Traveler</description>
-        <language>en-us</language>
-        <atom:link href="https://jishnusuresh.me/feed.xml" rel="self" type="application/rss+xml" />
-
-        <item>
-            <title>Noteit - Note-taking Application</title>
-            <link>https://noteit-taupe.vercel.app/</link>
-            <description>A simple note-taking application that allows users to create, read, update,
-                and delete notes, providing a convenient way to organize and manage their thoughts,
-                tasks, and important information along with a clean and intuitive user interface.</description>
-            <pubDate>Thu, 01 Jan 2024 00:00:00 +0000</pubDate>
-            <guid>noteit-taupe.vercel.app</guid>
-        </item>
-
-        <item>
-            <title>Blood Bank App - Efficient Blood Bank Management</title>
-            <link>https://lonebots.github.io/blood-bank-app/</link>
-            <description>A simple web application that can be used for the efficient management of a
-                blood bank. The project was developed as a part of the Application Software
-                Development Lab during B.Tech degree. The project incorporates a minimalistic UI
-                which is very user friendly.</description>
-            <pubDate>Thu, 01 Jan 2023 00:00:00 +0000</pubDate>
-            <guid>lonebots.github.io/blood-bank-app</guid>
-        </item>
-
-        <item>
-            <title>IoT - Water Meter Reader</title>
-            <link>https://watermeterapp.netlify.app/</link>
-            <description>An IoT based automatic water consumption monitoring system for analog water
-                meters. This was done for B.Tech final year project with team. The device is really
-                useful in taking water meter readings to monitor consumption and save water.</description>
-            <pubDate>Thu, 01 Jan 2022 00:00:00 +0000</pubDate>
-            <guid>watermeterapp.netlify.app</guid>
-        </item>
-
-        <item>
-            <title>Social Media Server - REST API Implementation</title>
-            <link>https://github.com/lonebots/socialmedia-api-server</link>
-            <description>A REST based API server implementation done as a part of self-learning. The
-                project helped explore the MERN stack as a prominent Backend development technology.
-                Built with TypeScript, Node, Zod, Express, and MongoDB.</description>
-            <pubDate>Thu, 01 Jan 2022 00:00:00 +0000</pubDate>
-            <guid>lonebots.github.io/socialmedia-api-server</guid>
-        </item>
-    </channel>
+  <channel>
+    <title>Writing | Jishnu Suresh</title>
+    <link>http://localhost:3000/blog/</link>
+    <description>Writing on software engineering, robotics, and systems.</description>
+    <language>en-us</language>
+    <atom:link href="http://localhost:3000/feed.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>Learn to Consume</title>
+      <link>http://localhost:3000/blog/learn-to-consume/</link>
+      <description>A random thought that struck my mind about humans consuming random knowledge without actually comprehending it.</description>
+      <pubDate>Thu, 01 Oct 2026 00:00:00 GMT</pubDate>
+      <guid isPermaLink="true">http://localhost:3000/blog/learn-to-consume/</guid>
+      <category>thought</category>
+      <category>human</category>
+    </item>
+    <item>
+      <title>Building a Ping-Pong Game with ROS 2 and Turtlesim</title>
+      <link>http://localhost:3000/blog/building-ping-pong-game-with-ros2-turtlesim/</link>
+      <description>A hands-on ROS 2 project using Turtlesim to build a simple ping-pong game with a ball and two controllable player turtles.</description>
+      <pubDate>Fri, 21 Jul 2023 00:00:00 GMT</pubDate>
+      <guid isPermaLink="true">http://localhost:3000/blog/building-ping-pong-game-with-ros2-turtlesim/</guid>
+      <category>ros</category>
+      <category>ros2</category>
+      <category>turtlesim</category>
+      <category>python</category>
+      <category>robotics</category>
+    </item>
+    <item>
+      <title>Setting Up micro-ROS on ESP32</title>
+      <link>http://localhost:3000/blog/setting-up-micro-ros-on-esp32/</link>
+      <description>A practical guide to setting up micro-ROS on an ESP32, connecting it to ROS 2, and testing communication through a micro-ROS agent.</description>
+      <pubDate>Mon, 22 May 2023 00:00:00 GMT</pubDate>
+      <guid isPermaLink="true">http://localhost:3000/blog/setting-up-micro-ros-on-esp32/</guid>
+      <category>ros</category>
+      <category>ros2</category>
+      <category>micro-ros</category>
+      <category>esp32</category>
+      <category>robotics</category>
+    </item>
+    <item>
+      <title>Getting Started with Machine Learning</title>
+      <link>http://localhost:3000/blog/getting-started-with-machine-learning/</link>
+      <description>A beginner&#39;s introduction to machine learning, supervised learning, datasets, training, and how machines learn to make predictions.</description>
+      <pubDate>Mon, 02 Jan 2023 00:00:00 GMT</pubDate>
+      <guid isPermaLink="true">http://localhost:3000/blog/getting-started-with-machine-learning/</guid>
+      <category>machine-learning</category>
+      <category>ai</category>
+      <category>supervised-learning</category>
+    </item>
+  </channel>
 </rss>

@@ -1,6 +1,7 @@
 const fs = require('fs');
 const path = require('path');
 require('dotenv').config();
+const matter = require('gray-matter');
 
 const SITE_URL = process.env.REACT_APP_SITE_URL?.replace(/\/$/, '') ?? 'https://lonebots.github.io';
 
@@ -25,15 +26,14 @@ function getBlogPosts() {
   return files
     .map((file) => {
       const content = fs.readFileSync(path.join(BLOG_DIR, file), 'utf8');
+      const { data } = matter(content);
 
-      const slugMatch = content.match(/^slug:\s*(.+)$/m);
-
-      if (!slugMatch) {
-        console.warn(`Skipping ${file}: no slug found`);
+      if (!data.slug || data.draft === true) {
+        console.warn(`Skipping ${file}: no slug or draft`);
         return null;
       }
 
-      return slugMatch[1].trim().replace(/^['"]|['"]$/g, '');
+      return data.slug;
     })
     .filter(Boolean);
 }
@@ -51,8 +51,8 @@ function getProjects() {
 }
 
 function createUrl(pathname) {
-  const hashRoutedPath = pathname === '/' ? '' : `/#${pathname}`; // handle # routing
-  return `  <url>\n    <loc>${SITE_URL}${hashRoutedPath}</loc>\n  </url>`;
+  const route = pathname === '/' ? '' : pathname;
+  return `  <url>\n    <loc>${SITE_URL}${route}</loc>\n  </url>`;
 }
 
 function generateSitemap() {
@@ -61,10 +61,10 @@ function generateSitemap() {
 
   const urls = [
     '/',
-    '/works',
+    '/projects',
     '/blog',
-    ...projects.map((slug) => `/works/${slug}`),
-    ...blogPosts.map((slug) => `/blog/${slug}`),
+    ...projects.map((slug) => `/projects/${slug}/`),
+    ...blogPosts.map((slug) => `/blog/${slug}/`),
   ];
 
   const uniqueUrls = [...new Set(urls)];

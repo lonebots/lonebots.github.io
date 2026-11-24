@@ -2,25 +2,41 @@ import { useEffect } from 'react';
 import { projects } from '../../portfolio';
 
 import ProjectContainer from '../ProjectContainer/ProjectContainer';
+import { useSchema } from '../../hooks/useSchema';
+import setPageSeo from '../../utils/seo';
 
 function Projects() {
   useEffect(() => {
-    document.title = 'Works — Jishnu Suresh';
+    const siteUrl = (process.env.REACT_APP_SITE_URL || window.location.origin).replace(/\/$/, '');
+    setPageSeo({
+      title: 'Projects | Jishnu Suresh',
+      description: 'A collection of software, robotics, and experimental projects.',
+      canonical: `${siteUrl}/projects/`,
+      ogImage: `${siteUrl}/og-image.png`,
+    });
   }, []);
+
+  useSchema(
+    {
+      '@context': 'https://schema.org',
+      '@type': 'CollectionPage',
+      name: 'Projects | Jishnu Suresh',
+      description: 'A collection of software, robotics, and experimental projects.',
+    },
+    'projects-list-schema'
+  );
 
   return (
     <section className="w-full">
-      <header className="mb-10 max-[600px]:mb-8">
-        <h1 className="mb-3 text-[calc(1.65rem+0.2vw)] leading-tight font-medium text-fg-alt max-[600px]:text-[1.65rem]">
-          Works
-        </h1>
+      <header className="mb-10 mobile:mb-8">
+        <h1 className="mb-3 text-h1 leading-tight font-medium text-fg-alt">Projects</h1>
 
-        <p className="max-w-[62ch] text-[calc(1.05rem+0.15vw)] leading-relaxed text-fg max-[600px]:text-[1.05rem]">
-          a collection of experiments, projects, and rabbit holes i’ve explored along the way.
+        <p className="max-w-shell text-body leading-relaxed text-fg">
+          A collection of experiments, projects, and rabbit holes I’ve explored along the way.
         </p>
       </header>
 
-      <div className="flex flex-col gap-8 max-[600px]:gap-6">
+      <div className="flex flex-col gap-8 mobile:gap-6">
         {projects.map((project) => (
           <ProjectContainer key={project.slug} project={project} />
         ))}

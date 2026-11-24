@@ -1,110 +1,135 @@
 import { useEffect } from 'react';
 import { Link } from 'react-router-dom';
-import { projects } from '../../portfolio';
-import { calculateReadTime, getPosts } from '../../utils/blog';
+import { about, experiences } from '../../portfolio';
+import { getPosts } from '../../utils/blog';
+import { useSchema } from '../../hooks/useSchema';
+import { schemas } from '../../utils/schemas';
+import setPageSeo from '../../utils/seo';
 
 function About() {
   useEffect(() => {
-    document.title = 'Jishnu Suresh';
+    const siteUrl = (process.env.REACT_APP_SITE_URL || window.location.origin).replace(/\/$/, '');
+    setPageSeo({
+      title: 'About | Jishnu Suresh',
+      description:
+        'Jishnu Suresh is a Software Engineer interested in robotics, systems, and things that move.',
+      canonical: siteUrl,
+      ogImage: `${siteUrl}/og-image.png`,
+    });
   }, []);
 
-  const recentProjects = projects.slice(0, 3);
+  useSchema(schemas.person, 'person-schema');
+
+  const recentExperience = experiences.slice(0, 3);
   const recentPosts = getPosts().slice(0, 3);
 
   return (
     <article className="w-full">
-      <section className="mb-16 max-[600px]:mb-12">
-        <p className="mb-4 max-w-[62ch] text-[calc(1.2rem+0.2vw)] leading-relaxed text-fg-alt max-[600px]:text-[1.2rem]">
-          Software engineer interested in robots, systems, and things that move.
+      <section className="mb-16 mobile:mb-12">
+        <img
+          src={about.photo}
+          alt="Jishnu Suresh"
+          className="mb-8 block h-36 w-36 -ml-4 rounded-full object-cover"
+        />
+
+        <p className="mb-5 max-w-shell text-body leading-relaxed text-fg">{about.role}</p>
+
+        <p className="mb-5 max-w-shell text-body leading-relaxed text-fg">{about.description}</p>
+
+        <p className="mb-5 max-w-shell text-body leading-relaxed text-fg">
+          Away from computers, I enjoy riding, working out, and following motorsports. I read a lot,
+          and I am curious about almost everything.
         </p>
 
-        <p className="max-w-[62ch] text-[calc(1.05rem+0.18vw)] leading-relaxed text-fg max-[600px]:text-[1.05rem]">
-          I spent the last three years building software at{' '}
+        {/* <div className="flex flex-wrap gap-x-4 text-meta">
           <a
-            className="text-primary underline decoration-[1px] underline-offset-[3px] transition-colors duration-150 hover:text-primary-hover"
-            href="https://www.buymeacoffee.com/"
+            className="text-primary underline underline-offset-2"
+            href={about.social.github}
             target="_blank"
             rel="noreferrer"
           >
-            Buy Me a Coffee
+            GitHub
           </a>
-          . Now I&apos;m exploring robotics and the boundary between software and the physical
-          world.
-        </p>
+          <a
+            className="text-primary underline underline-offset-2"
+            href={about.social.linkedin}
+            target="_blank"
+            rel="noreferrer"
+          >
+            LinkedIn
+          </a>
+          <a className="text-primary underline underline-offset-2" href={`mailto:${contact.email}`}>
+            Email
+          </a>
+        </div> */}
       </section>
 
-      {recentPosts.length > 0 && (
-        <section className="mb-12 max-[600px]:mb-10">
-          <h2 className="mb-3 text-[calc(1.2rem+0.2vw)] font-semibold leading-tight max-[600px]:text-[1.2rem]">
-            Writings
-          </h2>
+      {recentExperience.length > 0 && (
+        <section className="mb-12 mobile:mb-10">
+          <h2 className="mb-4 text-h2 font-medium leading-tight">Experience</h2>
 
-          <div className="mb-3 flex flex-col">
+          <div className="flex flex-col">
+            {recentExperience.map((experience) => (
+              <a
+                href={experience.url}
+                target="_blank"
+                rel="noreferrer"
+                className="grid grid-cols-list items-baseline gap-4 py-3 hover:text-primary"
+                key={`${experience.company}-${experience.year_from}-${experience.year_to}`}
+              >
+                <span className="flex items-baseline gap-3">
+                  <span>
+                    <span className="block text-body font-medium text-fg-alt">
+                      {experience.company}
+                    </span>
+                    {experience.role && (
+                      <span className="block text-small text-fg-muted">{experience.role}</span>
+                    )}
+                  </span>
+                </span>
+                <span className="text-right text-small text-fg-muted">
+                  {experience.year_from} – {experience.year_to}
+                </span>
+              </a>
+            ))}
+          </div>
+        </section>
+      )}
+
+      {recentPosts.length > 0 && (
+        <section className="mb-12 mobile:mb-10">
+          <div className="mb-4 flex items-baseline justify-between">
+            <h2 className="text-h2 font-medium leading-tight">Recent Writings</h2>
+            <Link to="/blog" className="text-meta text-primary underline underline-offset-2">
+              View all
+            </Link>
+          </div>
+
+          <div className="flex flex-col">
             {recentPosts.map((post) => (
               <Link
                 to={`/blog/${post.slug}`}
-                className="grid grid-cols-[minmax(0,1fr)_auto] items-baseline gap-4 py-[0.3rem] text-[calc(1.05rem+0.15vw)] leading-snug text-fg-alt hover:text-primary-hover max-[600px]:grid-cols-1 max-[600px]:gap-[0.1rem] max-[600px]:text-[1.05rem]"
+                className="grid grid-cols-list items-baseline gap-4 py-3 mobile:grid-cols-1 mobile:gap-0"
                 key={post.slug}
               >
-                <span className="overflow-hidden text-ellipsis whitespace-nowrap font-medium text-fg-alt underline decoration-[1px] underline-offset-[3px]">
-                  {post.title}
+                <span>
+                  <span className="mb-1 block text-small text-fg-muted">
+                    {post.tags?.[0] || 'Writing'}
+                  </span>
+                  <span className="text-body font-medium text-fg-alt underline underline-offset-2">
+                    {post.title}
+                  </span>
                 </span>
-
-                <span className="flex gap-2 whitespace-nowrap text-[calc(0.9rem+0.12vw)] leading-snug text-fg-muted max-[600px]:text-[0.9rem]">
+                <span className="text-meta text-fg-muted mobile:text-small">
                   {new Date(post.date).toLocaleDateString('en-US', {
                     month: 'short',
                     day: '2-digit',
                     year: 'numeric',
                   })}
-                  <span>·</span>
-                  {calculateReadTime(post.content)} min read
                 </span>
               </Link>
             ))}
           </div>
-
-          <p style={{ marginTop: '1rem' }}>
-            <Link
-              to="/blog"
-              className="text-primary underline decoration-[1px] underline-offset-[3px] transition-colors duration-150 hover:text-primary-hover"
-            >
-              View all
-            </Link>
-          </p>
-        </section>
-      )}
-
-      {recentProjects.length > 0 && (
-        <section className="mb-12 max-[600px]:mb-10">
-          <h2 className="mb-3 text-[calc(1.2rem+0.2vw)] font-semibold leading-tight max-[600px]:text-[1.2rem]">
-            Works
-          </h2>
-
-          <div className="flex flex-col gap-2">
-            {recentProjects.map((project) => (
-              <div
-                className="text-[calc(1.05rem+0.15vw)] leading-relaxed max-[600px]:text-[1.05rem]"
-                key={project.name}
-              >
-                <Link
-                  to={`/works/${project.slug || project.name.toLowerCase().replace(/\s+/g, '-')}`}
-                  className="text-fg-alt underline decoration-[1px] underline-offset-[3px] hover:text-primary-hover"
-                >
-                  {project.name}
-                </Link>
-                <span className="text-fg"> — {project.descriptionSmall}</span>
-              </div>
-            ))}
-          </div>
-
-          <p style={{ marginTop: '1rem' }}>
-            <Link
-              to="/works"
-              className="text-primary underline decoration-[1px] underline-offset-[3px] transition-colors duration-150 hover:text-primary-hover"
-            >
-              View all
-            </Link>
-          </p>
         </section>
       )}
     </article>

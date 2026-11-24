@@ -2,43 +2,47 @@ import { Link } from 'react-router-dom';
 
 function ProjectContainer({ project }) {
   return (
-    <article className="max-w-[600px]">
-      <h2 className="mb-[0.35rem] text-[calc(1.14rem+0.2vw)] leading-snug font-medium">
-        <Link to={`/works/${project.slug}`} className="text-primary hover:underline">
-          {project.name}
-        </Link>
-      </h2>
-
-      <p className="mb-2 text-[calc(1.08rem+0.18vw)] leading-relaxed">{project.description}</p>
-
-      <div className="text-[calc(0.86rem+0.14vw)] leading-relaxed text-fg-muted">
-        {project.stack.join(' · ')}
+    <article className="grid grid-cols-list gap-4 pb-6 mobile:grid-cols-1">
+      <div>
+        <h2 className="mb-1 text-body leading-snug font-medium">
+          <Link
+            to={`/projects/${project.slug}`}
+            className="text-fg-alt underline underline-offset-4 hover:text-primary-hover"
+          >
+            {project.name}
+          </Link>
+        </h2>
+        <p className="text-body leading-relaxed text-fg">{project.description}</p>
+        <div className="mt-2 text-small leading-relaxed text-fg-muted">
+          {project.stack.join(' · ')}
+        </div>
       </div>
 
-      <div className="mt-2 flex gap-4 text-[calc(0.92rem+0.14vw)] leading-snug">
-        <Link to={`/works/${project.slug}`} className="text-primary hover:underline">
-          details →
+      <div className="flex gap-3 text-small leading-snug mobile:mt-1">
+        <Link
+          to={`/projects/${project.slug}`}
+          className="text-primary underline underline-offset-2"
+        >
+          Details
         </Link>
-
         {project.sourceCode && (
           <a
             href={project.sourceCode}
             target="_blank"
             rel="noreferrer"
-            className="text-primary hover:underline"
+            className="text-primary underline underline-offset-2"
           >
-            source ↗
+            Source ↗
           </a>
         )}
-
         {project.livePreview && (
           <a
             href={project.livePreview}
             target="_blank"
             rel="noreferrer"
-            className="text-primary hover:underline"
+            className="text-primary underline underline-offset-2"
           >
-            live ↗
+            Live ↗
           </a>
         )}
       </div>

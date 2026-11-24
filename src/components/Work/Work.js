@@ -2,53 +2,81 @@ import { useEffect } from 'react';
 import { Link, useParams } from 'react-router-dom';
 
 import { projects } from '../../portfolio';
+import { useSchema } from '../../hooks/useSchema';
+import { schemas } from '../../utils/schemas';
+import setPageSeo from '../../utils/seo';
 
-function Work() {
+function Project() {
   const { slug } = useParams();
 
   const project = projects.find((item) => item.slug === slug);
 
   useEffect(() => {
-    document.title = project ? `${project.name} — Jishnu Suresh` : 'Work — Jishnu Suresh';
+    if (project) {
+      const siteUrl = (process.env.REACT_APP_SITE_URL || window.location.origin).replace(/\/$/, '');
+      setPageSeo({
+        title: `${project.name} | Jishnu Suresh`,
+        description: project.description,
+        canonical: `${siteUrl}/projects/${project.slug}/`,
+        ogImage: `${siteUrl}/og-image.png`,
+      });
+    } else {
+      setPageSeo({
+        title: 'Project | Jishnu Suresh',
+        description: 'A project by Jishnu Suresh.',
+        canonical: `${process.env.REACT_APP_SITE_URL || window.location.origin}/projects/`,
+        ogImage: `${process.env.REACT_APP_SITE_URL || window.location.origin}/og-image.png`,
+      });
+    }
   }, [project]);
+
+  useSchema(
+    project
+      ? {
+          ...schemas.project(project),
+          url: `${process.env.REACT_APP_SITE_URL || window.location.origin}/projects/${
+            project.slug
+          }/`,
+        }
+      : null,
+    'project-schema'
+  );
 
   if (!project) {
     return (
-      <section className="max-w-[600px]">
-        <h1>Work not found</h1>
-        <Link to="/works">← Back to works</Link>
+      <section className="max-w-shell">
+        <h1>Project not found</h1>
+        <Link to="/projects">← Back to projects</Link>
       </section>
     );
   }
 
   return (
-    <article className="max-w-[600px]">
-      <Link className="mb-4 inline-block text-fg-muted hover:text-primary" to="/works">
-        ← works
+    <article className="max-w-shell">
+      <Link className="mb-8 inline-block text-meta text-fg-muted hover:text-fg-alt" to="/projects">
+        ← Projects
       </Link>
 
-      <header className="mb-16">
-        <h1 className="mb-4">{project.name}</h1>
-
-        <p className="mb-3 max-w-[650px]">{project.description}</p>
-
-        <div className="text-[calc(0.86rem+0.18vw)] text-fg-muted">{project.stack.join(' · ')}</div>
+      <header className="mb-12">
+        <h1 className="mb-4 text-h1 leading-tight">{project.name}</h1>
+        <p className="mb-3 text-body leading-relaxed">{project.description}</p>
+        <div className="text-small text-fg-muted">{project.stack.join(' · ')}</div>
       </header>
 
-      <section className="mb-12 max-w-[650px]">
-        <h2 className="mb-4 text-[calc(1.2rem+0.25vw)] font-semibold">About</h2>
+      <section className="mb-12 max-w-post-shell">
+        <h2 className="mb-4 text-h2 font-semibold">About</h2>
 
         <p>{project.description}</p>
       </section>
 
-      <section className="mb-12 max-w-[650px]">
-        <h2 className="mb-4 text-[calc(1.2rem+0.25vw)] font-semibold">Built with</h2>
+      <section className="mb-12 max-w-post-shell">
+        <h2 className="mb-4 text-h2 font-semibold">Built with</h2>
 
         <p>{project.stack.join(' · ')}</p>
       </section>
 
-      <section className="max-w-[650px]">
-        <h2 className="mb-4 text-[calc(1.2rem+0.25vw)] font-semibold">Links</h2>
+      <section className="max-w-post-shell">
+        <h2 className="mb-4 text-h2 font-semibold">Links</h2>
 
         <div className="flex gap-4">
           {project.sourceCode && (
@@ -78,4 +106,4 @@ function Work() {
   );
 }
 
-export default Work;
+export default Project;

@@ -1,5 +1,5 @@
 import { useContext } from 'react';
-import { Link } from 'react-router-dom';
+import { NavLink } from 'react-router-dom';
 
 import Brightness2Icon from '@material-ui/icons/Brightness2';
 import WbSunnyRoundedIcon from '@material-ui/icons/WbSunnyRounded';
@@ -8,30 +8,33 @@ import { ThemeContext } from '../../contexts/theme';
 import { projects, contact } from '../../portfolio';
 
 function Navbar() {
+  const linkClass = ({ isActive }) =>
+    `text-meta no-underline transition-colors ${
+      isActive ? 'text-fg-alt underline underline-offset-4' : 'text-fg-muted hover:text-fg-alt'
+    }`;
   const [{ themeName, toggleTheme }] = useContext(ThemeContext);
 
   return (
-    <nav className="flex items-center gap-5 max-[600px]:gap-4" aria-label="Main navigation">
-      <ul className="m-0 flex list-none items-center gap-6 p-0 max-[600px]:gap-4">
+    <nav className="flex items-center" aria-label="Main navigation">
+      <ul className="m-0 flex list-none items-center gap-6 p-0 mobile:gap-4">
+        <li className="flex">
+          <NavLink end to="/" className={linkClass}>
+            About
+          </NavLink>
+        </li>
         {projects.length > 0 && (
           <li className="flex">
-            <Link
-              to="/works"
-              className="text-fg-muted no-underline transition-colors duration-150 hover:text-fg focus-visible:text-fg max-[600px]:text-[calc(1.08rem+0.2vw)] text-[calc(1.14rem+0.24vw)]"
-            >
-              works
-            </Link>
+            <NavLink to="/projects" className={linkClass}>
+              Projects
+            </NavLink>
           </li>
         )}
 
         {contact.blog && (
           <li className="flex">
-            <Link
-              to="/blog"
-              className="text-fg-muted no-underline transition-colors duration-150 hover:text-fg focus-visible:text-fg max-[600px]:text-[calc(1.08rem+0.2vw)] text-[calc(1.14rem+0.24vw)]"
-            >
-              writings
-            </Link>
+            <NavLink to="/blog" className={linkClass}>
+              Writing
+            </NavLink>
           </li>
         )}
 
@@ -39,7 +42,7 @@ function Navbar() {
           <button
             type="button"
             onClick={toggleTheme}
-            className="flex h-7 w-7 items-center justify-center p-0 text-fg-muted transition-[color,transform] duration-150 hover:text-fg active:rotate-15 [&_svg]:h-[22px] [&_svg]:w-[22px]"
+            className="flex h-7 w-7 items-center justify-center p-0 text-fg-muted transition-colors duration-150 hover:text-fg [&_svg]:h-5 [&_svg]:w-5"
             aria-label={themeName === 'dark' ? 'Switch to light theme' : 'Switch to dark theme'}
             title={themeName === 'dark' ? 'Switch to light theme' : 'Switch to dark theme'}
           >
