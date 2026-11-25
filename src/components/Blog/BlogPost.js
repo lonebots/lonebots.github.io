@@ -1,4 +1,4 @@
-import { useEffect } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import ReactMarkdown from 'react-markdown';
 import remarkGfm from 'remark-gfm';
@@ -65,7 +65,9 @@ const setMetaTag = (selector, attribute, value) => {
 function BlogPost() {
   const { slug } = useParams();
   const post = getPostBySlug(slug);
-  const headings = post ? getHeadings(post.content) : [];
+  const headings = useMemo(() => (post ? getHeadings(post.content) : []), [post]);
+  const [activeHeading, setActiveHeading] = useState(headings[0]?.id || null);
+  const [showScrollTop, setShowScrollTop] = useState(false);
   const siteUrl = (process.env.REACT_APP_SITE_URL || window.location.origin).replace(/\/$/, '');
   const canonicalUrl = `${siteUrl}/blogs/${slug}/`;
   const ogImage = `${siteUrl}/og-image.png`;
@@ -126,10 +128,67 @@ function BlogPost() {
     };
   }, [post, canonicalUrl, ogImage, siteUrl]);
 
+  useEffect(() => {
+    if (!post || headings.length === 0) return undefined;
+
+    let frame;
+    const updateActiveHeading = () => {
+      if (frame) cancelAnimationFrame(frame);
+      frame = requestAnimationFrame(() => {
+        const headerOffset = 112;
+        let current = headings[0].id;
+
+        headings.forEach((heading) => {
+          const element = document.getElementById(heading.id);
+          if (element && element.getBoundingClientRect().top <= headerOffset) {
+            current = heading.id;
+          }
+        });
+
+        setActiveHeading(current);
+      });
+    };
+
+    updateActiveHeading();
+    window.addEventListener('scroll', updateActiveHeading, { passive: true });
+    window.addEventListener('resize', updateActiveHeading);
+
+    return () => {
+      if (frame) cancelAnimationFrame(frame);
+      window.removeEventListener('scroll', updateActiveHeading);
+      window.removeEventListener('resize', updateActiveHeading);
+    };
+  }, [post, headings]);
+
+  useEffect(() => {
+    if (!post) return undefined;
+
+    let frame;
+    const updateScrollTopVisibility = () => {
+      if (frame) cancelAnimationFrame(frame);
+      frame = requestAnimationFrame(() => {
+        setShowScrollTop(window.scrollY > 400);
+      });
+    };
+
+    updateScrollTopVisibility();
+    window.addEventListener('scroll', updateScrollTopVisibility, { passive: true });
+    window.addEventListener('resize', updateScrollTopVisibility);
+
+    return () => {
+      if (frame) cancelAnimationFrame(frame);
+      window.removeEventListener('scroll', updateScrollTopVisibility);
+      window.removeEventListener('resize', updateScrollTopVisibility);
+    };
+  }, [post]);
+
   const scrollToHeading = (event, headingId) => {
     event.preventDefault();
     const heading = document.getElementById(headingId);
-    if (heading) heading.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    if (heading) {
+      setActiveHeading(headingId);
+      heading.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
   };
 
   if (!post) {
@@ -154,22 +213,47 @@ function BlogPost() {
       </Link>
 
       {headings.length > 0 && (
-        <aside className="fixed left-[calc(50%-636px)] top-36 hidden w-index text-meta text-fg-muted index:block">
+        <aside className="fixed left-[calc(50%-676px)] top-36 hidden w-index text-meta text-fg-muted index:block">
           <nav aria-label="Post sections">
             {headings.map((heading) => (
               <a
                 key={heading.id}
                 href={`#${heading.id}`}
                 onClick={(event) => scrollToHeading(event, heading.id)}
-                className={`block border-l border-border py-1 pl-3 leading-snug hover:border-primary hover:text-fg-alt ${
-                  heading.level === 'h3' ? 'pl-6' : ''
-                }`}
+                className={`block border-l py-1 pl-3 leading-snug transition-colors ${
+                  activeHeading === heading.id
+                    ? 'border-primary text-fg-alt'
+                    : 'border-border text-fg-muted hover:border-primary hover:text-fg-alt'
+                } ${heading.level === 'h3' ? 'pl-6' : ''}`}
               >
                 {heading.text}
               </a>
             ))}
           </nav>
         </aside>
+      )}
+
+      {showScrollTop && (
+        <button
+          type="button"
+          onClick={() => window.scrollTo({ top: 0, left: 0, behavior: 'smooth' })}
+          className="fixed bottom-6 right-4 z-40 flex h-12 w-12 items-center justify-center rounded-full border border-fg-muted bg-fg-alt text-bg shadow-lg ring-2 ring-bg/80 transition-transform duration-150 hover:-translate-y-1 active:scale-95 mobile:bottom-5 mobile:right-5"
+          aria-label="Scroll to top"
+          title="Scroll to top"
+        >
+          <svg
+            aria-hidden="true"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="1.8"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            className="h-5 w-5"
+          >
+            <path d="m6 14 6-6 6 6" />
+          </svg>
+        </button>
       )}
 
       <div className="w-full">

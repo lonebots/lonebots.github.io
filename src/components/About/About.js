@@ -29,7 +29,10 @@ function About() {
         <img
           src={about.photo}
           alt="Jishnu Suresh"
-          className="mb-8 block h-36 w-36 -ml-4 rounded-full object-cover"
+          width="144"
+          height="144"
+          decoding="async"
+          className="mb-8 block h-36 w-36 rounded-full object-cover"
         />
 
         <p className="mb-5 max-w-shell text-lead leading-relaxed text-fg">{about.role}</p>
@@ -68,13 +71,13 @@ function About() {
         <section className="mb-12 mobile:mb-10">
           <h2 className="mb-4 text-section font-medium leading-tight">Experience</h2>
 
-          <div className="group/list flex flex-col">
+          <div className="link-list flex flex-col">
             {recentExperience.map((experience) => (
               <a
                 href={experience.url}
                 target="_blank"
                 rel="noreferrer"
-                className="grid grid-cols-list items-baseline gap-4 py-3 transition-opacity duration-150 group-hover/list:opacity-45 hover:!opacity-100"
+                className="link-row grid grid-cols-list items-baseline gap-4 py-3 transition-opacity duration-150"
                 key={`${experience.company}-${experience.year_from}-${experience.year_to}`}
               >
                 <span className="flex items-baseline gap-3">
@@ -105,11 +108,11 @@ function About() {
             </Link>
           </div>
 
-          <div className="group/list flex flex-col">
+          <div className="link-list flex flex-col">
             {recentPosts.map((post) => (
               <Link
                 to={`/blogs/${post.slug}`}
-                className="grid grid-cols-list items-baseline gap-4 py-3 transition-opacity duration-150 group-hover/list:opacity-45 hover:!opacity-100 mobile:grid-cols-1 mobile:gap-0"
+                className="link-row grid grid-cols-list items-baseline gap-4 py-3 transition-opacity duration-150 mobile:grid-cols-1 mobile:gap-0"
                 key={post.slug}
               >
                 <span>

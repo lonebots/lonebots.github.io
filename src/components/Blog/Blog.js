@@ -108,7 +108,7 @@ function Blog() {
         </div>
       )}
 
-      <div className="group/list flex flex-col">
+      <div className="link-list flex flex-col">
         {posts.length === 0 ? (
           <div className="pt-4 text-fg-muted">
             <p className="text-lead leading-relaxed">{getEmptyMessage()}</p>
@@ -118,7 +118,7 @@ function Blog() {
             <Link
               key={post.slug}
               to={`/blogs/${post.slug}`}
-              className="grid grid-cols-list items-baseline gap-4 py-4 transition-opacity duration-150 group-hover/list:opacity-45 hover:!opacity-100 mobile:grid-cols-1 mobile:gap-1"
+              className="link-row grid grid-cols-list items-baseline gap-4 py-4 transition-opacity duration-150 mobile:grid-cols-1 mobile:gap-1"
             >
               <div>
                 <p className="mb-1 text-meta text-fg-muted">{post.tags?.[0] || 'Writing'}</p>
