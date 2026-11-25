@@ -34,7 +34,7 @@ function Projects() {
         </p>
       </header>
 
-      <div className="group/list flex flex-col gap-8 mobile:gap-6">
+      <div className="link-list flex flex-col gap-8 mobile:gap-6">
         {projects.map((project) => (
           <ProjectContainer key={project.slug} project={project} />
         ))}

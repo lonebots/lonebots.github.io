@@ -3,6 +3,7 @@ import { BrowserRouter } from 'react-router-dom';
 import { ThemeProvider } from './contexts/theme';
 import App from './App';
 
+import '@fontsource-variable/inter';
 import './index.css';
 
 if (sessionStorage.redirect) {

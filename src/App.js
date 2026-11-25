@@ -23,6 +23,29 @@ function LegacyBlogRedirect() {
   return <Navigate to={location.pathname.replace('/blog/', '/blogs/')} replace />;
 }
 
+function RouteScrollReset() {
+  const { pathname, hash } = useLocation();
+
+  useEffect(() => {
+    const previousScrollRestoration = window.history.scrollRestoration;
+    window.history.scrollRestoration = 'manual';
+
+    return () => {
+      window.history.scrollRestoration = previousScrollRestoration;
+    };
+  }, []);
+
+  useEffect(() => {
+    if (hash) return;
+
+    window.requestAnimationFrame(() => {
+      window.scrollTo({ top: 0, left: 0, behavior: 'auto' });
+    });
+  }, [pathname, hash]);
+
+  return null;
+}
+
 function NotFound() {
   useEffect(() => {
     setPageSeo({
@@ -51,6 +74,7 @@ function App() {
 
   return (
     <div id="top" className="flex w-full min-h-screen flex-col bg-bg text-fg">
+      <RouteScrollReset />
       <Header />
 
       <main className="mx-auto flex w-11/12 max-w-shell flex-1 flex-col pt-16 pb-16">

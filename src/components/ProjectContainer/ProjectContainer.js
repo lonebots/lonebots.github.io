@@ -2,7 +2,7 @@ import { Link } from 'react-router-dom';
 
 function ProjectContainer({ project }) {
   return (
-    <article className="grid grid-cols-list gap-4 pb-6 transition-opacity duration-150 group-hover/list:opacity-45 hover:!opacity-100 mobile:grid-cols-1">
+    <article className="link-row grid grid-cols-list gap-4 pb-6 transition-opacity duration-150 mobile:grid-cols-1">
       <div>
         <h2 className="mb-1 text-lead leading-snug font-medium">
           <Link to={`/projects/${project.slug}`} className="block text-fg-alt transition-colors">

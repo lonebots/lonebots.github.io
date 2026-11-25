@@ -1,11 +1,36 @@
 import { useContext } from 'react';
 import { NavLink, useLocation } from 'react-router-dom';
-
-import Brightness2Icon from '@material-ui/icons/Brightness2';
-import WbSunnyRoundedIcon from '@material-ui/icons/WbSunnyRounded';
+import PropTypes from 'prop-types';
 
 import { ThemeContext } from '../../contexts/theme';
 import { projects, contact } from '../../portfolio';
+
+function ThemeIcon({ isDark }) {
+  return (
+    <svg
+      aria-hidden="true"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.8"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+    >
+      {isDark ? (
+        <>
+          <circle cx="12" cy="12" r="3.5" />
+          <path d="M12 2v2M12 20v2M4.93 4.93l1.42 1.42M17.65 17.65l1.42 1.42M2 12h2M20 12h2M4.93 19.07l1.42-1.42M17.65 6.35l1.42-1.42" />
+        </>
+      ) : (
+        <path d="M20.1 15.2A8.5 8.5 0 0 1 8.8 3.9 8.5 8.5 0 1 0 20.1 15.2Z" />
+      )}
+    </svg>
+  );
+}
+
+ThemeIcon.propTypes = {
+  isDark: PropTypes.bool.isRequired,
+};
 
 function Navbar() {
   const location = useLocation();
@@ -60,7 +85,7 @@ function Navbar() {
             aria-label={themeName === 'dark' ? 'Switch to light theme' : 'Switch to dark theme'}
             title={themeName === 'dark' ? 'Switch to light theme' : 'Switch to dark theme'}
           >
-            {themeName === 'dark' ? <WbSunnyRoundedIcon /> : <Brightness2Icon />}
+            <ThemeIcon isDark={themeName === 'dark'} />
           </button>
         </li>
       </ul>

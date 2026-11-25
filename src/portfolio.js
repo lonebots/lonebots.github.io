@@ -1,4 +1,4 @@
-import aboutpic from './components/Access/avatar.png';
+import aboutpic from './components/Access/avatar.webp';
 
 const header = {
   homepage: '/',
