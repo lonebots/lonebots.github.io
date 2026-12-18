@@ -243,7 +243,7 @@ Use the common social image `/og-image.png` unless a future post-specific overri
 Post canonical URLs use:
 
 ```text
-https://<site>/blogs/<slug>/
+https://<site>/blogs/<slug>
 ```
 
 The RSS feed is generated at `public/feed.xml`.
@@ -321,7 +321,7 @@ After non-trivial code changes:
 1. Run `npm run lint`.
 2. Run `npm run build`.
 3. For UI work, verify desktop and mobile widths.
-4. For route or SEO work, verify direct source responses at `/`, `/projects/`, `/projects/:slug/`, `/blogs/`, and `/blogs/:slug/`.
+4. For route or SEO work, verify direct source responses at `/`, `/projects`, `/projects/:slug`, `/blogs`, and `/blogs/:slug`.
 5. For blog changes, run `npm run generate-blog` and verify RSS/sitemap output.
 
 ## Agent operating rules

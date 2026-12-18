@@ -153,7 +153,7 @@ function getProjects() {
 }
 
 function createUrl(pathname) {
-  const route = pathname === '/' ? '' : pathname;
+  const route = pathname === '/' ? '' : pathname.replace(/\/+$/, '');
   return `  <url>\n    <loc>${SITE_URL}${route}</loc>\n  </url>`;
 }
 
@@ -166,7 +166,7 @@ function generateSitemap() {
   const projectsDir = path.join(publicDir, 'projects');
   fs.mkdirSync(projectsDir, { recursive: true });
 
-  const projectsCanonical = `${SITE_URL}/projects/`;
+  const projectsCanonical = `${SITE_URL}/projects`;
   fs.writeFileSync(
     path.join(projectsDir, 'index.html'),
     pageHead({
@@ -189,7 +189,7 @@ function generateSitemap() {
   );
 
   for (const project of parsedProjects) {
-    const canonical = `${SITE_URL}/projects/${project.slug}/`;
+    const canonical = `${SITE_URL}/projects/${project.slug}`;
     const projectDir = path.join(projectsDir, project.slug);
     fs.mkdirSync(projectDir, { recursive: true });
     fs.writeFileSync(

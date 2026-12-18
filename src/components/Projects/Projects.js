@@ -11,7 +11,7 @@ function Projects() {
     setPageSeo({
       title: 'Projects | Jishnu Suresh',
       description: 'A collection of software, robotics, and experimental projects.',
-      canonical: `${siteUrl}/projects/`,
+      canonical: `${siteUrl}/projects`,
       ogImage: `${siteUrl}/og-image.png`,
     });
   }, []);

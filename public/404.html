@@ -72,6 +72,15 @@
     </style>
   </head>
   <body>
+    <script>
+      (function () {
+        var redirectPath = window.location.pathname.replace(/\/+$/, '') || '/';
+        if (redirectPath !== '/' && redirectPath !== window.location.pathname) {
+          sessionStorage.setItem('redirect', redirectPath + window.location.search + window.location.hash);
+          window.location.replace('/');
+        }
+      })();
+    </script>
     <noscript>
       <iframe
         src="https://www.googletagmanager.com/ns.html?id=GTM-PBVNJX4F"

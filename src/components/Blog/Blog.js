@@ -31,8 +31,8 @@ function Blog() {
       title,
       description,
       canonical: selectedTag
-        ? `${siteUrl}/blogs/?tag=${encodeURIComponent(selectedTag)}`
-        : `${siteUrl}/blogs/`,
+        ? `${siteUrl}/blogs?tag=${encodeURIComponent(selectedTag)}`
+        : `${siteUrl}/blogs`,
       ogImage: `${siteUrl}/og-image.png`,
     });
   }, [selectedTag]);
