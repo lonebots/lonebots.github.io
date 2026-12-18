@@ -127,7 +127,7 @@ for (const post of posts) {
   const seoDirectory = path.join(PUBLIC_DIR, 'blogs', post.slug);
   fs.mkdirSync(seoDirectory, { recursive: true });
 
-  const canonicalUrl = `${SITE_URL}/blogs/${post.slug}/`;
+  const canonicalUrl = `${SITE_URL}/blogs/${post.slug}`;
   const ogImage = `${SITE_URL}/og-image.png`;
   const schema = {
     '@context': 'https://schema.org',
@@ -192,7 +192,7 @@ for (const post of posts) {
       <p>${escapeHtml(post.excerpt)}</p>
     </noscript>
     <script>
-      sessionStorage.setItem('redirect', ${JSON.stringify(`/blogs/${post.slug}/`)});
+      sessionStorage.setItem('redirect', ${JSON.stringify(`/blogs/${post.slug}`)});
       window.location.replace('/');
     </script>
   </body>
@@ -206,10 +206,10 @@ const feedItems = posts
   .map(
     (post) => `    <item>
       <title>${escapeXml(post.title)}</title>
-      <link>${SITE_URL}/blogs/${post.slug}/</link>
+      <link>${SITE_URL}/blogs/${post.slug}</link>
       <description>${escapeXml(post.excerpt)}</description>
       <pubDate>${new Date(post.date).toUTCString()}</pubDate>
-      <guid isPermaLink="true">${SITE_URL}/blogs/${post.slug}/</guid>
+      <guid isPermaLink="true">${SITE_URL}/blogs/${post.slug}</guid>
       ${post.tags.map((tag) => `<category>${escapeXml(tag)}</category>`).join('\n      ')}
     </item>`
   )
@@ -219,7 +219,7 @@ const feed = `<?xml version="1.0" encoding="UTF-8"?>
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
   <channel>
     <title>Writing | Jishnu Suresh</title>
-    <link>${SITE_URL}/blogs/</link>
+    <link>${SITE_URL}/blogs</link>
     <description>Writing on software engineering, robotics, and systems.</description>
     <language>en-us</language>
     <atom:link href="${SITE_URL}/feed.xml" rel="self" type="application/rss+xml" />
@@ -232,7 +232,7 @@ fs.writeFileSync(path.join(PUBLIC_DIR, 'feed.xml'), feed);
 
 const writingSeoDirectory = path.join(PUBLIC_DIR, 'blogs');
 fs.mkdirSync(writingSeoDirectory, { recursive: true });
-const writingCanonical = `${SITE_URL}/blogs/`;
+const writingCanonical = `${SITE_URL}/blogs`;
 const writingSeoHtml = `<!doctype html>
 <html lang="en">
   <head>
@@ -266,7 +266,7 @@ const writingSeoHtml = `<!doctype html>
       <p>Writing on software engineering, robotics, and systems.</p>
     </noscript>
     <script>
-      sessionStorage.setItem('redirect', '/blogs/');
+      sessionStorage.setItem('redirect', '/blogs');
       window.location.replace('/');
     </script>
   </body>

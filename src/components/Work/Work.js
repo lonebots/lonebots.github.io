@@ -17,7 +17,7 @@ function Project() {
       setPageSeo({
         title: `${project.name} | Jishnu Suresh`,
         description: project.description,
-        canonical: `${siteUrl}/projects/${project.slug}/`,
+        canonical: `${siteUrl}/projects/${project.slug}`,
         ogImage: `${siteUrl}/og-image.png`,
       });
     } else {
@@ -26,7 +26,7 @@ function Project() {
         description: 'The requested project could not be found.',
         canonical: `${
           process.env.REACT_APP_SITE_URL || window.location.origin
-        }/projects/not-found/`,
+        }/projects/not-found`,
         ogImage: `${process.env.REACT_APP_SITE_URL || window.location.origin}/og-image.png`,
         noindex: true,
       });

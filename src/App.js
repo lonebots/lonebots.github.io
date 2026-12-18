@@ -27,6 +27,17 @@ function RouteScrollReset() {
   const { pathname, hash } = useLocation();
 
   useEffect(() => {
+    if (pathname !== '/' && pathname.endsWith('/')) {
+      const normalizedPath = pathname.replace(/\/+$/, '') || '/';
+      window.history.replaceState(
+        null,
+        '',
+        `${normalizedPath}${window.location.search}${window.location.hash}`
+      );
+    }
+  }, [pathname]);
+
+  useEffect(() => {
     const previousScrollRestoration = window.history.scrollRestoration;
     window.history.scrollRestoration = 'manual';
 
@@ -51,7 +62,7 @@ function NotFound() {
     setPageSeo({
       title: '404 | Jishnu Suresh',
       description: 'The requested page could not be found.',
-      canonical: `${window.location.origin}/`,
+      canonical: `${window.location.origin}`,
       ogImage: `${window.location.origin}/og-image.png`,
       noindex: true,
     });

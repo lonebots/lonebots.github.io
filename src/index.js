@@ -9,7 +9,9 @@ import './index.css';
 if (sessionStorage.redirect) {
   const { redirect } = sessionStorage;
   sessionStorage.removeItem('redirect');
-  window.history.replaceState(null, '', redirect);
+  const normalizedRedirect =
+    redirect === '/' ? '/' : redirect.replace(/\/+$/, '');
+  window.history.replaceState(null, '', normalizedRedirect);
 }
 
 const container = document.getElementById('root');

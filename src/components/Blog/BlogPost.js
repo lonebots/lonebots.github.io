@@ -69,7 +69,7 @@ function BlogPost() {
   const [activeHeading, setActiveHeading] = useState(headings[0]?.id || null);
   const [showScrollTop, setShowScrollTop] = useState(false);
   const siteUrl = (process.env.REACT_APP_SITE_URL || window.location.origin).replace(/\/$/, '');
-  const canonicalUrl = `${siteUrl}/blogs/${slug}/`;
+  const canonicalUrl = `${siteUrl}/blogs/${slug}`;
   const ogImage = `${siteUrl}/og-image.png`;
   const schema = post
     ? {
@@ -88,7 +88,7 @@ function BlogPost() {
       setPageSeo({
         title: 'Article Not Found | Jishnu Suresh',
         description: 'The requested article could not be found.',
-        canonical: `${window.location.origin}/blogs/not-found/`,
+        canonical: `${window.location.origin}/blogs/not-found`,
         ogImage: `${window.location.origin}/og-image.png`,
         noindex: true,
       });
